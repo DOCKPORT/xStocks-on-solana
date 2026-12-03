@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Vercel
+.vercel/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Node, if a tool needs it
+node_modules/
+
+# OS and editor noise
+.DS_Store
+*.swp
