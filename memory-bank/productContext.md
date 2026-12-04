@@ -1,10 +1,10 @@
-# Product Context — solmulti
+# Product Context — Multipliers on Solana
 
 ## Why this exists
 
 Tokenized equities reached Solana in size. The dividend story stays invisible.
 
-We cover one issuer: xStocks by Backed. That issuer runs about 128 assets on Solana, from Nvidia to Coca-Cola. Narrow scope buys depth. Twenty assets explain better than a hundred.
+We cover one issuer: xStocks by Backed. That issuer runs about 128 assets on Solana, from Nvidia to Coca-Cola. Narrow scope buys depth. A curated short list explains better than the full catalogue.
 
 A holder sees 10.0 TSLAx in a wallet. The issuer site shows the same 10.0. Nobody shows the 1.02 multiplier that turns 10.0 into 10.2.
 
@@ -64,7 +64,9 @@ Address input. For each supported asset in that wallet: symbol, raw amount, mult
 
 One issuer, fixed. xStocks by Backed Assets. The brand on screen is xStocks. The issuer page names Backed.
 
-The set holds twenty assets. Selection rule: highest tokenized market cap first, read from CoinGecko. The set refreshes at build time, not on every request. A stable list beats a moving list during a demo.
+The set holds 21 tickers, chosen by the owner. Membership lives in `modules/assets.py`. CoinGecko supplies the market data, not the membership. A hand-picked list stays stable through a demo, while an automatic ranking shifts by the hour.
+
+The count is loose. "Top 20" is a label for the idea, not a limit on the list. Copy must never promise an exact number.
 
 Assets differ. Some pay no dividend and hold a multiplier of 1. Some carry a dated increase. The copy must cover both cases without apology.
 

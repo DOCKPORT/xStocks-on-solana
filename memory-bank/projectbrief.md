@@ -1,4 +1,4 @@
-# Project Brief — solmulti
+# Project Brief — Multipliers on Solana
 
 Created: 2026-12-03
 Status: foundation document. It defines scope. Read it first.
@@ -17,7 +17,7 @@ The answer on Solana is not a cash payment. The issuer reinvests the dividend an
 
 A single web app with three jobs:
 
-1. List the top 20 xStocks by market cap, with price, market cap, volume and the current multiplier.
+1. List the xStocks in the registry, with price, market cap, volume and the current multiplier.
 2. Explain the multiplier mechanic, with live numbers from real mints.
 3. Show a wallet view: raw amount, applied multiplier, effective amount.
 
@@ -45,7 +45,7 @@ Long Tail hackathon by CoinGecko API and Superteam.
 In scope:
 
 - One issuer only: xStocks, issued by Backed. CoinGecko issuer id `xstocks-ecosystem`.
-- Twenty assets. Ranked by market cap, largest first.
+- The supplied set holds 21 tickers, in the owner's order. Membership lives in `modules/assets.py`. The count is not a rule. "Top 20" is a rough label.
 - Asset list with multiplier, price and market cap.
 - Asset detail page with multiplier history and the pending change.
 - Wallet lookup by Solana address.
@@ -73,6 +73,7 @@ We do not compete with Jupiter or Kraken on trading. We explain a mechanic that 
 
 ## Fixed decisions
 
+- Product name: Multipliers on Solana. The repository folder stays `solmulti`.
 - Static HTML, CSS and JavaScript frontend.
 - Python serverless functions on Vercel as the data layer.
 - Secrets live in Vercel environment variables.

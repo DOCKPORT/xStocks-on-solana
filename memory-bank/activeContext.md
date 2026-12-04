@@ -1,4 +1,4 @@
-# Active Context — solmulti
+# Active Context — Multipliers on Solana
 
 Last updated: 2026-12-03
 
@@ -16,7 +16,10 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Wrote the memory bank.
 - Repaired the git index. The file held zero bytes, so every git command failed. The index is rebuilt and 81 entries are staged.
 - Added `.gitignore` for Python caches, `.venv`, `.vercel`, `.env` files and OS noise.
-- Narrowed scope to one issuer: xStocks by Backed, CoinGecko id `xstocks-ecosystem`. The set is the top 20 assets by tokenized market cap. The snapshot is recorded in `techContext.md`.
+- Narrowed scope to one issuer: xStocks by Backed, CoinGecko id `xstocks-ecosystem`. The set is the highest-market-cap xStocks, under a rough "top 20" label. The market snapshot is recorded in `techContext.md`.
+- Created `modules/assets.py`. It hardcodes the tickers only. No fetching, no calls, no lookups in this module.
+- Loaded 21 tickers into `TICKERS`, in the owner's order. The trailing `x` stays lowercase on every ticker. Import, duplicate check and casing check all pass.
+- Settled the count. 21 stays. "Top 20" was a rough label, not a rule, so the list is not padded or trimmed to reach twenty.
 
 ## Next steps, in order
 
@@ -33,9 +36,9 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - **RPC provider.** Resolved 2026-12-03. No key is needed. The public endpoint serves every method this app calls. `SOLANA_RPC_URL` stays optional, for a later upgrade.
 - **CoinGecko key transport.** Resolved. Header `x-cg-pro-api-key` against `https://pro-api.coingecko.com/api/v3/`. No key in a query string.
 - **Plan tier.** The Analyst plan must cover the RWA endpoints. Claim it and verify.
-- **Token to mint mapping.** Open. A probe of `/rwas/nvda?tokens=true` returned a null token list. Confirm the parameter and the shape, or pin the twenty mints in the allowlist file.
+- **Token to mint mapping.** Open. A probe of `/rwas/nvda?tokens=true` returned a null token list. Confirm the parameter and the shape, or pin the mints in `modules/assets.py`.
 - **Multiplier history.** Compute from mint snapshots, or show CoinGecko chart data with the multiplier overlaid.
-- **Product name.** `solmulti` is the folder name, not a brand. The submission needs a name and a one-line pitch.
+- **Product name.** Resolved 2026-12-04. The official name is Multipliers on Solana. The repository folder stays `solmulti`. A one-line pitch remains open.
 
 ## Working preferences
 
@@ -57,4 +60,4 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - The RPC already scales `getTokenSupply` and `uiAmountString`. Our own calculation must match it. That match is a cheap self-check on every request.
 - STRCx carries an increase scheduled for 2026-12-05 01:30 UTC. A pending date in the near future is the strongest teaching asset the app has.
 - The RWA endpoints answer without a key on the public tier. The key buys rate limits, not access. That removes a launch dependency.
-- One issuer holds 128 assets. Twenty of them carry most of the market cap. The top twenty mixes single stocks, ETFs and private companies, so the copy needs the asset kind.
+- One issuer holds 128 assets. The 21 listed assets carry most of the market cap. The set mixes single stocks, ETFs and private companies, so the copy needs the asset kind.

@@ -1,9 +1,9 @@
-# Tech Context — solmulti
+# Tech Context — Multipliers on Solana
 
 ## Machine
 
 - Host: Linux Mint 22.3, GLIBC 2.39.
-- Project path: `/home/dockport/DOCK-HQ/DEV/solmulti`.
+- Project path: `/home/dockport/DOCK-HQ/DEV/solmulti`. The folder keeps its old name. The product name is Multipliers on Solana.
 - Node 18.19.1 from the system package. Below the 20.18 line that Solana tooling wants.
 - Rust 1.100.1 with rustup.
 - Python 3.12.3.
@@ -70,7 +70,9 @@ Notes from the documentation: `tokens[].platforms` holds the chain name and the 
 - Issuer id: `xstocks-ecosystem`. Name: xStocks. Parent: Backed Assets.
 - Asset count on 2026-12-04: 128.
 - The keyless public tier serves the RWA endpoints. Measured on 2026-12-04 against `https://api.coingecko.com/api/v3`: `/rwas/issuers/list` and `/rwas/markets?issuer=xstocks-ecosystem` both returned data. The Pro key raises limits only.
-- Order and page: `order=market_cap_desc`, `per_page=20`.
+- Order and page: `order=market_cap_desc`, `per_page=250` to read the full issuer set before a filter.
+- Membership is fixed in `modules/assets.py`, not in a query. The 21 tickers are: NVDAx, STRCx, CRCLx, SPYx, QQQx, MSTRx, SPCXx, TSLAx, GOOGLx, INTCx, MUx, SNDKx, AAPLx, COINx, AMZNx, METAx, HOODx, MSFTx, AMDx, MCDx, KOx. The trailing x is the xStock suffix and stays lowercase.
+- The table below is a market snapshot, not the membership. MCDx and KOx sit outside the top twenty by market cap.
 
 Top 20 by tokenized market cap, read 2026-12-04:
 

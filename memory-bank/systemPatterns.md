@@ -1,4 +1,4 @@
-# System Patterns — solmulti
+# System Patterns — Multipliers on Solana
 
 ## Shape
 
@@ -18,12 +18,12 @@ The browser never holds a secret. The browser never calls CoinGecko or the RPC p
 ### Asset list
 
 1. Browser calls `GET /api/assets`.
-2. Function reads CoinGecko `/rwas/markets?issuer=xstocks-ecosystem&order=market_cap_desc&per_page=20` for price, market cap and volume.
+2. Function reads CoinGecko `/rwas/markets?issuer=xstocks-ecosystem` for price, market cap and volume, then keeps the rows whose symbol matches `TICKERS`.
 3. Function resolves the Solana mint for each asset from `/rwas/{id}?tokens=true`, then reads the mint account for the multiplier.
 4. Function joins both sets on the mint address and returns one list.
 5. Browser renders from a single JSON response.
 
-Scope rule: one issuer, twenty assets. The list never mixes issuers. A curated allowlist file holds the twenty symbols and mints. The build reads CoinGecko into that file. The runtime reads the file.
+Scope rule: one issuer, and the curated list in `modules/assets.py`. The list never mixes issuers. Runtime code reads the module. No route, template or script repeats the tickers.
 
 ### Asset detail
 
