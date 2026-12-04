@@ -11,7 +11,7 @@ Last updated: 2026-12-03
 - The arithmetic is proven by hand with live mints.
 - The CoinGecko RWA endpoint family is documented and mapped to our screens.
 - The hackathon rules, tracks, deadline and submission fields are recorded.
-- `modules/assets.py` holds the 21 supplied tickers in `TICKERS`. Import, duplicate check and casing check pass. Compilation passes.
+- `modules/assets.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
 
 ## What is left
 
@@ -49,6 +49,7 @@ Last updated: 2026-12-03
 - **2026-12-04 — Product name.** The official name is Multipliers on Solana. The repository folder stays `solmulti`. Code, docs and the submission use the official name.
 - **2026-12-04 — Tickers loaded.** `TICKERS` holds 21 xStock symbols in the owner's order, with a lowercase trailing `x`. Membership lives in code, not in a query. CoinGecko supplies market data only.
 - **2026-12-04 — Loose count.** "Top 20" is a rough label. The list holds 21 and stays as supplied. No code enforces a count, and no copy promises one.
+- **2026-12-04 — Mints added.** All 21 tickers now map to a Solana mint in `modules/assets.py`. An external token list supplied the seed once; the Solana RPC supplied the proof. Each account is Token-2022, carries the matching symbol, holds the multiplier extension and names Backed as authority.
 
 ## Status by area
 

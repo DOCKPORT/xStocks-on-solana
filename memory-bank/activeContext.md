@@ -20,6 +20,7 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Created `modules/assets.py`. It hardcodes the tickers only. No fetching, no calls, no lookups in this module.
 - Loaded 21 tickers into `TICKERS`, in the owner's order. The trailing `x` stays lowercase on every ticker. Import, duplicate check and casing check all pass.
 - Settled the count. 21 stays. "Top 20" was a rough label, not a rule, so the list is not padded or trimmed to reach twenty.
+- Added the Solana mint for every ticker. All 21 passed the RPC check: Token-2022 program, symbol matches the ticker, multiplier extension present, Backed as authority, 8 decimals.
 
 ## Next steps, in order
 
@@ -36,7 +37,7 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - **RPC provider.** Resolved 2026-12-03. No key is needed. The public endpoint serves every method this app calls. `SOLANA_RPC_URL` stays optional, for a later upgrade.
 - **CoinGecko key transport.** Resolved. Header `x-cg-pro-api-key` against `https://pro-api.coingecko.com/api/v3/`. No key in a query string.
 - **Plan tier.** The Analyst plan must cover the RWA endpoints. Claim it and verify.
-- **Token to mint mapping.** Open. A probe of `/rwas/nvda?tokens=true` returned a null token list. Confirm the parameter and the shape, or pin the mints in `modules/assets.py`.
+- **Token to mint mapping.** Resolved 2026-12-04. The map lives in `modules/assets.py` and every row is RPC-verified. The external list served as a one-time seed only.
 - **Multiplier history.** Compute from mint snapshots, or show CoinGecko chart data with the multiplier overlaid.
 - **Product name.** Resolved 2026-12-04. The official name is Multipliers on Solana. The repository folder stays `solmulti`. A one-line pitch remains open.
 

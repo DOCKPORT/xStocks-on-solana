@@ -113,6 +113,8 @@ Open verification: the token-to-mint mapping. A probe of `/rwas/nvda?tokens=true
 
 Read with the public endpoint at `api.mainnet-beta.solana.com`.
 
+All 21 tickers now carry a verified mint in `modules/assets.py`. The table below samples the multipliers, not the mapping. On 2026-12-04, eleven of the 21 mints read a multiplier above 1 and ten read exactly 1.
+
 | Symbol | Mint | Effective multiplier | Effective since |
 | --- | --- | --- | --- |
 | TSLAx | `XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB` | 1 | none |
