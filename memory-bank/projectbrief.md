@@ -17,7 +17,7 @@ The answer on Solana is not a cash payment. The issuer reinvests the dividend an
 
 A single web app with three jobs:
 
-1. List tokenized stocks from several issuers, with price, market cap, volume and the current multiplier.
+1. List the top 20 xStocks by market cap, with price, market cap, volume and the current multiplier.
 2. Explain the multiplier mechanic, with live numbers from real mints.
 3. Show a wallet view: raw amount, applied multiplier, effective amount.
 
@@ -44,6 +44,8 @@ Long Tail hackathon by CoinGecko API and Superteam.
 
 In scope:
 
+- One issuer only: xStocks, issued by Backed. CoinGecko issuer id `xstocks-ecosystem`.
+- Twenty assets. Ranked by market cap, largest first.
 - Asset list with multiplier, price and market cap.
 - Asset detail page with multiplier history and the pending change.
 - Wallet lookup by Solana address.
@@ -52,6 +54,7 @@ In scope:
 
 Out of scope:
 
+- Every other issuer. CoinGecko lists about 35. We show one.
 - Wallet connection. Read-only address input only.
 - Trading, swaps, deposits.
 - User accounts or a database.
@@ -62,7 +65,7 @@ Out of scope:
 - The multiplier on screen matches a direct RPC read.
 - The wallet view shows the arithmetic in one glance.
 - A first-time visitor understands the mechanic in under thirty seconds.
-- A clean clone deploys to Vercel with two environment variables.
+- A clean clone deploys to Vercel with one secret and one optional override.
 
 ## Non-goals
 

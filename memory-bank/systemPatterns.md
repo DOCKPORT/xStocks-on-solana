@@ -11,17 +11,19 @@ The browser never holds a secret. The browser never calls CoinGecko or the RPC p
 - **Static assets.** `index.html`, `asset.html`, `wallet.html`, plus `assets/css` and `assets/js`. Served by the Vercel CDN.
 - **Python functions.** Files in `/api`. Each file answers one route.
 - **Shared Python module.** One module for the CoinGecko client, the RPC client, the multiplier math and the cache. Functions import it. Do not copy logic into each function.
-- **Config.** Two secrets and one tunable set live in Vercel environment variables.
+- **Config.** One secret and one optional override live in Vercel environment variables.
 
 ## Request flows
 
 ### Asset list
 
 1. Browser calls `GET /api/assets`.
-2. Function reads CoinGecko `/rwas/markets` for price, market cap and volume.
+2. Function reads CoinGecko `/rwas/markets?issuer=xstocks-ecosystem&order=market_cap_desc&per_page=20` for price, market cap and volume.
 3. Function resolves the Solana mint for each asset from `/rwas/{id}?tokens=true`, then reads the mint account for the multiplier.
 4. Function joins both sets on the mint address and returns one list.
 5. Browser renders from a single JSON response.
+
+Scope rule: one issuer, twenty assets. The list never mixes issuers. A curated allowlist file holds the twenty symbols and mints. The build reads CoinGecko into that file. The runtime reads the file.
 
 ### Asset detail
 
@@ -44,7 +46,13 @@ The response holds `data.parsed.info.extensions`. The element with `extension` e
 - `newMultiplier` — the next value.
 - `newMultiplierEffectiveTimestamp` — Unix seconds for the next value.
 
-Rule: if `newMultiplierEffectiveTimestamp` is in the past, treat `newMultiplier` as active. A mint without the extension has a multiplier of 1.
+Rule, proven twice on mainnet:
+
+- If `newMultiplierEffectiveTimestamp` lies in the past, the effective multiplier is `newMultiplier`.
+- If that timestamp lies in the future, or equals zero, the effective multiplier is `multiplier`.
+- A mint without the extension has a multiplier of 1.
+
+The RPC applies this rule itself. `getTokenSupply` and account `uiAmountString` return scaled values. We repeat the calculation in our own code to show the arithmetic, and we compare the two numbers as a self-check.
 
 ## The arithmetic
 
@@ -72,7 +80,8 @@ Show both numbers on screen. The difference is the product.
 ## Security patterns
 
 - Secrets stay server side. No key in HTML, JS or the repository.
-- The RPC provider URL contains a key. Never return it to the browser.
+- The CoinGecko key travels in a header, on the server only. A query string leaks it.
+- If an RPC key is added later, the provider URL stays server side.
 - Validate the address against base58 rules and the 32-byte length before any RPC call.
 - Allow no arbitrary URL parameters through to upstream services.
 - One address per request. No batch of addresses.
@@ -86,6 +95,6 @@ Show both numbers on screen. The difference is the product.
 
 ## Open architectural questions
 
-- RPC provider choice is undecided. Recommendation: a provider with a free tier and Token-2022 support.
+- RPC provider choice is settled: the keyless public endpoint, with `SOLANA_RPC_URL` as an optional upgrade.
 - Whether to store a multiplier snapshot history in a small store or compute it from CoinGecko chart data.
-- Whether the wallet route needs a different RPC method for large holders.
+- Whether the wallet route needs a different RPC method for very large holders. The mint filter works today.

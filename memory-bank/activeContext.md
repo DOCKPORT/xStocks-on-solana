@@ -10,12 +10,13 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 
 - Registered two MCP servers in the Cline settings file: `solana-mcp` and `coingecko-docs`. Backups sit beside the file.
 - Installed the `solana-dev` skill, version 2.8.0, into `.agents/skills` and `.claude/skills`.
-- Verified the core mechanic on mainnet. Token-2022 mints carry a `scaledUiAmountConfig` extension. Live multipliers: KOx 1.0226, SPYx 1.0057, QQQx 1.0027. TSLAx, VZx and MOx read 1.
+- Verified the core mechanic on mainnet. Token-2022 mints carry a `scaledUiAmountConfig` extension. Effective multipliers read: KOx 1.0265, SPYx 1.0075, QQQx 1.0035, VZx 1.0107, MOx 1.0110, STRCx 1.1108. TSLAx reads 1.
 - Collected the hackathon rules. Deadline 2026-12-15, 23:59:59 UTC. Four tracks. Consumer Apps is the primary target.
 - Decided the build shape: static frontend plus Python functions on Vercel, with secrets in Vercel environment variables.
 - Wrote the memory bank.
 - Repaired the git index. The file held zero bytes, so every git command failed. The index is rebuilt and 81 entries are staged.
 - Added `.gitignore` for Python caches, `.venv`, `.vercel`, `.env` files and OS noise.
+- Narrowed scope to one issuer: xStocks by Backed, CoinGecko id `xstocks-ecosystem`. The set is the top 20 assets by tokenized market cap. The snapshot is recorded in `techContext.md`.
 
 ## Next steps, in order
 
@@ -29,9 +30,10 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 
 ## Open decisions
 
-- **RPC provider.** Undecided. It must allow Token-2022 reads and owner lookups on a free tier. A key is required.
-- **CoinGecko key transport.** Header or query parameter. Confirm against the authentication page.
+- **RPC provider.** Resolved 2026-12-03. No key is needed. The public endpoint serves every method this app calls. `SOLANA_RPC_URL` stays optional, for a later upgrade.
+- **CoinGecko key transport.** Resolved. Header `x-cg-pro-api-key` against `https://pro-api.coingecko.com/api/v3/`. No key in a query string.
 - **Plan tier.** The Analyst plan must cover the RWA endpoints. Claim it and verify.
+- **Token to mint mapping.** Open. A probe of `/rwas/nvda?tokens=true` returned a null token list. Confirm the parameter and the shape, or pin the twenty mints in the allowlist file.
 - **Multiplier history.** Compute from mint snapshots, or show CoinGecko chart data with the multiplier overlaid.
 - **Product name.** `solmulti` is the folder name, not a brand. The submission needs a name and a one-line pitch.
 
@@ -46,8 +48,13 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 
 ## Learnings
 
-- The public RPC endpoint is unusable for this product. Rate limits and blocked methods arrive fast.
+- The public RPC endpoint serves this product without a key. Two methods fail: `getTokenLargestAccounts` and `getProgramAccounts`. We avoid both.
 - The pending multiplier timestamp is the best explanation device. It shows the mechanic as a process, not a fact.
-- Not every xStock carries a live multiplier. Several read exactly 1.0. The list must not imply uniform behaviour.
+- Not every xStock carries a live multiplier. TSLAx reads exactly 1.0 with no scheduled step. The list must not imply uniform behaviour.
 - CoinGecko holds a dedicated RWA API, not just coin endpoints. It maps assets to issuers and to on-chain addresses.
 - Jupiter documentation states the rebase plainly, in one sentence. Our product supplies the missing visual layer.
+- The multiplier extension holds two values. The RPC picks one by timestamp. Past timestamp means the new value wins. Future timestamp means the current value stays. Two mints proved both branches.
+- The RPC already scales `getTokenSupply` and `uiAmountString`. Our own calculation must match it. That match is a cheap self-check on every request.
+- STRCx carries an increase scheduled for 2026-12-05 01:30 UTC. A pending date in the near future is the strongest teaching asset the app has.
+- The RWA endpoints answer without a key on the public tier. The key buys rate limits, not access. That removes a launch dependency.
+- One issuer holds 128 assets. Twenty of them carry most of the market cap. The top twenty mixes single stocks, ETFs and private companies, so the copy needs the asset kind.

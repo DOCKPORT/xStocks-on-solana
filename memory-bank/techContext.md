@@ -32,9 +32,22 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 | Name | Purpose | Notes |
 | --- | --- | --- |
 | `COINGECKO_API_KEY` | CoinGecko API key | Analyst plan from the hackathon. Server side only. |
-| `SOLANA_RPC_URL` | RPC endpoint with a provider key | Server side only. Never sent to the browser. |
+| `SOLANA_RPC_URL` | Optional RPC override | The keyless public endpoint works. Set this only to raise limits. |
 
-Open: whether the CoinGecko key travels as a header or a query parameter for the RWA endpoints. Confirm in the authentication page before the first call.
+CoinGecko authentication, confirmed in the documentation on 2026-12-03:
+
+- Base URL: `https://pro-api.coingecko.com/api/v3/`.
+- Header, recommended: `x-cg-pro-api-key`.
+- Query parameter: `x_cg_pro_api_key`. Avoid it in production. It leaks through logs and browser history.
+- One credit per successful request. Failed requests cost no credits but count toward the rate limit.
+- Onchain endpoints keep the same scheme under `/onchain`.
+
+Solana RPC, measured 2026-12-03:
+
+- No key is required for this app. `getAccountInfo`, `getMultipleAccounts` and `getTokenAccountsByOwner` answer on `https://api.mainnet-beta.solana.com`.
+- Twenty back-to-back `getAccountInfo` calls all returned 200.
+- `getTokenLargestAccounts` answered 429 on every attempt.
+- `getProgramAccounts` answered 403. The endpoint blocks that method.
 
 ## Data sources
 
@@ -52,6 +65,42 @@ Open: whether the CoinGecko key travels as a header or a query parameter for the
 
 Notes from the documentation: `tokens[].platforms` holds the chain name and the contract address, which gives the Solana mint. Pass `tokens=true` to include it. Cache windows run at 30 seconds for markets and 30 seconds on the paid plan.
 
+### xStocks issuer scope
+
+- Issuer id: `xstocks-ecosystem`. Name: xStocks. Parent: Backed Assets.
+- Asset count on 2026-12-04: 128.
+- The keyless public tier serves the RWA endpoints. Measured on 2026-12-04 against `https://api.coingecko.com/api/v3`: `/rwas/issuers/list` and `/rwas/markets?issuer=xstocks-ecosystem` both returned data. The Pro key raises limits only.
+- Order and page: `order=market_cap_desc`, `per_page=20`.
+
+Top 20 by tokenized market cap, read 2026-12-04:
+
+| Rank | Symbol | Name | Market cap (USD) |
+| --- | --- | --- | --- |
+| 1 | nvda | Nvidia | 375,514,709 |
+| 2 | crcl | Circle Internet Group | 276,537,739 |
+| 3 | spcx | SpaceX | 256,562,851 |
+| 4 | googl | Alphabet Class A | 204,461,034 |
+| 5 | spy | SPDR S&P 500 ETF Trust | 201,197,866 |
+| 6 | qqq | Invesco QQQ ETF | 154,331,800 |
+| 7 | strc | Strategy PP Variable | 132,289,939 |
+| 8 | mstr | Strategy | 128,041,255 |
+| 9 | tsla | Tesla | 126,329,023 |
+| 10 | mu | Micron Technology | 101,745,851 |
+| 11 | ant | Anthropic | 85,676,574 |
+| 12 | intc | Intel | 78,027,152 |
+| 13 | sndk | SanDisk | 39,873,756 |
+| 14 | meta | Meta Platforms | 38,745,535 |
+| 15 | skhy | SK Hynix ADR | 38,340,205 |
+| 16 | aapl | Apple | 37,276,803 |
+| 17 | amzn | Amazon | 35,378,109 |
+| 18 | tqqq | ProShares UltraPro QQQ | 32,880,036 |
+| 19 | coin | Coinbase | 29,328,369 |
+| 20 | slv | iShares Silver Trust | 26,001,289 |
+
+The set mixes three kinds of asset: single stocks, ETFs, and private companies such as SpaceX and Anthropic. Copy must name the kind where it matters.
+
+Open verification: the token-to-mint mapping. A probe of `/rwas/nvda?tokens=true` returned a null token list. Confirm the parameter and the response shape before the join. The Jupiter search route returns Solana mints for the same symbols and serves as a fallback.
+
 ### Solana RPC
 
 - `getAccountInfo` with `jsonParsed` on a mint: decimals, supply, extensions, metadata.
@@ -62,21 +111,35 @@ Notes from the documentation: `tokens[].platforms` holds the chain name and the 
 
 Read with the public endpoint at `api.mainnet-beta.solana.com`.
 
-| Symbol | Mint | Decimals | Multiplier |
+| Symbol | Mint | Effective multiplier | Effective since |
 | --- | --- | --- | --- |
-| TSLAx | `XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB` | 8 | 1 |
-| KOx | `XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ` | — | 1.0225601246249238 |
-| SPYx | `XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W` | — | 1.0057321559499792 |
-| QQQx | `Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ` | — | 1.0027250296551051 |
-| VZx | `Xs4VKGG8TTan8UN3mC1ufsDMamBtBLE4Ahfkyv2tfuy` | — | 1 |
-| MOx | `XsztStxbbGZE63p8DyD8YCpzyWFJwwy2PNcyaf3cZz8` | — | 1 |
+| TSLAx | `XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB` | 1 | none |
+| KOx | `XsaBXg8dU5cPM6ehmVctMkVqoiRG2ZjMo1cyBJ3AykQ` | 1.026514364839541 | 2026-12-01 01:30 UTC |
+| SPYx | `XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W` | 1.007474126658766 | 2026-10-31 13:45 UTC |
+| QQQx | `Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ` | 1.0034560758968376 | 2026-09-19 23:00 UTC |
+| VZx | `Xs4VKGG8TTan8UN3mC1ufsDMamBtBLE4Ahfkyv2tfuy` | 1.0106850053937433 | 2026-10-13 00:30 UTC |
+| MOx | `XsztStxbbGZE63p8DyD8YCpzyWFJwwy2PNcyaf3cZz8` | 1.011004107067 | 2026-09-15 00:30 UTC |
+| STRCx | `Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH` | 1.1107874769543729 | earlier step, pending 1.1111702431421877 on 2026-12-05 01:30 UTC |
 
-The extension carries a pending timestamp. KOx showed a future effective time, so a scheduled increase exists.
+Decimals read 8 on every xStock checked so far. Read decimals per mint. Do not hardcode.
+
+**Critical field rule.** Two branches, both proven on chain:
+
+- Timestamp in the past: the effective value is `newMultiplier`.
+- Timestamp in the future, or zero: the effective value is `multiplier`.
+
+Proof one. KOx carries `multiplier` 1.0225601246249238 and `newMultiplier` 1.026514364839541 with a timestamp of 2026-12-01, in the past. `getTokenSupply` returned a scaled supply equal to raw times the larger value.
+
+Proof two. STRCx carries `multiplier` 1.1107874769543729 and `newMultiplier` 1.1111702431421877 with a timestamp of 2026-12-05 01:30 UTC, in the future. `getTokenSupply` returned 521,980.30484058 for a raw value of 469,919.14805502. The ratio equals 1.1107874769543642, the smaller value.
+
+Consequence for the product: the RPC already applies the correct multiplier. STRCx holds a scheduled increase two days from today. That pending date is the clearest live demonstration of the mechanic.
 
 ## Measured limits
 
-- The public RPC endpoint answered 429 for `getTokenLargestAccounts` and 403 for `getProgramAccounts`. Use a provider key.
-- Public RPC `uiAmount` does not include the multiplier. We compute it.
+- Keyless public RPC covers every method this app needs: account reads, batch reads and owner token accounts.
+- `getTokenLargestAccounts` returns 429 and `getProgramAccounts` returns 403 on the public endpoint.
+- The RPC applies the effective multiplier to `uiAmountString` and to `getTokenSupply`. The value matched the `newMultiplier` field exactly on two mints.
+- We still compute the multiplier, the scaled supply and the effective balance ourselves. The UI must show the arithmetic.
 - Jupiter token search helped enumerate xStocks mints. Do not depend on it in production.
 
 ## Local commands

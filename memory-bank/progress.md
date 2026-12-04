@@ -16,7 +16,6 @@ Last updated: 2026-12-03
 
 - No application code. No HTML, no CSS, no JavaScript, no Python.
 - No deployment. No Vercel project. No environment variables set.
-- No RPC provider account.
 - No CoinGecko key in an environment. The key exists; the wiring does not.
 - No demo video.
 - No submission answers.
@@ -28,7 +27,7 @@ Last updated: 2026-12-03
 | Issue | Effect | Fix |
 | --- | --- | --- |
 | Node 18.19.1 | Blocks the `skills` CLI and some Solana tooling | Ignore during the hackathon window |
-| Public RPC limits | 429 and 403 on useful methods | Provider key in `SOLANA_RPC_URL` |
+| Public RPC limits | 429 on `getTokenLargestAccounts`, 403 on `getProgramAccounts` | Avoid both methods. Every method we need works. |
 | Vercel CLI absent | No local function runs | Install at first deploy |
 | Two Cline settings copies | Only one is live | Edit `/home/dockport/.cline/data/settings/cline_mcp_settings.json` |
 
@@ -42,6 +41,9 @@ Last updated: 2026-12-03
 - **2026-12-03 — Tracks.** Consumer Apps primary. Trading and Financial Markets secondary.
 - **2026-12-03 — Git index repaired.** The index file held zero bytes. It was removed and rebuilt with `git add -A`. Eighty-one entries now sit in the index. Six of them are memory bank files.
 - **2026-12-03 — Ignore rules.** `.gitignore` covers Python caches, virtual environments, `.vercel`, `.env` files and OS noise. Skill copies stay tracked until the user decides otherwise.
+- **2026-12-04 — One issuer.** Scope is xStocks by Backed, CoinGecko id `xstocks-ecosystem`. Every other issuer leaves the product.
+- **2026-12-04 — Twenty assets.** The set is the top 20 xStocks by tokenized market cap. A curated allowlist file holds the symbols and mints. The build refreshes it from CoinGecko.
+- **2026-12-04 — Keyless RWA.** The CoinGecko RWA endpoints answer on the public tier. The Pro key raises limits only, so no launch dependency exists.
 
 ## Status by area
 

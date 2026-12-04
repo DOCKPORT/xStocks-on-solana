@@ -4,6 +4,8 @@
 
 Tokenized equities reached Solana in size. The dividend story stays invisible.
 
+We cover one issuer: xStocks by Backed. That issuer runs about 128 assets on Solana, from Nvidia to Coca-Cola. Narrow scope buys depth. Twenty assets explain better than a hundred.
+
 A holder sees 10.0 TSLAx in a wallet. The issuer site shows the same 10.0. Nobody shows the 1.02 multiplier that turns 10.0 into 10.2.
 
 The gap is not technical. It is presentational. The chain holds the answer inside a Token-2022 extension. No consumer product exposes it in plain language.
@@ -57,6 +59,14 @@ Address input. For each supported asset in that wallet: symbol, raw amount, mult
 - State the source under each figure: CoinGecko or Solana RPC, with a timestamp.
 - Separate the active multiplier from a pending one.
 - Never claim a cash dividend payment. The product shows a multiplier.
+
+## Issuer scope
+
+One issuer, fixed. xStocks by Backed Assets. The brand on screen is xStocks. The issuer page names Backed.
+
+The set holds twenty assets. Selection rule: highest tokenized market cap first, read from CoinGecko. The set refreshes at build time, not on every request. A stable list beats a moving list during a demo.
+
+Assets differ. Some pay no dividend and hold a multiplier of 1. Some carry a dated increase. The copy must cover both cases without apology.
 
 ## Competitive frame
 
