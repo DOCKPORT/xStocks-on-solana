@@ -23,16 +23,16 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Added the Solana mint for every ticker. All 21 passed the RPC check: Token-2022 program, symbol matches the ticker, multiplier extension present, Backed as authority, 8 decimals.
 - Chose the read path. The browser calls our own functions; each function reads its provider live; nothing is stored on the server; the browser caches each response for 60 seconds.
 - Split the data into two providers. The chain provider reads Solana RPC and needs no key. The market provider reads CoinGecko with a key from the environment. The browser joins the two payloads on ticker; no server-side merge exists.
+- Built `modules/chain.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
 
 ## Next steps, in order
 
-1. Create the Vercel project file and the local `.env.example`. Skip `requirements.txt` while dependencies stay at zero.
-2. Build the chain provider: one module plus `/api/chain`, returning decimals, raw supply, scaled supply and both multiplier values for all 21 mints in one call.
-3. Build the market provider: one module plus `/api/market`, reading the key from the environment with `os.environ`.
-4. Build the three static pages. The browser joins both payloads on ticker.
-5. Build `/api/wallet`.
-6. Add the 60-second browser cache, the stale markers and the refresh control.
-7. Record the demo video and write the two submission answers.
+1. Build the market provider: one module plus `/api/market`, reading the key from the environment with `os.environ`.
+2. Create the Vercel project file and the local `.env.example`. Skip `requirements.txt` while dependencies stay at zero.
+3. Build the three static pages. The browser joins both payloads on ticker.
+4. Build `/api/wallet`.
+5. Add the 60-second browser cache, the stale markers and the refresh control.
+6. Record the demo video and write the two submission answers.
 
 ## Open decisions
 
@@ -62,5 +62,6 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - The multiplier extension holds two values. The RPC picks one by timestamp. Past timestamp means the new value wins. Future timestamp means the current value stays. Two mints proved both branches.
 - The RPC already scales `getTokenSupply` and `uiAmountString`. Our own calculation must match it. That match is a cheap self-check on every request.
 - STRCx carries an increase scheduled for 2026-12-05 01:30 UTC. A pending date in the near future is the strongest teaching asset the app has.
+- The scheduled step landed during the build. STRCx moved from 1.1107874769543729 to 1.1111702431421877, and GOOGLx from 1.0023772500603487 to 1.0029181453141018, with no code change. The timestamp rule resolved both by itself. This is the clearest proof the mechanic works as described.
 - The RWA endpoints answer without a key on the public tier. The key buys rate limits, not access. That removes a launch dependency.
 - One issuer holds 128 assets. The 21 listed assets carry most of the market cap. The set mixes single stocks, ETFs and private companies, so the copy needs the asset kind.

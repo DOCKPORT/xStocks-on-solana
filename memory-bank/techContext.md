@@ -16,6 +16,7 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 - Frontend: HTML, CSS, vanilla JavaScript. No framework, no build step.
 - Backend: Python serverless functions on Vercel, in `/api`.
+- Modules: `modules/tickers.py` holds the table, `modules/chain.py` reads Solana RPC. The market provider follows the same pattern.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
@@ -122,7 +123,9 @@ Open verification: the token-to-mint mapping. A probe of `/rwas/nvda?tokens=true
 
 Read with the public endpoint at `api.mainnet-beta.solana.com`.
 
-All 21 tickers now carry a verified mint in `modules/tickers.py`. The table below samples the multipliers, not the mapping. On 2026-12-04, eleven of the 21 mints read a multiplier above 1 and ten read exactly 1.
+All 21 tickers now carry a verified mint in `modules/tickers.py`. The table below samples the multipliers, not the mapping. Multipliers move, so treat the module as the live source and this table as a dated sample.
+
+One outlier, confirmed against `getTokenSupply`: SNDKx carries `newMultiplier` 8 with a past timestamp, so the chain applies a multiplier of 8. Raw supply 4,207,846,461,282 becomes 336,627.71690256 scaled. Our figure matches the RPC exactly.
 
 | Symbol | Mint | Effective multiplier | Effective since |
 | --- | --- | --- | --- |
