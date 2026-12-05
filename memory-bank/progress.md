@@ -13,6 +13,7 @@ Last updated: 2026-12-03
 - The hackathon rules, tracks, deadline and submission fields are recorded.
 - `modules/tickers.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
 - `modules/chain.py` reads Solana RPC in one batched call and returns typed rows: decimals, raw supply, active multiplier, pending multiplier and date, effective multiplier and scaled supply. It runs three ways: the editor Run button, `python3 modules/chain.py`, or `./modules/chain.py`. A full read of 21 mints took about 450 ms. The printed supply column shows whole tokens, not base units.
+- `modules/market.py` reads CoinGecko and returns price and 24-hour change per ticker. It maps a CoinGecko symbol to our ticker by stripping the trailing `x`. All 21 tickers matched against the live pro tier. The key comes from the environment, then from the git-ignored `modules/market_key.py`.
 
 ## What is left
 
@@ -56,6 +57,8 @@ Last updated: 2026-12-03
 - **2026-12-04 — Two providers.** Chain and market run as separate modules with separate endpoints. No server-side merge, and no module imports the other. The CoinGecko key comes from a local `.env` in development and from Vercel environment variables in production. The key never enters git.
 - **2026-12-04 — Chain module built.** `modules/chain.py` reads all 21 mints in one `getMultipleAccounts` call. It computes the effective multiplier from the pending timestamp, prints a local table, and returns None for a missing account instead of failing the batch.
 - **2026-12-05 — Chain module polished.** Added a shebang, the execute bit and a dual import, so the file runs from the editor button, from a direct path and from `-m`. The table prints supply in whole tokens with separators.
+- **2026-12-05 — Market module built.** `modules/market.py` reads the CoinGecko issuer markets endpoint and keeps only our tickers. Market cap is left out by design; we compute it as price times scaled supply. The key lives in `modules/market_key.py`, which `.gitignore` excludes, with the environment variable taking precedence.
+- **2026-12-05 — No refactor.** `modules/chain.py` stays as written. The length comes from documentation and strict typing, not from shared logic.
 
 ## Status by area
 

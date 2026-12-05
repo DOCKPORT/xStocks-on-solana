@@ -29,7 +29,7 @@ Two independent calls, joined in the browser.
 
 1. Browser calls `GET /api/chain` for on-chain figures, and `GET /api/market` for market figures.
 2. The chain function reads one `getMultipleAccounts` call covering every mint in `modules/tickers.py`. It returns decimals, raw supply, scaled supply, active multiplier, pending multiplier and the pending effective date.
-3. The market function reads the CoinGecko RWA markets endpoint, keeps the rows whose symbol is in `TICKERS`, and returns price, market cap and volume.
+3. The market function reads the CoinGecko RWA markets endpoint, keeps the rows whose symbol is in `TICKERS`, and returns price and 24-hour change. Market cap and volume stay out; we compute market cap from price and scaled supply.
 4. The browser joins the two payloads on ticker and renders.
 5. The two payloads cache separately, each with its own timestamp.
 

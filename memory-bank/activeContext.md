@@ -24,15 +24,17 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Chose the read path. The browser calls our own functions; each function reads its provider live; nothing is stored on the server; the browser caches each response for 60 seconds.
 - Split the data into two providers. The chain provider reads Solana RPC and needs no key. The market provider reads CoinGecko with a key from the environment. The browser joins the two payloads on ticker; no server-side merge exists.
 - Built `modules/chain.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
+- Built `modules/market.py` and `modules/market_key.py`. The key file holds one raw string, stays out of git, and the environment variable wins over it. All 21 tickers matched real data in a pipeline check.
 
 ## Next steps, in order
 
-1. Build the market provider: one module plus `/api/market`, reading the key from the environment with `os.environ`.
-2. Create the Vercel project file and the local `.env.example`. Skip `requirements.txt` while dependencies stay at zero.
-3. Build the three static pages. The browser joins both payloads on ticker.
-4. Build `/api/wallet`.
-5. Add the 60-second browser cache, the stale markers and the refresh control.
-6. Record the demo video and write the two submission answers.
+1. Paste the CoinGecko key into `modules/market_key.py`, then run the market module once against the pro tier.
+2. Create the Vercel project file and the local `.env.example`.
+3. Build `/api/chain` and `/api/market`, thin handlers over the two modules.
+4. Build the three static pages. The browser joins both payloads on ticker.
+5. Build `/api/wallet`.
+6. Add the 60-second browser cache, the stale markers and the refresh control.
+7. Record the demo video and write the two submission answers.
 
 ## Open decisions
 
@@ -49,7 +51,7 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Minimal, focused changes. No refactoring without a request.
 - Strict typing in Python. Descriptive names in JavaScript.
 - No test files or test harnesses in the source tree. Validate in a scratch folder.
-- No commits by the agent. The user commits.
+- Git belongs to the user alone. The agent runs no command that changes the index or history: no `add`, no `commit`, no `restore`, no `reset`, no branch or remote change. Read-only git commands are fine.
 - No screenshots for UI verification. Read the code and the responses.
 
 ## Learnings

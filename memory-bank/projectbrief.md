@@ -17,7 +17,7 @@ The answer on Solana is not a cash payment. The issuer reinvests the dividend an
 
 A single web app with three jobs:
 
-1. List the xStocks in the registry, with price, market cap, volume and the current multiplier.
+1. List the xStocks in the registry, with price, market cap and the current multiplier.
 2. Explain the multiplier mechanic, with live numbers from real mints.
 3. Show a wallet view: raw amount, applied multiplier, effective amount.
 

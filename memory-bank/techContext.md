@@ -16,7 +16,7 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 - Frontend: HTML, CSS, vanilla JavaScript. No framework, no build step.
 - Backend: Python serverless functions on Vercel, in `/api`.
-- Modules: `modules/tickers.py` holds the table, `modules/chain.py` reads Solana RPC. The market provider follows the same pattern.
+- Modules: `modules/tickers.py` holds the table, `modules/chain.py` reads Solana RPC, `modules/market.py` reads CoinGecko. The market key lives in `modules/market_key.py`, which git ignores.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
@@ -38,11 +38,14 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 Key handling:
 
-- The key never enters the repository. `.gitignore` excludes `.env` and `.env.*`.
-- Local development: keep the key in a local `.env` file, or export it in the shell. The Vercel CLI dev server loads `.env`.
+- The key never enters the repository. `.gitignore` excludes `.env`, `.env.*` and `modules/market_key.py`.
+- Order of resolution: `COINGECKO_API_KEY` from the environment first, then the local `modules/market_key.py`. An empty value counts as missing.
+- `modules/market_key.py` holds one raw string and is created empty. Vercel never sees this file, so the environment variable wins in production.
+- Local development: paste the key into that file, or export the variable in the shell. The Vercel CLI dev server loads `.env`.
 - Production and preview: set the same variable name in Vercel Project Settings, for both environments.
 - Read the value inside the request handler with `os.environ`, not at import time. A missing key then fails one request, not the whole bundle.
-- A missing or empty key must return a clear failure with a short message. Never fall back to the keyless tier by accident.
+- A missing key must return a clear failure with a short message. Never fall back to the keyless tier by accident.
+- Measured 2026-12-05: the public base `api.coingecko.com` rejects the `x-cg-pro-api-key` header with error 10010. Send that header only to `pro-api.coingecko.com`.
 
 CoinGecko authentication, confirmed in the documentation on 2026-12-03:
 
