@@ -36,7 +36,7 @@ Run locally::
 Environment:
 
 - ``SOLANA_RPC_URL`` overrides the public endpoint. No key is required.
-"""
+"""  # noqa: EXE001
 
 from __future__ import annotations
 
