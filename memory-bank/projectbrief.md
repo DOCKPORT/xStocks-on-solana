@@ -45,7 +45,7 @@ Long Tail hackathon by CoinGecko API and Superteam.
 In scope:
 
 - One issuer only: xStocks, issued by Backed. CoinGecko issuer id `xstocks-ecosystem`.
-- The supplied set holds 21 tickers, in the owner's order. Membership lives in `modules/assets.py`. The count is not a rule. "Top 20" is a rough label.
+- The supplied set holds 21 tickers, in the owner's order. Membership lives in `modules/tickers.py`. The count is not a rule. "Top 20" is a rough label.
 - Asset list with multiplier, price and market cap.
 - Asset detail page with multiplier history and the pending change.
 - Wallet lookup by Solana address.

@@ -64,7 +64,7 @@ Address input. For each supported asset in that wallet: symbol, raw amount, mult
 
 One issuer, fixed. xStocks by Backed Assets. The brand on screen is xStocks. The issuer page names Backed.
 
-The set holds 21 tickers, chosen by the owner. Membership lives in `modules/assets.py`. CoinGecko supplies the market data, not the membership. A hand-picked list stays stable through a demo, while an automatic ranking shifts by the hour.
+The set holds 21 tickers, chosen by the owner. Membership lives in `modules/tickers.py`. CoinGecko supplies the market data, not the membership. A hand-picked list stays stable through a demo, while an automatic ranking shifts by the hour.
 
 The count is loose. "Top 20" is a label for the idea, not a limit on the list. Copy must never promise an exact number.
 

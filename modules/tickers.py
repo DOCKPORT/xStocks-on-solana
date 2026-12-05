@@ -1,4 +1,4 @@
-"""Hardcoded asset list for Multipliers on Solana.
+"""Hardcoded ticker list for Multipliers on Solana.
 
 One source of truth for the tickers the app lists, and their Solana mint
 addresses. Scope: xStocks only. Nothing else belongs here. No fetching,

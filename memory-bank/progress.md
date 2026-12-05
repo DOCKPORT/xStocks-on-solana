@@ -11,7 +11,7 @@ Last updated: 2026-12-03
 - The arithmetic is proven by hand with live mints.
 - The CoinGecko RWA endpoint family is documented and mapped to our screens.
 - The hackathon rules, tracks, deadline and submission fields are recorded.
-- `modules/assets.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
+- `modules/tickers.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
 
 ## What is left
 
@@ -45,11 +45,12 @@ Last updated: 2026-12-03
 - **2026-12-04 — One issuer.** Scope is xStocks by Backed, CoinGecko id `xstocks-ecosystem`. Every other issuer leaves the product.
 - **2026-12-04 — Twenty assets.** The set is the top 20 xStocks by tokenized market cap. A curated allowlist file holds the symbols and mints. The build refreshes it from CoinGecko.
 - **2026-12-04 — Keyless RWA.** The CoinGecko RWA endpoints answer on the public tier. The Pro key raises limits only, so no launch dependency exists.
-- **2026-12-04 — Registry module.** `modules/assets.py` is the one source of truth for tickers. Shared code lives in `modules/`. The `/api` folder holds route handlers only. The asset module carries no fetching, no calls and no lookups.
+- **2026-12-04 — Registry module.** `modules/tickers.py` is the one source of truth for tickers. Shared code lives in `modules/`. The `/api` folder holds route handlers only. The asset module carries no fetching, no calls and no lookups.
 - **2026-12-04 — Product name.** The official name is Multipliers on Solana. The repository folder stays `solmulti`. Code, docs and the submission use the official name.
 - **2026-12-04 — Tickers loaded.** `TICKERS` holds 21 xStock symbols in the owner's order, with a lowercase trailing `x`. Membership lives in code, not in a query. CoinGecko supplies market data only.
 - **2026-12-04 — Loose count.** "Top 20" is a rough label. The list holds 21 and stays as supplied. No code enforces a count, and no copy promises one.
-- **2026-12-04 — Mints added.** All 21 tickers now map to a Solana mint in `modules/assets.py`. An external token list supplied the seed once; the Solana RPC supplied the proof. Each account is Token-2022, carries the matching symbol, holds the multiplier extension and names Backed as authority.
+- **2026-12-04 — Mints added.** All 21 tickers now map to a Solana mint in `modules/tickers.py`. An external token list supplied the seed once; the Solana RPC supplied the proof. Each account is Token-2022, carries the matching symbol, holds the multiplier extension and names Backed as authority.
+- **2026-12-04 — Module renamed.** `modules/assets.py` became `modules/tickers.py`. The table keeps the names `ASSETS` and `TICKERS`.
 
 ## Status by area
 

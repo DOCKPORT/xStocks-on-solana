@@ -23,7 +23,7 @@ The browser never holds a secret. The browser never calls CoinGecko or the RPC p
 4. Function joins both sets on the mint address and returns one list.
 5. Browser renders from a single JSON response.
 
-Scope rule: one issuer, and the curated list in `modules/assets.py`. The list never mixes issuers. Runtime code reads the module. No route, template or script repeats the tickers.
+Scope rule: one issuer, and the curated list in `modules/tickers.py`. The list never mixes issuers. Runtime code reads the module. No route, template or script repeats the tickers.
 
 ### Asset detail
 
