@@ -14,6 +14,7 @@ Last updated: 2026-12-03
 - `modules/tickers.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
 - `modules/chain.py` reads Solana RPC in one batched call and returns typed rows: decimals, raw supply, active multiplier, pending multiplier and date, effective multiplier and scaled supply. It runs three ways: the editor Run button, `python3 modules/chain.py`, or `./modules/chain.py`. A full read of 21 mints took about 450 ms. The printed supply column shows whole tokens, not base units.
 - `modules/market.py` reads CoinGecko and returns price and 24-hour change per ticker. It maps a CoinGecko symbol to our ticker by stripping the trailing `x`. All 21 tickers matched against the live pro tier. The key comes from the environment, then from the git-ignored `modules/market_key.py`.
+- `modules/wallet.py` takes a Solana address and returns the supported assets it holds: exact token amount, multiplier, multiplied amount. The base-unit integer stays in the data for the future JSON payload, while the printout shows the token figure, so 467438583 base units print as 4.67438583. It validates base58 and 32 bytes locally, reads balances in one program-wide call, and says nothing about assets the wallet does not hold. A heavy wallet took about 1.8 s.
 
 ## What is left
 
@@ -59,6 +60,7 @@ Last updated: 2026-12-03
 - **2026-12-05 — Chain module polished.** Added a shebang, the execute bit and a dual import, so the file runs from the editor button, from a direct path and from `-m`. The table prints supply in whole tokens with separators.
 - **2026-12-05 — Market module built.** `modules/market.py` reads the CoinGecko issuer markets endpoint and keeps only our tickers. Market cap is left out by design; we compute it as price times scaled supply. The key lives in `modules/market_key.py`, which `.gitignore` excludes, with the environment variable taking precedence.
 - **2026-12-05 — No refactor.** `modules/chain.py` stays as written. The length comes from documentation and strict typing, not from shared logic.
+- **2026-12-05 — Wallet module built.** `modules/wallet.py` inspects one address and lists held xStocks only. The balances come from one program-wide `getTokenAccountsByOwner` call, because 21 mint-filtered calls hit 429 on the public endpoint. Verified against the RPC's own `uiAmountString`: our multiplied balance matched the sum of the chain's scaled amounts to the last digit.
 
 ## Status by area
 

@@ -157,6 +157,7 @@ Consequence for the product: the RPC already applies the correct multiplier. STR
 
 - Keyless public RPC covers every method this app needs: account reads, batch reads and owner token accounts.
 - `getTokenLargestAccounts` returns 429 and `getProgramAccounts` returns 403 on the public endpoint.
+- Measured 2026-12-05: twenty-one back-to-back `getTokenAccountsByOwner` calls with a mint filter trigger 429 on the public endpoint. One call scoped to the Token-2022 program answers fine, even for a wallet with thousands of accounts.
 - The RPC applies the effective multiplier to `uiAmountString` and to `getTokenSupply`. The value matched the `newMultiplier` field exactly on two mints.
 - We still compute the multiplier, the scaled supply and the effective balance ourselves. The UI must show the arithmetic.
 - Jupiter token search helped enumerate xStocks mints. Do not depend on it in production.

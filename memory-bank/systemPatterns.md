@@ -51,7 +51,7 @@ Scope rule: one issuer, and the curated list in `modules/tickers.py`. The list n
 ### Wallet
 
 1. Browser calls `GET /api/wallet?address=<base58>`.
-2. Function validates the address, reads owner token accounts for Token-2022 with a mint filter per supported asset, and keeps only supported mints.
+2. Function validates the address and reads one `getTokenAccountsByOwner` call scoped to the Token-2022 program. It keeps accounts whose mint is in `ASSETS` and sums them per mint.
 3. Function applies the multiplier per asset and returns raw and effective amounts.
 4. Market value, if shown, comes from the separate market payload that the browser already holds.
 

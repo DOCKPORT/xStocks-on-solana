@@ -25,16 +25,15 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Split the data into two providers. The chain provider reads Solana RPC and needs no key. The market provider reads CoinGecko with a key from the environment. The browser joins the two payloads on ticker; no server-side merge exists.
 - Built `modules/chain.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
 - Built `modules/market.py` and `modules/market_key.py`. The key file holds one raw string, stays out of git, and the environment variable wins over it. All 21 tickers matched real data in a pipeline check.
+- Built `modules/wallet.py` with a terminal prompt. It lists held xStocks, raw and multiplied. Balances come from one program-wide call after a burst of mint filters hit 429.
 
 ## Next steps, in order
 
-1. Paste the CoinGecko key into `modules/market_key.py`, then run the market module once against the pro tier.
-2. Create the Vercel project file and the local `.env.example`.
-3. Build `/api/chain` and `/api/market`, thin handlers over the two modules.
-4. Build the three static pages. The browser joins both payloads on ticker.
-5. Build `/api/wallet`.
-6. Add the 60-second browser cache, the stale markers and the refresh control.
-7. Record the demo video and write the two submission answers.
+1. Create the Vercel project file and the local `.env.example`.
+2. Build `/api/chain`, `/api/market` and `/api/wallet`, thin handlers over the three modules.
+3. Build the three static pages. The browser joins both payloads on ticker.
+4. Add the 60-second browser cache, the stale markers and the refresh control.
+5. Record the demo video and write the two submission answers.
 
 ## Open decisions
 
