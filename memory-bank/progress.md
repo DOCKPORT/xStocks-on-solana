@@ -51,6 +51,8 @@ Last updated: 2026-12-03
 - **2026-12-04 — Loose count.** "Top 20" is a rough label. The list holds 21 and stays as supplied. No code enforces a count, and no copy promises one.
 - **2026-12-04 — Mints added.** All 21 tickers now map to a Solana mint in `modules/tickers.py`. An external token list supplied the seed once; the Solana RPC supplied the proof. Each account is Token-2022, carries the matching symbol, holds the multiplier extension and names Backed as authority.
 - **2026-12-04 — Module renamed.** `modules/assets.py` became `modules/tickers.py`. The table keeps the names `ASSETS` and `TICKERS`.
+- **2026-12-04 — Live reads, no storage.** Every figure comes from CoinGecko and Solana RPC at request time. No database and no snapshot file exist. One `getMultipleAccounts` call covers all 21 mints. The browser caches each response for 60 seconds and prints the read time.
+- **2026-12-04 — Two providers.** Chain and market run as separate modules with separate endpoints. No server-side merge, and no module imports the other. The CoinGecko key comes from a local `.env` in development and from Vercel environment variables in production. The key never enters git.
 
 ## Status by area
 

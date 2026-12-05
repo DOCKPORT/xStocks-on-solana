@@ -21,15 +21,17 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Loaded 21 tickers into `TICKERS`, in the owner's order. The trailing `x` stays lowercase on every ticker. Import, duplicate check and casing check all pass.
 - Settled the count. 21 stays. "Top 20" was a rough label, not a rule, so the list is not padded or trimmed to reach twenty.
 - Added the Solana mint for every ticker. All 21 passed the RPC check: Token-2022 program, symbol matches the ticker, multiplier extension present, Backed as authority, 8 decimals.
+- Chose the read path. The browser calls our own functions; each function reads its provider live; nothing is stored on the server; the browser caches each response for 60 seconds.
+- Split the data into two providers. The chain provider reads Solana RPC and needs no key. The market provider reads CoinGecko with a key from the environment. The browser joins the two payloads on ticker; no server-side merge exists.
 
 ## Next steps, in order
 
-1. Create the Vercel project settings file and the dependency file.
-2. Build one Python function that returns the multiplier for a mint. Prove the read path from inside the app.
-3. Build `/api/assets`. Join CoinGecko RWA market data with the multiplier read.
-4. Build the three static pages against that response.
+1. Create the Vercel project file and the local `.env.example`. Skip `requirements.txt` while dependencies stay at zero.
+2. Build the chain provider: one module plus `/api/chain`, returning decimals, raw supply, scaled supply and both multiplier values for all 21 mints in one call.
+3. Build the market provider: one module plus `/api/market`, reading the key from the environment with `os.environ`.
+4. Build the three static pages. The browser joins both payloads on ticker.
 5. Build `/api/wallet`.
-6. Add caching and the stale markers.
+6. Add the 60-second browser cache, the stale markers and the refresh control.
 7. Record the demo video and write the two submission answers.
 
 ## Open decisions

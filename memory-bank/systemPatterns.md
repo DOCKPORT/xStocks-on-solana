@@ -4,24 +4,42 @@
 
 Static frontend plus Python serverless functions. One repository on Vercel.
 
-The browser never holds a secret. The browser never calls CoinGecko or the RPC provider directly. It calls our own endpoints.
+The browser never holds a secret. The browser never calls CoinGecko or the RPC provider directly. It calls our own endpoints, on our own domain.
+
+## Storage rule
+
+The application stores nothing on the server. No database, no snapshot file, no committed data dumps. Every figure is read live from CoinGecko and Solana RPC at request time.
+
+The only cache lives in the browser, with a short time to live. A repeat visit inside that window skips the function and the network calls.
+
+Each request costs one function start. The function starts, runs, answers and exits. Keep start-up cheap: standard library only for HTTP, no heavy imports.
 
 ## Component map
 
 - **Static assets.** `index.html`, `asset.html`, `wallet.html`, plus `assets/css` and `assets/js`. Served by the Vercel CDN.
 - **Python functions.** Files in `/api`. Each file answers one route.
-- **Shared Python module.** One module for the CoinGecko client, the RPC client, the multiplier math and the cache. Functions import it. Do not copy logic into each function.
+- **Shared module.** `modules/tickers.py` holds the asset table. Each provider adds its own module under `modules/`. The multiplier arithmetic lives in one small shared helper. Providers never import each other.
 - **Config.** One secret and one optional override live in Vercel environment variables.
 
 ## Request flows
 
 ### Asset list
 
-1. Browser calls `GET /api/assets`.
-2. Function reads CoinGecko `/rwas/markets?issuer=xstocks-ecosystem` for price, market cap and volume, then keeps the rows whose symbol matches `TICKERS`.
-3. Function resolves the Solana mint for each asset from `/rwas/{id}?tokens=true`, then reads the mint account for the multiplier.
-4. Function joins both sets on the mint address and returns one list.
-5. Browser renders from a single JSON response.
+Two independent calls, joined in the browser.
+
+1. Browser calls `GET /api/chain` for on-chain figures, and `GET /api/market` for market figures.
+2. The chain function reads one `getMultipleAccounts` call covering every mint in `modules/tickers.py`. It returns decimals, raw supply, scaled supply, active multiplier, pending multiplier and the pending effective date.
+3. The market function reads the CoinGecko RWA markets endpoint, keeps the rows whose symbol is in `TICKERS`, and returns price, market cap and volume.
+4. The browser joins the two payloads on ticker and renders.
+5. The two payloads cache separately, each with its own timestamp.
+
+There is no server-side join. The chain provider and the market provider never call each other, and neither module imports the other.
+
+### Provider modules
+
+- Chain provider: its own module, no key, standard library HTTP to the public RPC.
+- Market provider: its own module, one key from the environment, standard library HTTP to CoinGecko.
+- Each provider owns its endpoint, its error shape and its cache window. A failure in one leaves the other usable.
 
 Scope rule: one issuer, and the curated list in `modules/tickers.py`. The list never mixes issuers. Runtime code reads the module. No route, template or script repeats the tickers.
 
@@ -33,8 +51,9 @@ Scope rule: one issuer, and the curated list in `modules/tickers.py`. The list n
 ### Wallet
 
 1. Browser calls `GET /api/wallet?address=<base58>`.
-2. Function validates the address, reads owner token accounts for Token-2022, filters to supported mints.
+2. Function validates the address, reads owner token accounts for Token-2022 with a mint filter per supported asset, and keeps only supported mints.
 3. Function applies the multiplier per asset and returns raw and effective amounts.
+4. Market value, if shown, comes from the separate market payload that the browser already holds.
 
 ## The multiplier read
 
@@ -65,14 +84,15 @@ Show both numbers on screen. The difference is the product.
 
 ## Caching
 
-- CoinGecko RWA data changes every 30 seconds on paid plans. Cache responses in memory for 30 seconds.
-- Multiplier reads change rarely. Cache for 5 minutes.
-- Send `Cache-Control` headers so the CDN holds results between invocations.
-- Every response carries a `fetched_at` timestamp. The UI prints it.
+- The browser holds the last response for 60 seconds. Store it in memory or `sessionStorage`, keyed by route.
+- Requests inside the window serve the stored copy and touch neither function nor network.
+- Send a short `Cache-Control` header from the function. Seconds, not minutes. The CDN must not hold a stale number longer than the browser does.
+- Every response carries a `fetched_at` timestamp in UTC. The UI prints it next to the figures.
+- A manual refresh control clears the stored copy and forces a read.
 
 ## Failure behavior
 
-- CoinGecko failure: serve the last cached payload with a stale marker.
+- CoinGecko failure: answer from the browser's stored copy, marked stale. When no copy exists, return market data as unavailable and keep the chain figures.
 - RPC failure: serve market data, mark the multiplier as unavailable. Never invent a number.
 - Invalid address: answer with a clear message and a 400 status.
 - One failing asset must not break the list. Return the good rows and a count of failures.

@@ -16,8 +16,9 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 - Frontend: HTML, CSS, vanilla JavaScript. No framework, no build step.
 - Backend: Python serverless functions on Vercel, in `/api`.
-- Dependencies: one HTTP client, declared in `requirements.txt`. Nothing else without a reason.
+- Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
+- Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
 
 ## Vercel specifics
 
@@ -34,6 +35,14 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 | `COINGECKO_API_KEY` | CoinGecko API key | Analyst plan from the hackathon. Server side only. |
 | `SOLANA_RPC_URL` | Optional RPC override | The keyless public endpoint works. Set this only to raise limits. |
 
+Key handling:
+
+- The key never enters the repository. `.gitignore` excludes `.env` and `.env.*`.
+- Local development: keep the key in a local `.env` file, or export it in the shell. The Vercel CLI dev server loads `.env`.
+- Production and preview: set the same variable name in Vercel Project Settings, for both environments.
+- Read the value inside the request handler with `os.environ`, not at import time. A missing key then fails one request, not the whole bundle.
+- A missing or empty key must return a clear failure with a short message. Never fall back to the keyless tier by accident.
+
 CoinGecko authentication, confirmed in the documentation on 2026-12-03:
 
 - Base URL: `https://pro-api.coingecko.com/api/v3/`.
@@ -44,7 +53,7 @@ CoinGecko authentication, confirmed in the documentation on 2026-12-03:
 
 Solana RPC, measured 2026-12-03:
 
-- No key is required for this app. `getAccountInfo`, `getMultipleAccounts` and `getTokenAccountsByOwner` answer on `https://api.mainnet-beta.solana.com`.
+- No key is required for this app's chain provider. `getAccountInfo`, `getMultipleAccounts` and `getTokenAccountsByOwner` answer on `https://api.mainnet-beta.solana.com`.
 - Twenty back-to-back `getAccountInfo` calls all returned 200.
 - `getTokenLargestAccounts` answered 429 on every attempt.
 - `getProgramAccounts` answered 403. The endpoint blocks that method.
