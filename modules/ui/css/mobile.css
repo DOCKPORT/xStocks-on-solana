@@ -5,21 +5,6 @@
    Load this file last, so these rules win the cascade.
    ========================================================================== */
 
-/* The headline metric stacks. The figure leads, the facts follow. */
-.metric {
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-.metric__facts {
-  justify-items: start;
-  text-align: start;
-}
-
-.metric__value {
-  font-size: var(--text-2xl);
-}
-
 /* The top bar drops the source label. The footer still states it. */
 .topbar__meta {
   display: none;
@@ -32,7 +17,7 @@
   padding-inline: var(--space-2);
 }
 
-.table .col-asset {
+.table .col-ticker {
   padding-inline-start: var(--space-3);
 }
 
@@ -54,9 +39,11 @@
   font-size: var(--text-sm);
 }
 
-/* A column a phone cannot spare. The multiplier keeps its place, because it
-   is the reason the page exists. */
-.table .col-price {
+/* Columns a phone cannot spare. The multiplier keeps its place, because it is
+   the reason the page exists. Market cap stays with it, so the pair still tells
+   the story. */
+.table .col-price,
+.table .col-supply {
   display: none;
 }
 

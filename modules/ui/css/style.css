@@ -70,82 +70,24 @@
   max-width: 56ch;
 }
 
-/* --- Card ----------------------------------------------------------------- */
-.card {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-}
-
-/* The hero figure takes the accent line, so the largest number on the page
-   marks the idea the product exists to show. */
-.card--accent {
-  border-color: var(--accent-line);
-  background: var(--bg-surface);
-}
-
-.card__label {
-  margin-block-end: var(--space-3);
-}
-
-/* --- Headline metric ------------------------------------------------------ */
-.metric {
-  display: grid;
-  gap: var(--space-5);
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  align-items: end;
-}
-
-.metric__value {
-  font-family: var(--font-mono);
-  font-size: var(--text-3xl);
-  font-weight: var(--weight-medium);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: var(--tracking-tight);
-}
-
-.metric__asset {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-block-end: var(--space-4);
-}
-
-.metric__hint {
+/* The issuer sits beside the title as a suffix, not as a second title. It
+   keeps the heading metrics and drops to the muted colour. */
+.section-head__sub {
   color: var(--text-muted);
-  font-size: var(--text-sm);
-  max-width: 40ch;
+  font-weight: var(--weight-regular);
 }
 
-.metric__facts {
-  display: grid;
-  gap: var(--space-3);
-  justify-items: end;
-  text-align: end;
-}
-
-.metric__fact-label {
-  display: block;
-  color: var(--text-faint);
-  font-size: var(--text-2xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-}
-
-.metric__fact-value {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--text-md);
-  font-variant-numeric: tabular-nums;
+/* --- Board ---------------------------------------------------------------- */
+/* A list or a form sits on a quiet purple wash, so it reads as a block against
+   the dot field. The fill and the line are flat colours from the theme. */
+.board {
+  background: var(--board-fill);
+  border: 1px solid var(--board-line);
+  border-radius: var(--radius-lg);
 }
 
 /* --- Asset table ---------------------------------------------------------- */
 .table-wrap {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background: var(--bg-surface);
   overflow-x: auto;
 }
 
@@ -168,7 +110,7 @@
   position: sticky;
   inset-block-start: calc(60px + env(safe-area-inset-top));
   z-index: var(--z-raised);
-  background: var(--bg-raised);
+  background: var(--board-head);
   border-block-end: 1px solid var(--border);
   color: var(--text-faint);
   font-family: var(--font-mono);
@@ -195,7 +137,7 @@
 
 /* A name column may wrap on a narrow screen. Every other cell stays on one
    line. */
-.table .col-asset {
+.table .col-ticker {
   white-space: normal;
 }
 
@@ -250,11 +192,21 @@
   font-size: var(--text-2xs);
 }
 
+/* A scheduled step shows the next value with its date under it. A ticker with
+   no scheduled step shows a dash, so the column keeps its width. */
+.sched__value {
+  display: block;
+  color: var(--text-secondary);
+}
+
+.sched__date {
+  display: block;
+  color: var(--text-faint);
+  font-size: var(--text-2xs);
+}
+
 /* --- Panel ---------------------------------------------------------------- */
 .panel {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
   padding: var(--space-5);
 }
 
@@ -290,17 +242,20 @@
   color: var(--text-faint);
 }
 
+/* The submit reads as a solid control, not as the loudest thing on the page.
+   Grey fill, grey line, full-strength text. The accent stays for figures. */
 .panel button {
   min-height: 44px;
   padding: var(--space-2) var(--space-5);
-  background: var(--accent);
-  color: var(--grey-000);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
   border-radius: var(--radius-md);
   font-weight: var(--weight-medium);
 }
 
 .panel button:hover {
-  background: var(--sol-purple-deep);
+  background: var(--bg-active);
 }
 
 /* --- Footer --------------------------------------------------------------- */

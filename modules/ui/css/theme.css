@@ -141,6 +141,13 @@
   --accent-soft: #2b1b42;
   --accent-line: var(--sol-magenta);
 
+  /* Board fill. A section that holds a list or a form sits on a quiet purple
+     wash, so it reads as a block against the dot field. Both values stay flat:
+     no gradient takes part. */
+  --board-fill: color-mix(in srgb, var(--sol-purple) 7%, var(--bg-surface));
+  --board-line: color-mix(in srgb, var(--sol-purple) 30%, var(--border-subtle));
+  --board-head: color-mix(in srgb, var(--sol-purple) 10%, var(--bg-raised));
+
   /* Focus. A solid double ring for access, not a glow. */
   --focus-ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--accent-alt);
 }

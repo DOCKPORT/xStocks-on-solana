@@ -55,68 +55,31 @@
         </p>
       </section>
 
-      <section class="section animate-rise" aria-labelledby="lead-title">
-        <div class="card card--accent">
-          <p class="card__label eyebrow" id="lead-title">
-            Highest multiplier
-          </p>
-          <div class="metric">
-            <div>
-              <div class="metric__asset">
-                <img
-                  class="asset__logo"
-                  src="logos/KOx.png"
-                  alt=""
-                  width="32"
-                  height="32"
-                />
-                <div class="asset__text">
-                  <span class="asset__name">Coca-Cola</span>
-                  <span class="asset__sym">KOx</span>
-                </div>
-              </div>
-              <p class="metric__value js-value" id="lead-multiplier">&mdash;</p>
-              <p class="metric__hint" id="lead-hint">
-                Reading the mint account.
-              </p>
-            </div>
-            <div class="metric__facts">
-              <div>
-                <span class="metric__fact-label">Supply</span>
-                <span class="metric__fact-value js-value" id="lead-supply"
-                  >&mdash;</span
-                >
-              </div>
-              <div>
-                <span class="metric__fact-label">Scaling since</span>
-                <span class="metric__fact-value js-value" id="lead-since"
-                  >&mdash;</span
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="section animate-rise" aria-labelledby="assets-title">
         <div class="section-head">
-          <h2 id="assets-title">Assets</h2>
+          <h2 id="assets-title">
+            Tokenized stocks on Solana<span class="section-head__sub"
+              >&nbsp;&mdash; xStocks</span
+            >
+          </h2>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap board">
           <table class="table">
             <thead>
               <tr>
-                <th scope="col" class="col-asset">Asset</th>
+                <th scope="col" class="col-ticker">Ticker</th>
                 <th scope="col" class="col-price num">Price</th>
                 <th scope="col" class="num">24h</th>
+                <th scope="col" class="col-cap num">Market cap</th>
                 <th scope="col" class="num">Multiplier</th>
-                <th scope="col" class="num">Multiplied supply</th>
+                <th scope="col" class="col-sched num">Scheduled</th>
+                <th scope="col" class="col-supply num">Multiplied supply</th>
               </tr>
             </thead>
             <tbody id="asset-rows">
               <tr>
-                <td colspan="5" class="text-muted">Loading the asset list.</td>
+                <td colspan="7" class="text-muted">Loading the asset list.</td>
               </tr>
             </tbody>
           </table>
@@ -124,7 +87,7 @@
       </section>
 
       <section class="section animate-rise" aria-labelledby="wallet-title">
-        <div class="panel">
+        <div class="panel board">
           <h2 id="wallet-title">Check a wallet</h2>
           <p class="panel__hint">
             Paste a Solana address. Only the assets in this list appear.
