@@ -178,6 +178,79 @@
   color: var(--price-down);
 }
 
+/* --- Exposure ------------------------------------------------------------- */
+/* Three charts share one board, side by side. The grid holds them apart and a
+   narrow screen stacks them. */
+.exposure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.exposure-pane {
+  min-inline-size: 0;
+}
+
+/* A pane that waits for its chart carries a line at its edge, so the three read
+   as separate charts rather than one wide block. */
+.exposure-pane--waiting {
+  border-inline-start: 1px solid var(--border-subtle);
+  padding-inline-start: var(--space-4);
+}
+
+.exposure-pane__title {
+  margin-block-end: var(--space-3);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+/* Each row is a pill of its own: the mark and the ticker at the start, the
+   figure at the far end. The border colour comes from the script, one step of a
+   green to red ramp per row. */
+.exposure__list {
+  display: grid;
+  gap: var(--space-2);
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.exposure__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-page);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+/* The chart uses the same mark as the table, one step smaller. */
+.exposure__row .asset__logo {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+/* Both figures take full white, so they read against the tinted background and
+   against the coloured border. */
+.exposure__ticker {
+  color: var(--accent-contrast);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.exposure__weight {
+  margin-inline-start: auto;
+  color: var(--accent-contrast);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
 /* --- Panel ---------------------------------------------------------------- */
 .panel {
   padding: var(--space-5);

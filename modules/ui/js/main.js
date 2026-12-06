@@ -10,6 +10,7 @@
  */
 
 import { ApiError, readJson } from "./api.js";
+import { renderExposure } from "./exposure.js";
 import { renderHoldings, renderNotice } from "./render.js";
 
 const form = document.querySelector("#wallet-form");
@@ -17,10 +18,12 @@ const field = document.querySelector("#wallet-address");
 const button = form?.querySelector("button");
 const result = document.querySelector("#wallet-result");
 const rows = document.querySelector("#asset-rows");
+const chart = document.querySelector("#exposure-chart");
 
 const WAITING_TEXT = "Reading the wallet, the prices and the supply. This can take a moment.";
 const NO_PRICE_NOTE = "Prices are unavailable right now.";
 const NO_SUPPLY_NOTE = "Market caps are unavailable right now.";
+const EMPTY_CHART_TEXT = "The portfolio did not load.";
 
 function setBusy(isBusy) {
   if (button) {
@@ -32,6 +35,15 @@ function setBusy(isBusy) {
 
 function setSummary(text) {
   if (result) result.textContent = text;
+}
+
+function setChartNote(text) {
+  if (!chart) return;
+
+  const note = document.createElement("p");
+  note.className = "text-muted";
+  note.textContent = text;
+  chart.replaceChildren(note);
 }
 
 function pricesFrom(outcome) {
@@ -78,6 +90,7 @@ async function lookUp(address) {
     } else {
       renderHoldings(rows, holdings, prices, supplies);
     }
+    if (chart) renderExposure(chart, holdings, prices);
 
     const held =
       holdings.length === 0
@@ -93,6 +106,7 @@ async function lookUp(address) {
   } catch (error) {
     const message = error instanceof ApiError ? error.message : "The lookup failed.";
     if (rows) renderNotice(rows, `Lookup failed: ${message}`);
+    setChartNote(EMPTY_CHART_TEXT);
     setSummary("");
   } finally {
     setBusy(false);

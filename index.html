@@ -26,11 +26,11 @@
     <link rel="stylesheet" href="modules/ui/css/base.css?v=22" />
     <!-- The dot field. This sheet draws the page background array. -->
     <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=30" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=36" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
-      href="modules/ui/css/mobile.css?v=22"
+      href="modules/ui/css/mobile.css?v=23"
       media="(max-width: 720px)"
     />
   </head>
@@ -112,11 +112,26 @@
         </div>
 
         <div class="panel board">
-          <p class="text-muted">
-            Sector allocation and the weight of each asset will appear here.
-          </p>
-          <!-- The chart draws into this box once the totals exist. -->
-          <div id="exposure-chart"></div>
+          <div class="exposure-grid">
+            <div class="exposure-pane">
+              <h3 class="exposure-pane__title">By ticker</h3>
+              <div id="exposure-chart">
+                <p class="text-muted">
+                  Enter an address to weigh the portfolio.
+                </p>
+              </div>
+            </div>
+
+            <div class="exposure-pane exposure-pane--waiting">
+              <h3 class="exposure-pane__title">By sector</h3>
+              <p class="text-muted">Coming next.</p>
+            </div>
+
+            <div class="exposure-pane exposure-pane--waiting">
+              <h3 class="exposure-pane__title">By industry</h3>
+              <p class="text-muted">Coming next.</p>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -129,6 +144,6 @@
     </footer>
 
     <!-- The lookup. One module, no build step. -->
-    <script type="module" src="modules/ui/js/main.js?v=4"></script>
+    <script type="module" src="modules/ui/js/main.js?v=10"></script>
   </body>
 </html>

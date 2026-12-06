@@ -26,6 +26,7 @@ import {
   formatPosition,
   formatPrice,
 } from "./format.js";
+import { positionValue, tickerLogo } from "./portfolio.js";
 
 const COLUMN_COUNT = 8;
 
@@ -41,26 +42,11 @@ function tickerCell(ticker) {
   const wrap = document.createElement("span");
   wrap.className = "asset";
 
-  const logo = document.createElement("img");
-  logo.className = "asset__logo";
-  logo.src = "logos/" + ticker + ".png";
-  logo.alt = "";
-  logo.width = 24;
-  logo.height = 24;
-  logo.loading = "lazy";
-  /* A ticker with no logo file keeps the same box, so the names stay aligned. */
-  logo.addEventListener("error", () => {
-    const marker = document.createElement("span");
-    marker.className = "asset__logo asset__logo--empty";
-    marker.textContent = ticker.slice(0, 2).toUpperCase();
-    logo.replaceWith(marker);
-  });
-
   const name = document.createElement("span");
   name.className = "asset__name";
   name.textContent = ticker;
 
-  wrap.append(logo, name);
+  wrap.append(tickerLogo(ticker), name);
   element.append(wrap);
   return element;
 }
@@ -81,14 +67,6 @@ function marketCapCell(ticker, prices, supplies) {
 
   const cap = Number(price) * Number(supply);
   return cell(formatMarketCap(Number.isFinite(cap) ? cap : null), "col-cap num");
-}
-
-function positionValue(holding, prices) {
-  const price = prices[holding.ticker]?.price;
-  if (typeof price !== "string") return null;
-
-  const value = Number(holding.multiplied) * Number(price);
-  return Number.isFinite(value) ? value : null;
 }
 
 function positionCell(value) {
