@@ -19,6 +19,7 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 - Modules: `modules/tickers.py` holds the table, `modules/chain.py` reads Solana RPC, `modules/market.py` reads CoinGecko. The market key lives in `modules/market_key.py`, which git ignores.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
+- Logos: `/logos/` holds one PNG per ticker, named `<ticker>.png`, so the UI needs no lookup table beyond `tickers.py`. 21 files, about 492 KB.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
 
 ## Vercel specifics

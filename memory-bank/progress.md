@@ -11,6 +11,7 @@ Last updated: 2026-12-03
 - The arithmetic is proven by hand with live mints.
 - The CoinGecko RWA endpoint family is documented and mapped to our screens.
 - The hackathon rules, tracks, deadline and submission fields are recorded.
+- `logos/` holds the 21 ticker logos as `<ticker>.png`, copied byte-identical from the reference folder. About 492 KB in total.
 - `modules/tickers.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
 - `modules/chain.py` reads Solana RPC in one batched call and returns typed rows: decimals, raw supply, active multiplier, pending multiplier and date, effective multiplier and scaled supply. It runs three ways: the editor Run button, `python3 modules/chain.py`, or `./modules/chain.py`. A full read of 21 mints took about 450 ms. The printed supply column shows whole tokens, not base units.
 - `modules/market.py` reads CoinGecko and returns price and 24-hour change per ticker. It maps a CoinGecko symbol to our ticker by stripping the trailing `x`. All 21 tickers matched against the live pro tier. The key comes from the environment, then from the git-ignored `modules/market_key.py`.
