@@ -169,6 +169,16 @@
   color: var(--accent-alt);
 }
 
+/* A price change carries its direction in colour. The sign stays in the text,
+   so the meaning survives for a reader who cannot separate the two hues. */
+.up {
+  color: var(--positive);
+}
+
+.down {
+  color: var(--price-down);
+}
+
 .mult__pending {
   display: block;
   color: var(--text-faint);

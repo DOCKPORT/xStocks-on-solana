@@ -135,6 +135,8 @@
   --accent-contrast: var(--grey-000);
   --negative: var(--sol-magenta);
   --positive: var(--sol-green);
+  /* A fall in price reads as red, not as the magenta accent. Flat value. */
+  --price-down: #ff5a5a;
 
   /* Solid accent fills. No gradients, no glow. The line takes the bright
      magenta, so the hero figure and the selected control read at a glance. */

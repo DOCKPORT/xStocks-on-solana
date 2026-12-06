@@ -57,6 +57,58 @@ export function formatMultiplier(value) {
 }
 
 /**
+ * Format a price: a dollar sign, thousands separators and two decimals.
+ *
+ * @param {string} value Price as text, for example "245.67".
+ * @returns {string} The figure, or a dash when the text is unusable.
+ */
+export function formatPrice(value) {
+  if (typeof value !== "string" || value.trim() === "") return DASH;
+
+  const [whole, fraction = ""] = value.split(".");
+  if (!/^\d+$/.test(whole)) return DASH;
+
+  const padded = fraction.slice(0, 2).padEnd(2, "0");
+  return "\u0024" + groupInteger(whole) + "." + padded;
+}
+
+/**
+ * Format a 24-hour change: an arrow, two decimals and a percent mark. The arrow
+ * carries the direction, so the figure still reads without colour.
+ *
+ * @param {string|null} value Change as text, for example "-1.23".
+ * @returns {string} The figure, or a dash when the text is absent.
+ */
+export function formatChange(value) {
+  if (typeof value !== "string" || value.trim() === "") return DASH;
+
+  const unsigned = value.replace(/^[+-]/, "");
+  const [whole, fraction = ""] = unsigned.split(".");
+  if (!/^\d+$/.test(whole)) return DASH;
+
+  const direction = changeDirection(value);
+  const arrow = direction === "down" ? "\u2193" : direction === "up" ? "\u2191" : "";
+  const padded = fraction.slice(0, 2).padEnd(2, "0");
+  const figure = `${groupInteger(whole)}.${padded}%`;
+  return arrow === "" ? figure : `${arrow} ${figure}`;
+}
+
+/**
+ * Report the direction of a figure, so the cell can carry the colour.
+ *
+ * @param {string|null} value Change as text.
+ * @returns {"up"|"down"|""} The class name, or an empty string.
+ */
+export function changeDirection(value) {
+  if (typeof value !== "string" || value.trim() === "") return "";
+
+  const unsigned = value.replace(/^[+-]/, "");
+  if (!/^\d+(\.\d+)?$/.test(unsigned)) return "";
+  if (/^0(\.0+)?$/.test(unsigned)) return "";
+  return value.startsWith("-") ? "down" : "up";
+}
+
+/**
  * Format a read time in the reader's own clock.
  *
  * @param {string} isoTime Time as sent by the endpoint.

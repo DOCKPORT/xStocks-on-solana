@@ -1,13 +1,13 @@
 /**
  * Rows for the portfolio table.
  *
- * This step fills four columns: the ticker, the raw balance, the multiplied
- * balance and the current multiplier. The market columns and the scheduled
- * multiplier wait for their endpoints, so they carry a dash and keep the
- * column widths steady.
+ * This step fills six columns: the ticker, the price, the 24-hour change, the
+ * raw balance, the multiplied balance and the current multiplier. The market
+ * cap and the scheduled multiplier wait for their inputs, so they carry a dash
+ * and keep the column widths steady.
  */
 
-import { DASH, formatAmount, formatMultiplier } from "./format.js";
+import { DASH, changeDirection, formatAmount, formatChange, formatMultiplier, formatPrice } from "./format.js";
 
 const COLUMN_COUNT = 8;
 
@@ -27,12 +27,17 @@ function multiplierCell(multiplier) {
   return element;
 }
 
-function holdingRow(holding) {
+function holdingRow(holding, prices) {
+  const market = prices[holding.ticker];
+  const price = typeof market?.price === "string" ? formatPrice(market.price) : DASH;
+  const change = typeof market?.change_24h === "string" ? formatChange(market.change_24h) : DASH;
+  const direction = changeDirection(market?.change_24h ?? null);
+
   const row = document.createElement("tr");
   row.append(
     cell(holding.ticker, "col-ticker"),
-    cell(DASH, "num"),
-    cell(DASH, "num"),
+    cell(price, "col-price num"),
+    cell(change, direction === "" ? "num" : `num ${direction}`),
     cell(DASH, "col-cap num"),
     cell(formatAmount(holding.amount), "col-raw num"),
     cell(formatAmount(holding.multiplied), "col-mult num"),
@@ -47,9 +52,11 @@ function holdingRow(holding) {
  *
  * @param {HTMLTableSectionElement} body The table body to fill.
  * @param {Array<object>} holdings Holdings as sent by the wallet endpoint.
+ * @param {Record<string, {price: string, change_24h: string|null}>} prices Prices
+ *   as sent by the market endpoint, keyed by ticker.
  */
-export function renderHoldings(body, holdings) {
-  body.replaceChildren(...holdings.map(holdingRow));
+export function renderHoldings(body, holdings, prices = {}) {
+  body.replaceChildren(...holdings.map((holding) => holdingRow(holding, prices)));
 }
 
 /**

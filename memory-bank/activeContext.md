@@ -11,9 +11,11 @@ The next screen work is the totals: a headline value, the sector allocation char
 ## Recent changes, 2026-12-06
 
 - **Wallet endpoint.** `api/wallet.py` answers `GET /api/wallet?address=…` with address, read time, tracked count, held count and one row per holding. Bad address returns 400, provider failure 502. Numbers travel as text, written in the `f` style, so a tiny balance reads `0.00000004` and not `4E-8`.
+- **Market endpoint.** `api/market.py` answers `GET /api/market` with 121 price rows from one CoinGecko call. Each row holds price and 24-hour change as text. A ticker the provider does not cover is absent from the map.
+- **Prices in the table.** The form now starts both reads together. Rows carry the price and the 24-hour change, coloured green or red, with the sign kept in the text. A market failure leaves the balances in place, dashes in the two market columns and one line in the summary.
 - **Local server.** `dev_server.py` serves the page and routes `/api/<name>` to `api/<name>.py`, which lets the browser run without the Vercel CLI. Every api module exposes `handle_get(path)`; the request handler and the dev server both call it.
 - **Browser scripts.** `modules/ui/js/` holds `api.js` (fetch plus the 60-second tab cache), `format.js` (amount, multiplier and clock text, cut as text so no digit is lost), `render.js` (rows and notices) and `main.js` (form, busy state, empty state, error state).
-- **Verified.** The endpoint answers 7 rows for `2VQucWV3…BYpF` in about 1.4 s. A wallet with no tracked holdings answers `count: 0`. `abc` answers 400. The renderer builds 8 cells per row with dashes in the four unfilled columns.
+- **Verified.** The market endpoint answers 121 rows in 0.6 s, and the four Hong Kong tickers are absent. The endpoint answers 7 wallet rows for `2VQucWV3…BYpF` in about 1.4 s. A wallet with no tracked holdings answers `count: 0`. `abc` answers 400, a bad CoinGecko key answers 502. The renderer builds 8 cells per row: price and change filled, market cap and scheduled on a dash.
 
 ## Recent changes, 2026-12-05
 
@@ -44,7 +46,7 @@ The next screen work is the totals: a headline value, the sector allocation char
 ## Next steps, in order
 
 1. Add the totals block: total value, holdings count, and the sector allocation chart above the table.
-2. Build `/api/market` and `/api/chain` and fill the price, 24h, market cap and scheduled columns.
+2. Fill the market cap column from chain supply, and the scheduled multiplier column.
 3. Create `vercel.json` and the local `.env.example`.
 4. Record the demo video and write the two submission answers.
 

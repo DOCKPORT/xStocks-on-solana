@@ -18,13 +18,15 @@ Last updated: 2026-12-05
 - `modules/market.py` reads CoinGecko and returns price and 24-hour change per ticker. It maps a CoinGecko symbol to our ticker by stripping the trailing `x`. That mapping holds for most tickers, but not for the four Hong Kong names, whose token symbols abbreviate the company, for example `TCENTx` against the RWA symbol `700.hk`. Those rows carry no price. The key comes from the environment, then from the git-ignored `modules/market_key.py`.
 - `modules/wallet.py` takes a Solana address and returns the supported assets it holds: exact token amount, multiplier, multiplied amount. The base-unit integer stays in the data for the future JSON payload, while the printout shows the token figure, so 467438583 base units print as 4.67438583. It validates base58 and 32 bytes locally, reads balances in one program-wide call, and says nothing about assets the wallet does not hold. A heavy wallet took about 1.8 s. A repeat read took 11.7 s on a cold provider and 1.4 s when warm.
 - `api/wallet.py` answers `GET /api/wallet?address=…`. The payload holds address, read time, tracked count, held count and one row per holding with ticker, mint, decimals, raw amount, amount, multiplied amount and multiplier. Decimals travel as text through the `f` style, so no digit is lost and no exponent appears. A bad address returns 400, a provider failure returns 502.
+- `api/market.py` answers `GET /api/market` with 121 price rows from one CoinGecko call, in about 0.6 s. Each row holds price and 24-hour change as text. The four Hong Kong tickers have no row, because their token symbol does not match the market symbol. A failure returns 502.
+- The browser starts both reads at once when the form is submitted. The market answer is the same for every wallet, so the 60-second tab cache serves the second lookup at no cost.
 - `dev_server.py` serves the page and routes `/api/<name>` to `api/<name>.py`. Each api module exposes `handle_get(path)` for that server and a `handler` class for Vercel. Run it: `python3 dev_server.py`, then open port 8000.
 - Browser scripts in `modules/ui/js/`: `api.js` reads an endpoint and keeps the body in the tab for 60 seconds, `format.js` cuts amounts and multipliers as text, `render.js` builds the rows and the notices, `main.js` owns the form, the busy state and the error state. Loaded as one module from `index.html`.
 
 ## What is left
 
 - No totals block and no allocation chart.
-- No price, market cap or scheduled multiplier in the table.
+- No market cap or scheduled multiplier in the table.
 - No deployment. No Vercel project. No environment variables set.
 - No CoinGecko key in an environment. The key exists; the wiring does not.
 - No demo video.
@@ -77,7 +79,9 @@ Last updated: 2026-12-05
 - **2026-12-05 — Page order.** The wallet panel moved above the universe table, so the first block after the hero is the address field. The panel title reads "Look up a wallet", the hint paragraph is gone, and the title holds the spacing that the hint used to fill.
 - **2026-12-05 — Bank of every xStocks token.** The hand-typed list of 21 became a refreshable bank of 125: every xStocks asset that CoinGecko lists for the issuer and that carries a Solana token. The token is chosen by `issuer_details.name` equal to `xStocks`, which separates it from Ondo, Backpack and Securitize tokens for the same share. The ticker is the token's own symbol, so Tencent is `TCENTx`, not a name built from `700.hk`. Three assets stay out: two London-listed iShares Treasury ETFs and the Tencent ADR, none of which has a Solana token. Verified: `modules/chain.py` reads all 125 in about a second, zero unavailable.
 
-- **2026-12-06 — Wallet lookup wired.** The address field now reaches `modules/wallet.py` through `api/wallet.py`, and the answer fills the table. Four columns carry figures: ticker, raw balance, multiplied balance, current multiplier. The four market and scheduled columns carry a dash, so the widths hold until those endpoints land. A line above the table reports the count and the read time. The ticker cell shows the symbol alone, because the bank holds no company name.
+- **2026-12-06 — Wallet lookup wired.** The address field reaches `modules/wallet.py` through `api/wallet.py`, and the answer fills the table. The ticker cell shows the symbol alone, because the bank holds no company name. A line above the table reports the count and the read time.
+- **2026-12-06 — Prices in the table.** The form asks `/api/wallet` and `/api/market` at the same moment. The wallet decides which rows exist, the market supplies price and 24-hour change for those rows, and the two meet by ticker in the browser. A market failure leaves the balances visible and adds one line to the summary, because a balance without a price still has value to the reader.
+- **2026-12-06 — Direction marks.** The 24-hour change carries an arrow, not a sign, so the figure reads without colour: `↑4.15%` and `↓1.85%`. A fall takes a new red token, `--price-down`, because the theme magenta reads as the accent and not as a loss. A zero change shows `0.00%` with no arrow and no colour.
 
 ## Status by area
 
@@ -86,7 +90,7 @@ Last updated: 2026-12-05
 | Research | Done for the mechanic, the data sources and the event |
 | Architecture | Decided for the portfolio pivot. Providers unchanged |
 | Data layer | Three modules run: chain, market, wallet |
-| Frontend | Lookup wired. Four columns fill from the wallet; totals and chart wait |
+| Frontend | Lookup wired. Six columns fill: ticker, price, 24h, raw, multiplied, multiplier. Totals and chart wait |
 | Deployment | Not started |
 | Submission | Not started |
 

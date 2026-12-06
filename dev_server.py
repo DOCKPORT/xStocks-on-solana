@@ -11,7 +11,7 @@ Usage::
 
     python3 dev_server.py
     python3 dev_server.py 8080
-"""
+"""  # noqa: EXE001
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ DEFAULT_PORT = 8000
 class DevHandler(SimpleHTTPRequestHandler):
     """Serve static files, and answer /api/<name> from the matching module."""
 
-    def do_GET(self) -> None:  # noqa: N802 - the base class fixes the name
+    def do_GET(self) -> None:
         route = urlparse(self.path).path
         if route.startswith("/api/"):
             self._answer_api(route)

@@ -31,7 +31,7 @@ Environment:
 
 - ``COINGECKO_API_KEY`` the API key.
 - ``COINGECKO_API_BASE`` optional base URL override, used by local tests.
-"""
+"""  # noqa: EXE001
 
 from __future__ import annotations
 
@@ -42,7 +42,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
@@ -228,7 +227,7 @@ def get_market_data(
     """
     key = api_key or resolve_api_key()
     base = (api_base or _api_base()).rstrip("/")
-    fetched_at = now or datetime.now(tz=timezone.utc)
+    fetched_at = now or datetime.now(tz=timezone.utc)  # noqa: UP017
 
     query = urllib.parse.urlencode({"issuer": ISSUER_ID, "per_page": PAGE_SIZE})
     payload = _get_json(f"{base}/rwas/markets?{query}", key)
