@@ -36,6 +36,35 @@ function cell(text, className) {
   return element;
 }
 
+function tickerCell(ticker) {
+  const element = cell("", "col-ticker");
+  const wrap = document.createElement("span");
+  wrap.className = "asset";
+
+  const logo = document.createElement("img");
+  logo.className = "asset__logo";
+  logo.src = "logos/" + ticker + ".png";
+  logo.alt = "";
+  logo.width = 24;
+  logo.height = 24;
+  logo.loading = "lazy";
+  /* A ticker with no logo file keeps the same box, so the names stay aligned. */
+  logo.addEventListener("error", () => {
+    const marker = document.createElement("span");
+    marker.className = "asset__logo asset__logo--empty";
+    marker.textContent = ticker.slice(0, 2).toUpperCase();
+    logo.replaceWith(marker);
+  });
+
+  const name = document.createElement("span");
+  name.className = "asset__name";
+  name.textContent = ticker;
+
+  wrap.append(logo, name);
+  element.append(wrap);
+  return element;
+}
+
 function multiplierCell(multiplier) {
   const element = cell("", "col-cur num");
   const value = document.createElement("span");
@@ -84,7 +113,7 @@ function holdingRow(holding, prices, supplies, value) {
 
   const row = document.createElement("tr");
   row.append(
-    cell(holding.ticker, "col-ticker"),
+    tickerCell(holding.ticker),
     cell(price, "col-price num"),
     cell(change, direction === "" ? "num" : `num ${direction}`),
     marketCapCell(holding.ticker, prices, supplies),

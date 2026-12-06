@@ -20,7 +20,7 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 - Bank: `data/xstocks.json` maps ticker to Solana mint, 125 rows, committed. It is read at import, so nothing fetches at request time. The refresher rebuilds it from the CoinGecko issuer list and keeps the token whose `issuer_details.name` is `xStocks`.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
-- Logos: `/logos/` holds `<ticker>.png`. 21 files today, so 104 of the 125 bank tickers have no logo yet. The reference folder holds 1,414 and can fill the gap.
+- Logos: `/logos/` holds `<ticker>.png`. 124 files, about 2.7 MB, copied from the reference folder. `ANTx` has no logo anywhere, so its cell draws a two-letter box.
 - UI: `index.html` sits at the project root. Stylesheets live in `modules/ui/css/` and scripts in `modules/ui/js/`. Load order: `theme.css`, `base.css`, `dots.css`, `style.css`, then `mobile.css` under a 720px media condition. Each link carries a `?v=N` token for cache busting. `index.html` loads one module script, `main.js`, which imports the other three.
 - Fonts: Chivo and Geist Mono from Google Fonts.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
