@@ -246,6 +246,12 @@
   background: var(--bg-active);
 }
 
+/* A read in flight dims the control, so the block shows that work waits. */
+.panel button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 /* --- Footer --------------------------------------------------------------- */
 .foot {
   background: var(--bg-surface);

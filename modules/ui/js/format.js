@@ -1,0 +1,72 @@
+/**
+ * Text for the figures.
+ *
+ * The endpoints send numbers as strings, because a multiplier carries sixteen
+ * digits and a JavaScript number would lose the tail. So the values are cut as
+ * text, never parsed as a number. No rounding error can enter here.
+ */
+
+/** The mark for a value that is not known yet. */
+export const DASH = "\u2014";
+
+const AMOUNT_DECIMALS = 8;
+const MULTIPLIER_DECIMALS = 6;
+
+function groupInteger(digits) {
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function cutFraction(fraction, decimals) {
+  const cut = fraction.slice(0, decimals).replace(/0+$/, "");
+  return cut;
+}
+
+/**
+ * Format a token amount: thousands separators, at most eight decimals, and no
+ * trailing zeros. A tiny balance keeps its digits, so 0.00000004 stays visible.
+ *
+ * @param {string} value Amount as text, for example "4.67438583".
+ * @returns {string} The figure, or a dash when the text is unusable.
+ */
+export function formatAmount(value) {
+  if (typeof value !== "string" || value.trim() === "") return DASH;
+
+  const [whole, fraction = ""] = value.split(".");
+  if (!/^\d+$/.test(whole)) return DASH;
+
+  const trimmed = cutFraction(fraction, AMOUNT_DECIMALS);
+  const grouped = groupInteger(whole);
+  return trimmed === "" ? grouped : `${grouped}.${trimmed}`;
+}
+
+/**
+ * Format a multiplier: at most six decimals, and no trailing zeros, so an
+ * unchanged asset reads as 1.
+ *
+ * @param {string} value Multiplier as text, for example "1.1111702431421877".
+ * @returns {string} The figure, or a dash when the text is unusable.
+ */
+export function formatMultiplier(value) {
+  if (typeof value !== "string" || value.trim() === "") return DASH;
+
+  const [whole, fraction = ""] = value.split(".");
+  if (!/^\d+$/.test(whole)) return DASH;
+
+  const trimmed = cutFraction(fraction, MULTIPLIER_DECIMALS);
+  return trimmed === "" ? whole : `${whole}.${trimmed}`;
+}
+
+/**
+ * Format a read time in the reader's own clock.
+ *
+ * @param {string} isoTime Time as sent by the endpoint.
+ * @returns {string} A short clock time, or a dash when the text is unusable.
+ */
+export function formatClock(isoTime) {
+  if (typeof isoTime !== "string") return DASH;
+
+  const moment = new Date(isoTime);
+  if (Number.isNaN(moment.getTime())) return DASH;
+
+  return moment.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+}

@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="modules/ui/css/base.css?v=21" />
     <!-- The dot field. This sheet draws the page background array. -->
     <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=21" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=22" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
@@ -97,7 +97,9 @@
             </thead>
             <tbody id="asset-rows">
               <tr>
-                <td colspan="8" class="text-muted">Standby for wallet address</td>
+                <td colspan="8" class="text-muted">
+                  Enter a Solana address to read the holdings.
+                </td>
               </tr>
             </tbody>
           </table>
@@ -111,5 +113,8 @@
         stored.
       </div>
     </footer>
+
+    <!-- The lookup. One module, no build step. -->
+    <script type="module" src="modules/ui/js/main.js?v=1"></script>
   </body>
 </html>

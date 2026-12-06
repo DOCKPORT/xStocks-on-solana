@@ -1,12 +1,19 @@
 # Active Context — xStocks on Solana
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Current focus
 
-The pivot. The app changed from a multiplier explainer to a portfolio viewer for xStocks holders. The wallet becomes the first screen: paste an address, see every tracked xStock held, its value, a total and a sector allocation chart. The universe table and the multiplier stay, one level down.
+The wallet lookup is live. A pasted address travels to `/api/wallet`, the function reads the holdings through `modules/wallet.py`, and the browser fills four columns of the portfolio table: ticker, raw balance, multiplied balance, current multiplier. The four market columns and the scheduled column carry a dash until their endpoints exist.
 
-The data layer is ready for it. `modules/chain.py`, `modules/market.py` and `modules/wallet.py` all run and return the needed figures. The UI shell exists with placeholder figures. The browser scripts, the three API handlers and the portfolio layout are the work left.
+The next screen work is the totals: a headline value, the sector allocation chart, then the universe table.
+
+## Recent changes, 2026-12-06
+
+- **Wallet endpoint.** `api/wallet.py` answers `GET /api/wallet?address=…` with address, read time, tracked count, held count and one row per holding. Bad address returns 400, provider failure 502. Numbers travel as text, written in the `f` style, so a tiny balance reads `0.00000004` and not `4E-8`.
+- **Local server.** `dev_server.py` serves the page and routes `/api/<name>` to `api/<name>.py`, which lets the browser run without the Vercel CLI. Every api module exposes `handle_get(path)`; the request handler and the dev server both call it.
+- **Browser scripts.** `modules/ui/js/` holds `api.js` (fetch plus the 60-second tab cache), `format.js` (amount, multiplier and clock text, cut as text so no digit is lost), `render.js` (rows and notices) and `main.js` (form, busy state, empty state, error state).
+- **Verified.** The endpoint answers 7 rows for `2VQucWV3…BYpF` in about 1.4 s. A wallet with no tracked holdings answers `count: 0`. `abc` answers 400. The renderer builds 8 cells per row with dashes in the four unfilled columns.
 
 ## Recent changes, 2026-12-05
 
@@ -36,11 +43,10 @@ The data layer is ready for it. `modules/chain.py`, `modules/market.py` and `mod
 
 ## Next steps, in order
 
-1. Restructure `index.html` around the portfolio: address field first, then total value, allocation chart, holdings rows, then the universe table.
-2. Write the browser scripts in `modules/ui/js/`: fetch helper with the 60-second cache, formatter, portfolio renderer, chart renderer, table renderer.
-3. Build `/api/chain`, `/api/market` and `/api/wallet`, thin handlers over the three modules.
-4. Create `vercel.json` and the local `.env.example`.
-5. Record the demo video and write the two submission answers.
+1. Add the totals block: total value, holdings count, and the sector allocation chart above the table.
+2. Build `/api/market` and `/api/chain` and fill the price, 24h, market cap and scheduled columns.
+3. Create `vercel.json` and the local `.env.example`.
+4. Record the demo video and write the two submission answers.
 
 ## Open decisions
 
@@ -73,3 +79,5 @@ The data layer is ready for it. `modules/chain.py`, `modules/market.py` and `mod
 - The scheduled step landed during the build. STRCx moved from 1.1107874769543729 to 1.1111702431421877, and GOOGLx from 1.0023772500603487 to 1.0029181453141018, with no code change. The timestamp rule resolved both by itself. This is the clearest proof the mechanic works as described.
 - The RWA endpoints answer without a key on the public tier. The key buys rate limits, not access. That removes a launch dependency.
 - One issuer holds 128 assets. The 21 listed assets carry most of the market cap. The set mixes single stocks, ETFs and private companies, so the copy needs the asset kind.
+- A decimal printed with `str` shows an exponent for small values: `4E-8`. Text formatters reject that shape, so the payload writes decimals with the `f` style.
+- The same wallet read took 11.7 s once and 1.4 s on later calls. The slow read follows a cold provider, so the page needs a busy state that a reader can wait out.
