@@ -45,7 +45,7 @@ The data layer is ready for it. `modules/chain.py`, `modules/market.py` and `mod
 ## Open decisions
 
 - **Sector source.** Open, and it matters only at build time. CoinGecko may supply a category per asset, otherwise the app carries one label per ticker.
-- **Product name.** Changed to xStocks on Solana with the pivot. The repository folder stays `solmulti`. The hero h1 still reads "Multipliers on" plus the Solana logo and needs a rewrite.
+- **Product name.** xStocks on Solana. The repository folder stays `solmulti`. The hero h1 reads "xStocks on" plus the Solana logo, so the page states the name.
 - **RPC provider.** Resolved. No key is needed. `SOLANA_RPC_URL` stays optional.
 - **CoinGecko key transport.** Resolved. Header `x-cg-pro-api-key` against `https://pro-api.coingecko.com/api/v3/`.
 - **Plan tier.** The Analyst plan must cover the RWA endpoints. Claim it and verify.

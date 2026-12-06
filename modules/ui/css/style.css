@@ -197,9 +197,9 @@
   padding: var(--space-5);
 }
 
-.panel__hint {
-  color: var(--text-muted);
-  font-size: var(--text-sm);
+/* The title holds the space that the removed hint used to fill, so the form
+   does not press against it. */
+.panel h2 {
   margin-block-end: var(--space-4);
 }
 
@@ -208,10 +208,6 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   align-items: end;
-}
-
-.panel label {
-  flex: 1 1 100%;
 }
 
 .panel input {
@@ -227,6 +223,15 @@
 
 .panel input::placeholder {
   color: var(--text-faint);
+}
+
+/* The field takes no ring and no blue outline. A firmer border marks focus, so
+   the state stays visible without the browser default. */
+.panel input:focus,
+.panel input:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--border-strong);
 }
 
 /* The submit reads as a solid control, not as the loudest thing on the page.

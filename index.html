@@ -22,15 +22,15 @@
     />
 
     <!-- The token marks a stylesheet change. Bump it after a style edit. -->
-    <link rel="stylesheet" href="modules/ui/css/theme.css?v=15" />
-    <link rel="stylesheet" href="modules/ui/css/base.css?v=15" />
+    <link rel="stylesheet" href="modules/ui/css/theme.css?v=18" />
+    <link rel="stylesheet" href="modules/ui/css/base.css?v=18" />
     <!-- The dot field. This sheet draws the page background array. -->
-    <link rel="stylesheet" href="modules/ui/css/dots.css?v=15" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=15" />
+    <link rel="stylesheet" href="modules/ui/css/dots.css?v=18" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=18" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
-      href="modules/ui/css/mobile.css?v=15"
+      href="modules/ui/css/mobile.css?v=18"
       media="(max-width: 720px)"
     />
   </head>
@@ -40,7 +40,7 @@
       <section class="section hero">
         <div class="hero__box">
           <h1>
-            Multipliers on
+            xStocks on
             <img
               class="hero__logo"
               src="logos/solana_brand/solanaLogo.svg"
@@ -50,11 +50,29 @@
             />
           </h1>
           <p class="hero__lede">
-            An informative view of how dividends work for tokenized stocks on
-            Solana. The issuer reinvests the dividend and raises a multiplier on
-            the mint. Enter your address to see raw and multiplied balances. The
-            list covers the most traded xStocks on Solana.
+            View the tokenized equity exposure of your Solana wallet. Every asset
+            comes from xStocks. Paste an address to see the holdings, sector
+            allocation and the multipliers.
           </p>
+        </div>
+      </section>
+
+      <section class="section animate-rise" aria-labelledby="wallet-title">
+        <div class="panel board">
+          <h2 id="wallet-title">Look up a wallet</h2>
+          <form id="wallet-form" autocomplete="off">
+            <input
+              id="wallet-address"
+              name="address"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              aria-label="Solana address"
+              placeholder="Enter a Solana address"
+            />
+            <button type="submit">Read holdings</button>
+          </form>
+          <div id="wallet-result"></div>
         </div>
       </section>
 
@@ -91,28 +109,6 @@
               </tr>
             </tbody>
           </table>
-        </div>
-      </section>
-
-      <section class="section animate-rise" aria-labelledby="wallet-title">
-        <div class="panel board">
-          <h2 id="wallet-title">Check a wallet</h2>
-          <p class="panel__hint">
-            Paste a Solana address. Only the assets in this list appear.
-          </p>
-          <form id="wallet-form" autocomplete="off">
-            <label class="eyebrow" for="wallet-address">Address</label>
-            <input
-              id="wallet-address"
-              name="address"
-              type="text"
-              inputmode="text"
-              spellcheck="false"
-              placeholder="Base58 address"
-            />
-            <button type="submit">Read holdings</button>
-          </form>
-          <div id="wallet-result"></div>
         </div>
       </section>
     </main>

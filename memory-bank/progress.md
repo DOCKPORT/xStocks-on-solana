@@ -66,10 +66,11 @@ Last updated: 2026-12-05
 - **2026-12-05 — UI foundation.** `index.html` at the root, stylesheets under `modules/ui/css/`, reusing the reference foundation: grey ramp, Solana accents, Chivo and Geist Mono, 4px radii, the masked dot field. The component sheet and the narrow rules are written for this product, not copied.
 - **2026-12-05 — Scope trim.** The headline multiplier card left the page. The screen holds the table and the wallet check only, and the table heading reads "Tokenized stocks on Solana". The card and metric rules left both stylesheets with it.
 - **2026-12-05 — Hero lockup.** The h1 reads "Multipliers on" plus `logos/solana_brand/solanaLogo.svg`, sized in em so it tracks the fluid heading. The image alt text keeps the accessible name as the full product name.
-- **2026-12-05 — Hero copy.** The lede states the informative purpose, names the multiplier, points at the wallet lookup and names xStocks as the source. Four sentences, 42 words.
+- **2026-12-05 — Hero copy.** The h1 reads "xStocks on" plus the Solana logo. The lede, in the owner's words: view the tokenized equity exposure of your Solana wallet, every asset from xStocks, then holdings, sector allocation and the multipliers on paste. Three sentences.
 - **2026-12-05 — Hero pane.** The h1 and the lede sit together in `.hero__box`, centred, with a 1px line and a translucent fill at 60 percent. No frost layer and no backdrop filter remain; the dot field shows faintly behind the text. Stylesheet token: `v=13`.
 - **2026-12-05 — Section lockup.** The table heading reads "Most traded tokenized stocks on" plus the Solana wordmark. The mark takes 0.6em, near the heading cap height, and the heading takes `--text-lg` in `--text-secondary`. The old muted suffix span left both the markup and the stylesheet. Stylesheet token: `v=15`.
 - **2026-12-05 — Pivot.** The product is now xStocks on Solana, a portfolio viewer. The portfolio becomes the first screen: address input, holdings, value per asset, total value, sector allocation. The universe table and the multiplier move down one level. The data layer does not change: chain, market and wallet already return what the portfolio needs.
+- **2026-12-05 — Page order.** The wallet panel moved above the universe table, so the first block after the hero is the address field. The panel title reads "Look up a wallet", the hint paragraph is gone, and the title holds the spacing that the hint used to fill.
 
 ## Status by area
 
