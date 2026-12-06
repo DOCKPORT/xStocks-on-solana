@@ -45,18 +45,6 @@
   margin-inline: auto;
 }
 
-/* The issuer mark ends the title, so the heading reads as a lockup. The height
-   tracks the heading, and the width follows the 262:40 view box. */
-.section-head__mark {
-  display: inline-block;
-  /* The mark sits level with the words beside it. 0.6em tracks the heading and
-     lands near its cap height, so the two read as one line. */
-  block-size: 0.6em;
-  inline-size: auto;
-  vertical-align: -0.03em;
-  margin-inline-start: var(--space-2);
-}
-
 /* The table title sits below the hero, so it takes a smaller step than a
    section heading and a dimmer colour. The figure carries the emphasis. */
 .section-head h2 {
@@ -113,6 +101,14 @@
 
 .table tbody tr:hover {
   background: var(--bg-hover);
+}
+
+/* Two dividers group the header: market data, then the wallet balances, then
+   the multipliers. The line takes the strong border value, so it reads against
+   the tinted header. Only the header carries it. */
+.table thead th.col-raw,
+.table thead th.col-cur {
+  border-inline-start: 1px solid var(--border-strong);
 }
 
 /* Figures line up right, because digits are the comparison. */

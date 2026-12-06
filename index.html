@@ -22,15 +22,15 @@
     />
 
     <!-- The token marks a stylesheet change. Bump it after a style edit. -->
-    <link rel="stylesheet" href="modules/ui/css/theme.css?v=18" />
-    <link rel="stylesheet" href="modules/ui/css/base.css?v=18" />
+    <link rel="stylesheet" href="modules/ui/css/theme.css?v=21" />
+    <link rel="stylesheet" href="modules/ui/css/base.css?v=21" />
     <!-- The dot field. This sheet draws the page background array. -->
-    <link rel="stylesheet" href="modules/ui/css/dots.css?v=18" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=18" />
+    <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=21" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
-      href="modules/ui/css/mobile.css?v=18"
+      href="modules/ui/css/mobile.css?v=21"
       media="(max-width: 720px)"
     />
   </head>
@@ -78,16 +78,7 @@
 
       <section class="section animate-rise" aria-labelledby="assets-title">
         <div class="section-head">
-          <h2 id="assets-title">
-            Most traded tokenized stocks on
-            <img
-              class="section-head__mark"
-              src="logos/solana_brand/solanaWordMark.svg"
-              alt="Solana"
-              width="262"
-              height="40"
-            />
-          </h2>
+          <h2 id="assets-title">xStocks tickers in portfolio</h2>
         </div>
 
         <div class="table-wrap board">
@@ -98,14 +89,15 @@
                 <th scope="col" class="col-price num">Price</th>
                 <th scope="col" class="num">24h</th>
                 <th scope="col" class="col-cap num">Market cap</th>
-                <th scope="col" class="num">Multiplier</th>
-                <th scope="col" class="col-sched num">Scheduled</th>
-                <th scope="col" class="col-supply num">Multiplied supply</th>
+                <th scope="col" class="col-raw num">Your raw balance</th>
+                <th scope="col" class="col-mult num">Multiplied balance</th>
+                <th scope="col" class="col-cur num">Current multiplier</th>
+                <th scope="col" class="col-sched num">Scheduled multiplier</th>
               </tr>
             </thead>
             <tbody id="asset-rows">
               <tr>
-                <td colspan="7" class="text-muted">Loading the asset list.</td>
+                <td colspan="8" class="text-muted">Standby for wallet address</td>
               </tr>
             </tbody>
           </table>

@@ -34,11 +34,10 @@
   font-size: var(--text-sm);
 }
 
-/* Columns a phone cannot spare. The multiplier keeps its place, because it is
-   the reason the page exists. Market cap stays with it, so the pair still tells
-   the story. */
+/* Columns a phone cannot spare. The balances and the multipliers stay, because
+   the page exists to show them. Price and market cap step out. */
 .table .col-price,
-.table .col-supply {
+.table .col-cap {
   display: none;
 }
 
