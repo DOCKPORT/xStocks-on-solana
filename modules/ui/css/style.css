@@ -6,9 +6,7 @@
    ========================================================================== */
 
 /* --- Hero ----------------------------------------------------------------- */
-.hero {
-  padding-block: var(--space-6) var(--space-5);
-}
+/* The band spacing in css/base.css owns the space around this block. */
 
 /* The title block sits on a pane. The fill stays translucent, so the dot field
    still reads behind the text, and the line and radius mark the edge. */
