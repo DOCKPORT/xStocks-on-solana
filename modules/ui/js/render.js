@@ -1,13 +1,15 @@
 /**
  * Rows for the portfolio table.
  *
- * This step fills seven columns: the ticker, the price, the 24-hour change, the
- * market cap, the current multiplier, the raw balance and the multiplied
- * balance. The table shows no scheduled multiplier: the app reports the
- * value the chain applies now, and nothing else.
+ * This step fills eight columns: the ticker, the price, the 24-hour change, the
+ * market cap, the current multiplier, the raw balance, the multiplied balance
+ * and the position value. The table shows no scheduled multiplier: the app
+ * reports the value the chain applies now, and nothing else.
  *
  * The market cap is price times the total scaled supply. It belongs to the
  * token, not to the holder: every wallet sees the same figure for a ticker.
+ * The position value is the multiplied balance times the price. That one
+ * belongs to the holder.
  */
 
 import {
@@ -17,10 +19,11 @@ import {
   formatChange,
   formatMarketCap,
   formatMultiplier,
+  formatPosition,
   formatPrice,
 } from "./format.js";
 
-const COLUMN_COUNT = 7;
+const COLUMN_COUNT = 8;
 
 function cell(text, className) {
   const element = document.createElement("td");
@@ -47,6 +50,14 @@ function marketCapCell(ticker, prices, supplies) {
   return cell(formatMarketCap(Number.isFinite(cap) ? cap : null), "col-cap num");
 }
 
+function positionCell(holding, prices) {
+  const price = prices[holding.ticker]?.price;
+  if (typeof price !== "string") return cell(DASH, "col-value num");
+
+  const value = Number(holding.multiplied) * Number(price);
+  return cell(formatPosition(Number.isFinite(value) ? value : null), "col-value num");
+}
+
 function holdingRow(holding, prices, supplies) {
   const market = prices[holding.ticker];
   const price = typeof market?.price === "string" ? formatPrice(market.price) : DASH;
@@ -61,7 +72,8 @@ function holdingRow(holding, prices, supplies) {
     marketCapCell(holding.ticker, prices, supplies),
     multiplierCell(holding.multiplier),
     cell(formatAmount(holding.amount), "col-raw num"),
-    cell(formatAmount(holding.multiplied), "col-mult num")
+    cell(formatAmount(holding.multiplied), "col-mult num"),
+    positionCell(holding, prices)
   );
   return row;
 }

@@ -134,6 +134,21 @@ export function formatMarketCap(value) {
 }
 
 /**
+ * Format the dollar value of one position: separators and two decimals. A
+ * holding worth less than a cent prints as an exact zero in the same style as
+ * every other figure, so the column stays uniform.
+ *
+ * @param {number|null} value The value in dollars, or null when it is unknown.
+ * @returns {string} The figure, or a dash when the value is unusable.
+ */
+export function formatPosition(value) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return DASH;
+
+  const [whole, fraction] = value.toFixed(2).split(".");
+  return "\u0024" + groupInteger(whole) + "." + fraction;
+}
+
+/**
  * Format a read time in the reader's own clock.
  *
  * @param {string} isoTime Time as sent by the endpoint.

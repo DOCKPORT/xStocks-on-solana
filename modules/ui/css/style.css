@@ -103,10 +103,12 @@
   background: var(--bg-hover);
 }
 
-/* One divider groups the header: the market figures and the multiplier, then
-   the wallet balances. The line takes the strong border value, so it reads
-   against the tinted header. Only the header carries it. */
-.table thead th.col-raw {
+/* Dividers group the header: the market figures and the multiplier, then the
+   wallet balances, then the position value that closes the row. The line takes
+   the strong border value, so it reads against the tinted header. Only the
+   header carries it. */
+.table thead th.col-raw,
+.table thead th.col-value {
   border-inline-start: 1px solid var(--border-strong);
 }
 
