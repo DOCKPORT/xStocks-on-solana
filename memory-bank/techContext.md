@@ -20,6 +20,8 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
 - Logos: `/logos/` holds one PNG per ticker, named `<ticker>.png`, so the UI needs no lookup table beyond `tickers.py`. 21 files, about 492 KB.
+- UI: `index.html` sits at the project root. Stylesheets live in `modules/ui/css/` and scripts will live in `modules/ui/js/`. Load order: `theme.css`, `base.css`, `dots.css`, `style.css`, then `mobile.css` under a 720px media condition. Each link carries a `?v=N` token for cache busting.
+- Fonts: Chivo and Geist Mono from Google Fonts.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
 
 ## Vercel specifics

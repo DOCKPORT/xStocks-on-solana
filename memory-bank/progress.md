@@ -12,6 +12,7 @@ Last updated: 2026-12-03
 - The CoinGecko RWA endpoint family is documented and mapped to our screens.
 - The hackathon rules, tracks, deadline and submission fields are recorded.
 - `logos/` holds the 21 ticker logos as `<ticker>.png`, copied byte-identical from the reference folder. About 492 KB in total.
+- The UI shell exists. `index.html` at the root carries the top bar, the hero, the accent metric card, the asset table and the wallet panel, with placeholder figures. Five stylesheets in `modules/ui/css/` follow the reference foundation: tokens, reset, dot field, components, narrow screen. Served locally, every path answers 200 and the markup validates with no unclosed tag.
 - `modules/tickers.py` holds the 21 supplied tickers in `ASSETS`, each mapped to its Solana mint, plus `TICKERS` derived from the same table. Order, duplicates and casing checks pass. Compilation passes.
 - `modules/chain.py` reads Solana RPC in one batched call and returns typed rows: decimals, raw supply, active multiplier, pending multiplier and date, effective multiplier and scaled supply. It runs three ways: the editor Run button, `python3 modules/chain.py`, or `./modules/chain.py`. A full read of 21 mints took about 450 ms. The printed supply column shows whole tokens, not base units.
 - `modules/market.py` reads CoinGecko and returns price and 24-hour change per ticker. It maps a CoinGecko symbol to our ticker by stripping the trailing `x`. All 21 tickers matched against the live pro tier. The key comes from the environment, then from the git-ignored `modules/market_key.py`.
@@ -62,6 +63,7 @@ Last updated: 2026-12-03
 - **2026-12-05 — Market module built.** `modules/market.py` reads the CoinGecko issuer markets endpoint and keeps only our tickers. Market cap is left out by design; we compute it as price times scaled supply. The key lives in `modules/market_key.py`, which `.gitignore` excludes, with the environment variable taking precedence.
 - **2026-12-05 — No refactor.** `modules/chain.py` stays as written. The length comes from documentation and strict typing, not from shared logic.
 - **2026-12-05 — Wallet module built.** `modules/wallet.py` inspects one address and lists held xStocks only. The balances come from one program-wide `getTokenAccountsByOwner` call, because 21 mint-filtered calls hit 429 on the public endpoint. Verified against the RPC's own `uiAmountString`: our multiplied balance matched the sum of the chain's scaled amounts to the last digit.
+- **2026-12-05 — UI foundation.** `index.html` at the root, stylesheets under `modules/ui/css/`, reusing the reference foundation: grey ramp, Solana accents, Chivo and Geist Mono, 4px radii, the masked dot field. The component sheet and the narrow rules are written for this product, not copied.
 
 ## Status by area
 

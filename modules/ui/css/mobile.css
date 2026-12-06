@@ -1,0 +1,71 @@
+/* ==========================================================================
+   Multipliers on Solana — Narrow screen
+   Every rule in this file applies at 720px and below. The stylesheet link in
+   index.html carries the condition, and that link comes after css/style.css.
+   Load this file last, so these rules win the cascade.
+   ========================================================================== */
+
+/* The headline metric stacks. The figure leads, the facts follow. */
+.metric {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.metric__facts {
+  justify-items: start;
+  text-align: start;
+}
+
+.metric__value {
+  font-size: var(--text-2xl);
+}
+
+/* The top bar drops the source label. The footer still states it. */
+.topbar__meta {
+  display: none;
+}
+
+/* The table keeps the asset column, the price and the multiplier. The logo
+   steps down, so the name keeps its room. */
+.table th,
+.table td {
+  padding-inline: var(--space-2);
+}
+
+.table .col-asset {
+  padding-inline-start: var(--space-3);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-inline-end: var(--space-3);
+}
+
+.asset__logo {
+  inline-size: 28px;
+  block-size: 28px;
+}
+
+.asset__name {
+  font-size: var(--text-base);
+}
+
+.asset__sym {
+  font-size: var(--text-sm);
+}
+
+/* A column a phone cannot spare. The multiplier keeps its place, because it
+   is the reason the page exists. */
+.table .col-price {
+  display: none;
+}
+
+/* The panel takes a tighter inset, so the field fits the screen. */
+.panel {
+  padding: var(--space-4);
+}
+
+/* A field under 16px makes the browser zoom the whole page on focus. */
+.panel input {
+  font-size: 1rem;
+}

@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Multipliers on Solana — Components
+   Depends on css/theme.css and css/base.css. Load those files first.
+   The narrow screen rules live in css/mobile.css. Load that file last, so the
+   narrow rules win the cascade.
+   ========================================================================== */
+
+/* --- Top bar -------------------------------------------------------------- */
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
+  /* The status bar sits over the page in a standalone web app. */
+  padding-block-start: env(safe-area-inset-top);
+  border-block-end: 1px solid var(--border);
+  background: var(--bg-page);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.brand__name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
+}
+
+.brand__name span {
+  color: var(--text-muted);
+  font-weight: var(--weight-regular);
+}
+
+/* The right side states where the numbers come from. It is a label, not a
+   link, so it carries no pointer affordance. */
+.topbar__meta {
+  margin-inline-start: auto;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  white-space: nowrap;
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+.hero {
+  padding-block: var(--space-8) var(--space-6);
+}
+
+.hero h1 {
+  max-width: 24ch;
+  margin-block-end: var(--space-4);
+}
+
+.hero__lede {
+  color: var(--text-muted);
+  font-size: var(--text-md);
+  max-width: 56ch;
+}
+
+/* --- Card ----------------------------------------------------------------- */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+/* The hero figure takes the accent line, so the largest number on the page
+   marks the idea the product exists to show. */
+.card--accent {
+  border-color: var(--accent-line);
+  background: var(--bg-surface);
+}
+
+.card__label {
+  margin-block-end: var(--space-3);
+}
+
+/* --- Headline metric ------------------------------------------------------ */
+.metric {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+}
+
+.metric__value {
+  font-family: var(--font-mono);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.metric__asset {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-4);
+}
+
+.metric__hint {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  max-width: 40ch;
+}
+
+.metric__facts {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: end;
+  text-align: end;
+}
+
+.metric__fact-label {
+  display: block;
+  color: var(--text-faint);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.metric__fact-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Asset table ---------------------------------------------------------- */
+.table-wrap {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-base);
+}
+
+.table th,
+.table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  white-space: nowrap;
+}
+
+/* The header pins under the top bar, so the columns stay named while the list
+   scrolls. */
+.table thead th {
+  position: sticky;
+  inset-block-start: calc(60px + env(safe-area-inset-top));
+  z-index: var(--z-raised);
+  background: var(--bg-raised);
+  border-block-end: 1px solid var(--border);
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.table tbody tr {
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+/* Figures line up right, because digits are the comparison. */
+.table .num {
+  text-align: end;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A name column may wrap on a narrow screen. Every other cell stays on one
+   line. */
+.table .col-asset {
+  white-space: normal;
+}
+
+.asset {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.asset__logo {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-raised);
+  flex-shrink: 0;
+}
+
+/* A logo that fails to load leaves a labelled box, not a broken image. */
+.asset__logo--empty {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-faint);
+}
+
+.asset__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.asset__name {
+  font-weight: var(--weight-medium);
+}
+
+.asset__sym {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+/* The multiplier is the product. It carries the accent, and the pending step
+   sits under it in the muted colour. */
+.mult {
+  color: var(--accent-alt);
+}
+
+.mult__pending {
+  display: block;
+  color: var(--text-faint);
+  font-size: var(--text-2xs);
+}
+
+/* --- Panel ---------------------------------------------------------------- */
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+
+.panel__hint {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  margin-block-end: var(--space-4);
+}
+
+.panel form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.panel label {
+  flex: 1 1 100%;
+}
+
+.panel input {
+  flex: 1 1 320px;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+.panel input::placeholder {
+  color: var(--text-faint);
+}
+
+.panel button {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-5);
+  background: var(--accent);
+  color: var(--grey-000);
+  border-radius: var(--radius-md);
+  font-weight: var(--weight-medium);
+}
+
+.panel button:hover {
+  background: var(--sol-purple-deep);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+.foot {
+  margin-block-start: auto;
+  padding-block: var(--space-6);
+  border-block-start: 1px solid var(--border-subtle);
+  color: var(--text-faint);
+  font-size: var(--text-xs);
+}
+
+/* --- Loading state -------------------------------------------------------- */
+/* The shell hides its figures until the scripts fill them. An empty cell shows
+   a dash, so the table never collapses while a read runs. */
+[data-app-state="loading"] .js-value {
+  color: var(--text-faint);
+}

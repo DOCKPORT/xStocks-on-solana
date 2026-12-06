@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en" data-app-state="loading">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <title>Multipliers on Solana</title>
+    <meta
+      name="description"
+      content="See the real multiplier behind every tokenized stock on Solana, and what your balance becomes after it applies."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Chivo:wght@400;500;700&family=Geist+Mono:wght@400;500&display=swap"
+    />
+
+    <!-- The token marks a stylesheet change. Bump it after a style edit. -->
+    <link rel="stylesheet" href="modules/ui/css/theme.css?v=1" />
+    <link rel="stylesheet" href="modules/ui/css/base.css?v=1" />
+    <!-- The dot field. This sheet draws the page background array. -->
+    <link rel="stylesheet" href="modules/ui/css/dots.css?v=1" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=1" />
+    <!-- The narrow screen rules stay last, so those rules win. -->
+    <link
+      rel="stylesheet"
+      href="modules/ui/css/mobile.css?v=1"
+      media="(max-width: 720px)"
+    />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <span class="brand__name">Multipliers <span>on Solana</span></span>
+        </div>
+        <p class="topbar__meta">Solana RPC &middot; CoinGecko</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="section hero animate-rise">
+        <h1>Dividends arrive as a multiplier.</h1>
+        <p class="hero__lede">
+          The issuer reinvests the dividend and raises a multiplier on the token
+          mint. Your token count stays the same. Your claim on the underlying
+          grows.
+        </p>
+      </section>
+
+      <section class="section animate-rise" aria-labelledby="lead-title">
+        <div class="card card--accent">
+          <p class="card__label eyebrow" id="lead-title">
+            Highest multiplier
+          </p>
+          <div class="metric">
+            <div>
+              <div class="metric__asset">
+                <img
+                  class="asset__logo"
+                  src="logos/KOx.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+                <div class="asset__text">
+                  <span class="asset__name">Coca-Cola</span>
+                  <span class="asset__sym">KOx</span>
+                </div>
+              </div>
+              <p class="metric__value js-value" id="lead-multiplier">&mdash;</p>
+              <p class="metric__hint" id="lead-hint">
+                Reading the mint account.
+              </p>
+            </div>
+            <div class="metric__facts">
+              <div>
+                <span class="metric__fact-label">Supply</span>
+                <span class="metric__fact-value js-value" id="lead-supply"
+                  >&mdash;</span
+                >
+              </div>
+              <div>
+                <span class="metric__fact-label">Scaling since</span>
+                <span class="metric__fact-value js-value" id="lead-since"
+                  >&mdash;</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section animate-rise" aria-labelledby="assets-title">
+        <div class="section-head">
+          <h2 id="assets-title">Assets</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-asset">Asset</th>
+                <th scope="col" class="col-price num">Price</th>
+                <th scope="col" class="num">24h</th>
+                <th scope="col" class="num">Multiplier</th>
+                <th scope="col" class="num">Multiplied supply</th>
+              </tr>
+            </thead>
+            <tbody id="asset-rows">
+              <tr>
+                <td colspan="5" class="text-muted">Loading the asset list.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section animate-rise" aria-labelledby="wallet-title">
+        <div class="panel">
+          <h2 id="wallet-title">Check a wallet</h2>
+          <p class="panel__hint">
+            Paste a Solana address. Only the assets in this list appear.
+          </p>
+          <form id="wallet-form" autocomplete="off">
+            <label class="eyebrow" for="wallet-address">Address</label>
+            <input
+              id="wallet-address"
+              name="address"
+              type="text"
+              inputmode="text"
+              spellcheck="false"
+              placeholder="Base58 address"
+            />
+            <button type="submit">Read holdings</button>
+          </form>
+          <div id="wallet-result"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="container">
+        Figures come from Solana RPC and CoinGecko at read time. Nothing is
+        stored.
+      </div>
+    </footer>
+  </body>
+</html>

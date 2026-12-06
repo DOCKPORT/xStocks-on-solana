@@ -26,13 +26,14 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Built `modules/chain.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
 - Built `modules/market.py` and `modules/market_key.py`. The key file holds one raw string, stays out of git, and the environment variable wins over it. All 21 tickers matched real data in a pipeline check.
 - Built `modules/wallet.py` with a terminal prompt. It lists held xStocks, raw and multiplied. Balances come from one program-wide call after a burst of mint filters hit 429.
+- Built the UI shell: `index.html` at the root, five stylesheets in `modules/ui/css/` on the reference foundation, placeholder figures in the metric card and the table.
 
 ## Next steps, in order
 
-1. Create the Vercel project file and the local `.env.example`.
-2. Build `/api/chain`, `/api/market` and `/api/wallet`, thin handlers over the three modules.
-3. Build the three static pages. The browser joins both payloads on ticker.
-4. Add the 60-second browser cache, the stale markers and the refresh control.
+1. Write the browser scripts in `modules/ui/js/`: one data module with the fetch helper and the 60-second cache, one formatter, one renderer for the table and the metric card.
+2. Build `/api/chain`, `/api/market` and `/api/wallet`, thin handlers over the three Python modules.
+3. Wire the wallet panel to `/api/wallet`, with an empty state and an error state.
+4. Create `vercel.json` and the local `.env.example`.
 5. Record the demo video and write the two submission answers.
 
 ## Open decisions
