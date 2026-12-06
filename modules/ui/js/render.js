@@ -1,15 +1,26 @@
 /**
  * Rows for the portfolio table.
  *
- * This step fills six columns: the ticker, the price, the 24-hour change, the
- * raw balance, the multiplied balance and the current multiplier. The market
- * cap and the scheduled multiplier wait for their inputs, so they carry a dash
- * and keep the column widths steady.
+ * This step fills seven columns: the ticker, the price, the 24-hour change, the
+ * market cap, the current multiplier, the raw balance and the multiplied
+ * balance. The table shows no scheduled multiplier: the app reports the
+ * value the chain applies now, and nothing else.
+ *
+ * The market cap is price times the total scaled supply. It belongs to the
+ * token, not to the holder: every wallet sees the same figure for a ticker.
  */
 
-import { DASH, changeDirection, formatAmount, formatChange, formatMultiplier, formatPrice } from "./format.js";
+import {
+  DASH,
+  changeDirection,
+  formatAmount,
+  formatChange,
+  formatMarketCap,
+  formatMultiplier,
+  formatPrice,
+} from "./format.js";
 
-const COLUMN_COUNT = 8;
+const COLUMN_COUNT = 7;
 
 function cell(text, className) {
   const element = document.createElement("td");
@@ -27,7 +38,16 @@ function multiplierCell(multiplier) {
   return element;
 }
 
-function holdingRow(holding, prices) {
+function marketCapCell(ticker, prices, supplies) {
+  const price = prices[ticker]?.price;
+  const supply = supplies[ticker]?.scaled_supply;
+  if (typeof price !== "string" || typeof supply !== "string") return cell(DASH, "col-cap num");
+
+  const cap = Number(price) * Number(supply);
+  return cell(formatMarketCap(Number.isFinite(cap) ? cap : null), "col-cap num");
+}
+
+function holdingRow(holding, prices, supplies) {
   const market = prices[holding.ticker];
   const price = typeof market?.price === "string" ? formatPrice(market.price) : DASH;
   const change = typeof market?.change_24h === "string" ? formatChange(market.change_24h) : DASH;
@@ -38,11 +58,10 @@ function holdingRow(holding, prices) {
     cell(holding.ticker, "col-ticker"),
     cell(price, "col-price num"),
     cell(change, direction === "" ? "num" : `num ${direction}`),
-    cell(DASH, "col-cap num"),
-    cell(formatAmount(holding.amount), "col-raw num"),
-    cell(formatAmount(holding.multiplied), "col-mult num"),
+    marketCapCell(holding.ticker, prices, supplies),
     multiplierCell(holding.multiplier),
-    cell(DASH, "col-sched num")
+    cell(formatAmount(holding.amount), "col-raw num"),
+    cell(formatAmount(holding.multiplied), "col-mult num")
   );
   return row;
 }
@@ -54,9 +73,11 @@ function holdingRow(holding, prices) {
  * @param {Array<object>} holdings Holdings as sent by the wallet endpoint.
  * @param {Record<string, {price: string, change_24h: string|null}>} prices Prices
  *   as sent by the market endpoint, keyed by ticker.
+ * @param {Record<string, {scaled_supply: string}>} supplies Supplies as sent by
+ *   the chain endpoint, keyed by ticker.
  */
-export function renderHoldings(body, holdings, prices = {}) {
-  body.replaceChildren(...holdings.map((holding) => holdingRow(holding, prices)));
+export function renderHoldings(body, holdings, prices = {}, supplies = {}) {
+  body.replaceChildren(...holdings.map((holding) => holdingRow(holding, prices, supplies)));
 }
 
 /**

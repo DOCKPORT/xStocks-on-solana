@@ -103,11 +103,10 @@
   background: var(--bg-hover);
 }
 
-/* Two dividers group the header: market data, then the wallet balances, then
-   the multipliers. The line takes the strong border value, so it reads against
-   the tinted header. Only the header carries it. */
-.table thead th.col-raw,
-.table thead th.col-cur {
+/* One divider groups the header: the market figures and the multiplier, then
+   the wallet balances. The line takes the strong border value, so it reads
+   against the tinted header. Only the header carries it. */
+.table thead th.col-raw {
   border-inline-start: 1px solid var(--border-strong);
 }
 
@@ -177,25 +176,6 @@
 
 .down {
   color: var(--price-down);
-}
-
-.mult__pending {
-  display: block;
-  color: var(--text-faint);
-  font-size: var(--text-2xs);
-}
-
-/* A scheduled step shows the next value with its date under it. A ticker with
-   no scheduled step shows a dash, so the column keeps its width. */
-.sched__value {
-  display: block;
-  color: var(--text-secondary);
-}
-
-.sched__date {
-  display: block;
-  color: var(--text-faint);
-  font-size: var(--text-2xs);
 }
 
 /* --- Panel ---------------------------------------------------------------- */

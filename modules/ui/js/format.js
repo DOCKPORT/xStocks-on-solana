@@ -108,6 +108,31 @@ export function changeDirection(value) {
   return value.startsWith("-") ? "down" : "up";
 }
 
+const CAP_UNITS = [
+  { size: 1e12, mark: "T" },
+  { size: 1e9, mark: "B" },
+  { size: 1e6, mark: "M" },
+  { size: 1e3, mark: "K" },
+];
+
+/**
+ * Format a market value short: 1.2B dollars, 345.6M dollars. Two figures are
+ * enough, because a supply times a price is never exact to the dollar.
+ *
+ * @param {number|null} value The value in dollars, or null when it is unknown.
+ * @returns {string} The figure, or a dash when the value is unusable.
+ */
+export function formatMarketCap(value) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return DASH;
+
+  for (const unit of CAP_UNITS) {
+    if (value >= unit.size) {
+      return "\u0024" + (value / unit.size).toFixed(1) + unit.mark;
+    }
+  }
+  return "\u0024" + value.toFixed(2);
+}
+
 /**
  * Format a read time in the reader's own clock.
  *

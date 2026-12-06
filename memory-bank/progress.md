@@ -19,6 +19,8 @@ Last updated: 2026-12-05
 - `modules/wallet.py` takes a Solana address and returns the supported assets it holds: exact token amount, multiplier, multiplied amount. The base-unit integer stays in the data for the future JSON payload, while the printout shows the token figure, so 467438583 base units print as 4.67438583. It validates base58 and 32 bytes locally, reads balances in one program-wide call, and says nothing about assets the wallet does not hold. A heavy wallet took about 1.8 s. A repeat read took 11.7 s on a cold provider and 1.4 s when warm.
 - `api/wallet.py` answers `GET /api/wallet?address=…`. The payload holds address, read time, tracked count, held count and one row per holding with ticker, mint, decimals, raw amount, amount, multiplied amount and multiplier. Decimals travel as text through the `f` style, so no digit is lost and no exponent appears. A bad address returns 400, a provider failure returns 502.
 - `api/market.py` answers `GET /api/market` with 121 price rows from one CoinGecko call, in about 0.6 s. Each row holds price and 24-hour change as text. The four Hong Kong tickers have no row, because their token symbol does not match the market symbol. A failure returns 502.
+- `api/chain.py` answers `GET /api/chain`, and takes an optional ticker list. It returns the decimals, the total scaled supply, the effective multiplier and the pending step per ticker. A three-mint read takes about 0.3 s, all 125 about 1 s, because `chain.py` batches 100 mints per call.
+- The market cap column is price times total scaled supply, computed in the browser and printed short: `$74.2M`. The browser asks the chain endpoint only for the held mints, after the wallet answers.
 - The browser starts both reads at once when the form is submitted. The market answer is the same for every wallet, so the 60-second tab cache serves the second lookup at no cost.
 - `dev_server.py` serves the page and routes `/api/<name>` to `api/<name>.py`. Each api module exposes `handle_get(path)` for that server and a `handler` class for Vercel. Run it: `python3 dev_server.py`, then open port 8000.
 - Browser scripts in `modules/ui/js/`: `api.js` reads an endpoint and keeps the body in the tab for 60 seconds, `format.js` cuts amounts and multipliers as text, `render.js` builds the rows and the notices, `main.js` owns the form, the busy state and the error state. Loaded as one module from `index.html`.
@@ -26,7 +28,6 @@ Last updated: 2026-12-05
 ## What is left
 
 - No totals block and no allocation chart.
-- No market cap or scheduled multiplier in the table.
 - No deployment. No Vercel project. No environment variables set.
 - No CoinGecko key in an environment. The key exists; the wiring does not.
 - No demo video.
@@ -81,6 +82,8 @@ Last updated: 2026-12-05
 
 - **2026-12-06 — Wallet lookup wired.** The address field reaches `modules/wallet.py` through `api/wallet.py`, and the answer fills the table. The ticker cell shows the symbol alone, because the bank holds no company name. A line above the table reports the count and the read time.
 - **2026-12-06 — Prices in the table.** The form asks `/api/wallet` and `/api/market` at the same moment. The wallet decides which rows exist, the market supplies price and 24-hour change for those rows, and the two meet by ticker in the browser. A market failure leaves the balances visible and adds one line to the summary, because a balance without a price still has value to the reader.
+- **2026-12-06 — Market cap column.** The market cap is the price times the total scaled supply. The chain endpoint supplies the supply, the market endpoint supplies the price, and the browser multiplies them. The scaled supply is the one the chain applies, so a token whose multiplier sits above 1 reports the larger true supply. The figure belongs to the token, not to the holder. The browser asks only for the held mints, so the repeat of the mint read that the wallet function already performs stays small.
+- **2026-12-06 — Scheduled column removed.** The table reports the multiplier the chain applies now, so the scheduled column left the markup, the renderer and the stylesheet. The current multiplier also moved left, beside the market cap, so the two market figures sit together and the two balance columns close the row. One header divider remains, before the raw balance, so the market block reads as one group with the multiplier.
 - **2026-12-06 — Direction marks.** The 24-hour change carries an arrow, not a sign, so the figure reads without colour: `↑4.15%` and `↓1.85%`. A fall takes a new red token, `--price-down`, because the theme magenta reads as the accent and not as a loss. A zero change shows `0.00%` with no arrow and no colour.
 
 ## Status by area
@@ -90,7 +93,7 @@ Last updated: 2026-12-05
 | Research | Done for the mechanic, the data sources and the event |
 | Architecture | Decided for the portfolio pivot. Providers unchanged |
 | Data layer | Three modules run: chain, market, wallet |
-| Frontend | Lookup wired. Six columns fill: ticker, price, 24h, raw, multiplied, multiplier. Totals and chart wait |
+| Frontend | Lookup wired. Seven columns fill: ticker, price, 24h, market cap, current multiplier, raw balance, multiplied balance. Totals and chart wait |
 | Deployment | Not started |
 | Submission | Not started |
 

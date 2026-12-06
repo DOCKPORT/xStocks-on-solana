@@ -1,13 +1,12 @@
 /**
  * The wallet lookup.
  *
- * One form, two endpoints. The wallet and the market read run together, so the
- * prices arrive while the chain read is still going. The market answer is the
- * same for every wallet, so its 60-second tab cache makes a repeat lookup cost
- * nothing at CoinGecko.
+ * One form, three reads. The wallet and the market read start together. The
+ * chain read follows the wallet, because it needs the ticker list, and it asks
+ * only for the held mints, so it costs one small batch.
  *
- * A market failure never hides a balance. The rows still draw, the two market
- * columns carry a dash, and the summary says why.
+ * A failing provider never hides a balance. The rows still draw, the affected
+ * columns carry a dash, and the summary says what is missing.
  */
 
 import { ApiError, readJson } from "./api.js";
@@ -20,8 +19,9 @@ const button = form?.querySelector("button");
 const result = document.querySelector("#wallet-result");
 const rows = document.querySelector("#asset-rows");
 
-const WAITING_TEXT = "Reading the wallet and the prices. This can take a moment.";
+const WAITING_TEXT = "Reading the wallet, the prices and the supply. This can take a moment.";
 const NO_PRICE_NOTE = "Prices are unavailable right now.";
+const NO_SUPPLY_NOTE = "Market caps are unavailable right now.";
 
 function setBusy(isBusy) {
   if (button) {
@@ -39,6 +39,19 @@ function pricesFrom(outcome) {
   if (outcome.status !== "fulfilled") return {};
   const prices = outcome.value?.prices;
   return prices && typeof prices === "object" ? prices : {};
+}
+
+async function suppliesFor(holdings) {
+  if (holdings.length === 0) return { supplies: {}, failed: false };
+
+  const tickers = holdings.map((holding) => holding.ticker).join(",");
+  try {
+    const payload = await readJson("/api/chain", { tickers });
+    const supplies = payload?.tickers;
+    return { supplies: supplies && typeof supplies === "object" ? supplies : {}, failed: false };
+  } catch (error) {
+    return { supplies: {}, failed: true };
+  }
 }
 
 async function lookUp(address) {
@@ -59,12 +72,13 @@ async function lookUp(address) {
     const tracked = typeof payload.tracked === "number" ? payload.tracked : 0;
     const clock = formatClock(payload.fetched_at);
     const prices = pricesFrom(marketOutcome);
+    const { supplies, failed: supplyFailed } = await suppliesFor(holdings);
 
     if (!rows) return;
     if (holdings.length === 0) {
       renderNotice(rows, "This wallet holds none of the tracked xStocks.");
     } else {
-      renderHoldings(rows, holdings, prices);
+      renderHoldings(rows, holdings, prices, supplies);
     }
 
     const held =
@@ -72,8 +86,12 @@ async function lookUp(address) {
         ? "No tracked xStocks found in this wallet"
         : `${holdings.length} of ${tracked} tracked xStocks held`;
 
-    const note = marketOutcome.status === "rejected" ? ` ${NO_PRICE_NOTE}` : "";
-    setSummary(`${held}, read at ${clock}.${note}`);
+    const notes = [];
+    if (marketOutcome.status === "rejected") notes.push(NO_PRICE_NOTE);
+    else if (supplyFailed) notes.push(NO_SUPPLY_NOTE);
+
+    const tail = notes.length === 0 ? "" : ` ${notes.join(" ")}`;
+    setSummary(`${held}, read at ${clock}.${tail}`);
   } catch (error) {
     const message = error instanceof ApiError ? error.message : "The lookup failed.";
     if (rows) renderNotice(rows, `Lookup failed: ${message}`);
