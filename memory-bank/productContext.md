@@ -67,7 +67,7 @@ A short block that states how the multiplier works, with live numbers. It suppor
 
 One issuer, fixed. xStocks by Backed Assets. The brand on screen is xStocks. The issuer page names Backed.
 
-The set holds 21 tickers, chosen by the owner. Membership lives in `modules/tickers.py`. CoinGecko supplies the market data, not the membership. A hand-picked list stays stable through a demo, while an automatic ranking shifts by the hour.
+The set holds 125 tickers. Membership is not hand-picked: it is every xStocks asset that CoinGecko lists for the issuer and that carries a Solana token. The list lives in `data/xstocks.json`, and `modules/tickers.py` rebuilds it from CoinGecko on demand. CoinGecko supplies the names and the addresses, so a gap in its coverage is a gap here.
 
 The count is loose. "Top 20" is a label for the idea, not a limit on the list. Copy must never promise an exact number.
 

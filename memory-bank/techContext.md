@@ -16,10 +16,11 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 - Frontend: HTML, CSS, vanilla JavaScript. No framework, no build step.
 - Backend: Python serverless functions on Vercel, in `/api`.
-- Modules: `modules/tickers.py` holds the table, `modules/chain.py` reads Solana RPC, `modules/market.py` reads CoinGecko. The market key lives in `modules/market_key.py`, which git ignores.
+- Modules: `modules/tickers.py` holds the bank reader and the refresher, `modules/chain.py` reads Solana RPC, `modules/market.py` reads CoinGecko. The market key lives in `modules/market_key.py`, which git ignores.
+- Bank: `data/xstocks.json` maps ticker to Solana mint, 125 rows, committed. It is read at import, so nothing fetches at request time. The refresher rebuilds it from the CoinGecko issuer list and keeps the token whose `issuer_details.name` is `xStocks`.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
-- Logos: `/logos/` holds one PNG per ticker, named `<ticker>.png`, so the UI needs no lookup table beyond `tickers.py`. 21 files, about 492 KB.
+- Logos: `/logos/` holds `<ticker>.png`. 21 files today, so 104 of the 125 bank tickers have no logo yet. The reference folder holds 1,414 and can fill the gap.
 - UI: `index.html` sits at the project root. Stylesheets live in `modules/ui/css/` and scripts will live in `modules/ui/js/`. Load order: `theme.css`, `base.css`, `dots.css`, `style.css`, then `mobile.css` under a 720px media condition. Each link carries a `?v=N` token for cache busting.
 - Fonts: Chivo and Geist Mono from Google Fonts.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.
