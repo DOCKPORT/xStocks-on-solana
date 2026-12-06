@@ -1,25 +1,27 @@
-# Project Brief — Multipliers on Solana
+# Project Brief — xStocks on Solana
 
-Created: 2026-12-03
+Created: 2026-12-03. Pivoted: 2026-12-05.
 Status: foundation document. It defines scope. Read it first.
 
 ## One-line pitch
 
-See the real multiplier behind every tokenized stock on Solana, and see what your balance becomes after that multiplier applies.
+Enter a Solana address and see your whole xStocks portfolio: what you hold, what it is worth, and how the issuer multipliers change it.
 
 ## Problem
 
-Tokenized stock holders ask one question: how do I get paid dividends?
+An xStocks holder has no single view of the position. Balances sit in the wallet, prices sit on a market site, and the dividend multiplier sits on chain inside a Token-2022 extension. Each fact lives somewhere else, and the multiplied balance is invisible everywhere.
 
-The answer on Solana is not a cash payment. The issuer reinvests the dividend and raises a multiplier on the token mint. The wallet balance does not change. The displayed amount does. Few users understand this.
+A holder sees 10.0 TSLAx in a wallet. The issuer site shows the same 10.0. Nobody shows the 1.02 multiplier that turns 10.0 into 10.2, and nobody totals the portfolio.
 
 ## Product answer
 
-A single web app with three jobs:
+One web app for the xStocks universe on Solana.
 
-1. List the xStocks in the registry, with price, market cap and the current multiplier.
-2. Explain the multiplier mechanic, with live numbers from real mints.
-3. Show a wallet view: raw amount, applied multiplier, effective amount.
+The main feature is the portfolio. You paste an address and the app lists every supported xStock that wallet holds, with the raw balance, the multiplied balance and the dollar value. A total market value heads the screen, and an allocation chart shows how the value splits by sector.
+
+The universe view supports it. The app also lists the tracked xStocks with price, market cap, the current multiplier and any scheduled change. That is where the multiplier mechanic becomes visible.
+
+The multiplier is now a section of the app, not the whole app.
 
 ## Event
 
@@ -45,12 +47,10 @@ Long Tail hackathon by CoinGecko API and Superteam.
 In scope:
 
 - One issuer only: xStocks, issued by Backed. CoinGecko issuer id `xstocks-ecosystem`.
-- The supplied set holds 21 tickers, in the owner's order. Membership lives in `modules/tickers.py`. The count is not a rule. "Top 20" is a rough label.
-- Asset list with multiplier, price and market cap.
-- Asset detail page with multiplier history and the pending change.
-- Wallet lookup by Solana address.
-- Explanation content that carries the whole narrative.
-- Light and dark theme. Mobile first.
+- The supplied set holds 21 tickers, in the owner's order. Membership lives in `modules/tickers.py`. The count is not a rule.
+- Portfolio view first: address input, holdings, raw and multiplied balances, dollar value per asset, total value, allocation by sector.
+- Universe table second: price, 24h change, market cap, multiplier, scheduled multiplier, multiplied supply.
+- Explanation content that carries the multiplier narrative inside the app.
 
 Out of scope:
 
@@ -58,23 +58,25 @@ Out of scope:
 - Wallet connection. Read-only address input only.
 - Trading, swaps, deposits.
 - User accounts or a database.
-- Issuer onboarding.
+- Cost basis, profit and loss, tax lots. We show current value, not history.
 
 ## Success criteria
 
+- The portfolio total matches the sum of price times multiplied balance per asset.
 - The multiplier on screen matches a direct RPC read.
-- The wallet view shows the arithmetic in one glance.
-- A first-time visitor understands the mechanic in under thirty seconds.
+- A holder sees the whole position in one screen, on a phone.
+- The allocation chart names its groups and shows their shares.
 - A clean clone deploys to Vercel with one secret and one optional override.
 
 ## Non-goals
 
-We do not compete with Jupiter or Kraken on trading. We explain a mechanic that they hide.
+We do not compete with Jupiter or Kraken on trading. We show a portfolio and explain a mechanic that the other products hide.
 
 ## Fixed decisions
 
-- Product name: Multipliers on Solana. The repository folder stays `solmulti`.
+- Product name: xStocks on Solana. The repository folder stays `solmulti`.
 - Static HTML, CSS and JavaScript frontend.
 - Python serverless functions on Vercel as the data layer.
 - Secrets live in Vercel environment variables.
 - Data comes from CoinGecko RWA endpoints and Solana RPC.
+- Nothing is stored on the server. The browser caches each response for 60 seconds.

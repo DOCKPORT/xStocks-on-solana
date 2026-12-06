@@ -1,6 +1,6 @@
-# Progress — Multipliers on Solana
+# Progress — xStocks on Solana
 
-Last updated: 2026-12-03
+Last updated: 2026-12-05
 
 ## What works
 
@@ -69,18 +69,19 @@ Last updated: 2026-12-03
 - **2026-12-05 — Hero copy.** The lede states the informative purpose, names the multiplier, points at the wallet lookup and names xStocks as the source. Four sentences, 42 words.
 - **2026-12-05 — Hero pane.** The h1 and the lede sit together in `.hero__box`, centred, with a 1px line and a translucent fill at 60 percent. No frost layer and no backdrop filter remain; the dot field shows faintly behind the text. Stylesheet token: `v=13`.
 - **2026-12-05 — Section lockup.** The table heading reads "Most traded tokenized stocks on" plus the Solana wordmark. The mark takes 0.6em, near the heading cap height, and the heading takes `--text-lg` in `--text-secondary`. The old muted suffix span left both the markup and the stylesheet. Stylesheet token: `v=15`.
+- **2026-12-05 — Pivot.** The product is now xStocks on Solana, a portfolio viewer. The portfolio becomes the first screen: address input, holdings, value per asset, total value, sector allocation. The universe table and the multiplier move down one level. The data layer does not change: chain, market and wallet already return what the portfolio needs.
 
 ## Status by area
 
 | Area | State |
 | --- | --- |
 | Research | Done for the mechanic, the data sources and the event |
-| Architecture | Decided, not built |
-| Data layer | Not started |
-| Frontend | Not started |
+| Architecture | Decided for the portfolio pivot. Providers unchanged |
+| Data layer | Three modules run: chain, market, wallet |
+| Frontend | Shell only. No scripts, no portfolio layout |
 | Deployment | Not started |
 | Submission | Not started |
 
 ## Next milestone
 
-One working Python function that returns a live multiplier, then the asset list endpoint. Target: end of day two of the build window.
+The portfolio on screen: an address pasted into the page returns holdings, a total value and a sector chart from live data. Target: within two working sessions.

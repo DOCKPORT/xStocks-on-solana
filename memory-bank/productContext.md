@@ -1,20 +1,20 @@
-# Product Context — Multipliers on Solana
+# Product Context — xStocks on Solana
 
 ## Why this exists
 
-Tokenized equities reached Solana in size. The dividend story stays invisible.
+Tokenized equities reached Solana in size. The holder view stayed poor.
 
-We cover one issuer: xStocks by Backed. That issuer runs about 128 assets on Solana, from Nvidia to Coca-Cola. Narrow scope buys depth. A curated short list explains better than the full catalogue.
+We cover one issuer: xStocks by Backed. That issuer runs about 128 assets on Solana, from Nvidia to Coca-Cola. The app tracks 21 of them, the most traded names.
 
-A holder sees 10.0 TSLAx in a wallet. The issuer site shows the same 10.0. Nobody shows the 1.02 multiplier that turns 10.0 into 10.2.
+A holder sees 10.0 TSLAx in a wallet. Worth what? Split how? With the dividend multiplier applied? No single screen answers those questions. Three data sources hold the pieces, and one of them is an on-chain extension that no wallet renders.
 
-The gap is not technical. It is presentational. The chain holds the answer inside a Token-2022 extension. No consumer product exposes it in plain language.
+The gap is presentational, not technical. The chain holds balances and multipliers. A market API holds prices. The app joins them into one position view.
 
 ## Who uses it
 
-- **Curious newcomer.** Heard about tokenized stocks. Wants to know how dividends work before he buys. Needs the explanation, not the table.
-- **Existing holder.** Owns xStocks across two wallets. Wants proof that the multiplier reached him. Needs the wallet view.
-- **Researcher or writer.** Needs a stable, citable multiplier per asset, plus a history.
+- **xStocks holder.** Owns a few tokenized stocks across one or two wallets. Wants one number: what is this worth, and what do I hold. Pastes an address and reads the portfolio.
+- **Curious newcomer.** Heard about tokenized stocks. Wants to see the universe and understand the dividend multiplier before buying.
+- **Researcher or writer.** Needs a stable, citable multiplier and price per asset.
 - **Hackathon judge.** Gives the app ninety seconds. Needs one clear insight, fast.
 
 ## Central narrative
@@ -29,29 +29,31 @@ Every screen repeats this idea in a smaller form.
 
 ## Primary flows
 
-### Flow 1 — Learn
+### Flow 1 — Portfolio
 
-Landing page. A hero with one live asset and a large multiplier. A short explainer block. A scroll into the asset table.
+The first screen. An address field, and a short line that explains what the app does. A result shows:
 
-### Flow 2 — Browse
+- Total market value, the largest figure on the page.
+- Allocation by sector, as a chart with named groups and their shares.
+- One row per holding: ticker, raw balance, multiplied balance, price, value.
+- An empty state when the wallet holds none of the tracked assets.
 
-Asset table, sorted by market cap. Columns: asset, issuer, price, market cap, multiplier, multiplier change, next change date.
+### Flow 2 — Universe
 
-### Flow 3 — Inspect
+A table below the portfolio. Every tracked xStock with price, 24-hour change, market cap, current multiplier, scheduled multiplier and multiplied supply. This is where the multiplier mechanic shows itself.
 
-Asset detail page. Big multiplier. Raw supply. Effective supply. Multiplier history chart. Issuer link. The three sentences again.
+### Flow 3 — Explain
 
-### Flow 4 — Verify a wallet
-
-Address input. For each supported asset in that wallet: symbol, raw amount, multiplier, effective amount, difference. A total row. An empty state when the wallet holds none.
+A short block that states how the multiplier works, with live numbers. It supports Flow 2. It is no longer the whole product.
 
 ## UX goals
 
-- One idea per screen. The multiplier is always the largest number.
-- Show the arithmetic. No hidden math.
-- Numbers carry labels. No bare values.
+- The portfolio total is the largest number on the page.
+- One row per asset, one line each. Raw and multiplied side by side.
+- Charts carry labels. A share with no label is decoration.
 - Mobile first. Judges open links on phones.
 - No wallet connection. Address paste only.
+- No stored history. The page shows the present position.
 
 ## Content rules
 
@@ -73,7 +75,7 @@ Assets differ. Some pay no dividend and hold a multiplier of 1. Some carry a dat
 
 ## Competitive frame
 
-Jupiter lists xStocks as collateral and documents the rebase in one sentence. Kraken sells xStocks with a legal disclosure. We build the missing visual layer. That difference answers "why this project".
+Jupiter lists xStocks as collateral and documents the rebase in one sentence. Kraken sells xStocks with a legal disclosure. Neither shows a portfolio of them. We build the missing holder view, and keep the multiplier visible inside it. That difference answers "why this project".
 
 ## Tone
 

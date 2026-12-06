@@ -1,9 +1,9 @@
-# Tech Context — Multipliers on Solana
+# Tech Context — xStocks on Solana
 
 ## Machine
 
 - Host: Linux Mint 22.3, GLIBC 2.39.
-- Project path: `/home/dockport/DOCK-HQ/DEV/solmulti`. The folder keeps its old name. The product name is Multipliers on Solana.
+- Project path: `/home/dockport/DOCK-HQ/DEV/solmulti`. The folder keeps its old name. The product name is xStocks on Solana.
 - Node 18.19.1 from the system package. Below the 20.18 line that Solana tooling wants.
 - Rust 1.100.1 with rustup.
 - Python 3.12.3.

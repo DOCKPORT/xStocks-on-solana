@@ -1,12 +1,18 @@
-# Active Context — Multipliers on Solana
+# Active Context — xStocks on Solana
 
-Last updated: 2026-12-03
+Last updated: 2026-12-05
 
 ## Current focus
 
-Foundation. No application code exists yet. The project folder holds only `.git`, the agent skill copies and this memory bank.
+The pivot. The app changed from a multiplier explainer to a portfolio viewer for xStocks holders. The wallet becomes the first screen: paste an address, see every tracked xStock held, its value, a total and a sector allocation chart. The universe table and the multiplier stay, one level down.
 
-## Recent changes, 2026-12-03
+The data layer is ready for it. `modules/chain.py`, `modules/market.py` and `modules/wallet.py` all run and return the needed figures. The UI shell exists with placeholder figures. The browser scripts, the three API handlers and the portfolio layout are the work left.
+
+## Recent changes, 2026-12-05
+
+- **Pivot.** The product is now xStocks on Solana, a portfolio viewer. The portfolio is the main feature. The multiplier is a section, not the product.
+- Built the UI shell: `index.html` at the root, five stylesheets in `modules/ui/css/` on the reference foundation. Hero lockup, pane, table and wallet panel exist with placeholder figures.
+- Renamed the table heading to "Most traded tokenized stocks on" plus the Solana wordmark, at `--text-lg` in `--text-secondary`.
 
 - Registered two MCP servers in the Cline settings file: `solana-mcp` and `coingecko-docs`. Backups sit beside the file.
 - Installed the `solana-dev` skill, version 2.8.0, into `.agents/skills` and `.claude/skills`.
@@ -26,24 +32,24 @@ Foundation. No application code exists yet. The project folder holds only `.git`
 - Built `modules/chain.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
 - Built `modules/market.py` and `modules/market_key.py`. The key file holds one raw string, stays out of git, and the environment variable wins over it. All 21 tickers matched real data in a pipeline check.
 - Built `modules/wallet.py` with a terminal prompt. It lists held xStocks, raw and multiplied. Balances come from one program-wide call after a burst of mint filters hit 429.
-- Built the UI shell: `index.html` at the root, five stylesheets in `modules/ui/css/` on the reference foundation, placeholder figures in the metric card and the table.
+- Built the UI shell: `index.html` at the root, five stylesheets in `modules/ui/css/` on the reference foundation, placeholder figures in the table and the wallet panel.
 
 ## Next steps, in order
 
-1. Write the browser scripts in `modules/ui/js/`: one data module with the fetch helper and the 60-second cache, one formatter, one renderer for the table and the metric card.
-2. Build `/api/chain`, `/api/market` and `/api/wallet`, thin handlers over the three Python modules.
-3. Wire the wallet panel to `/api/wallet`, with an empty state and an error state.
+1. Restructure `index.html` around the portfolio: address field first, then total value, allocation chart, holdings rows, then the universe table.
+2. Write the browser scripts in `modules/ui/js/`: fetch helper with the 60-second cache, formatter, portfolio renderer, chart renderer, table renderer.
+3. Build `/api/chain`, `/api/market` and `/api/wallet`, thin handlers over the three modules.
 4. Create `vercel.json` and the local `.env.example`.
 5. Record the demo video and write the two submission answers.
 
 ## Open decisions
 
-- **RPC provider.** Resolved 2026-12-03. No key is needed. The public endpoint serves every method this app calls. `SOLANA_RPC_URL` stays optional, for a later upgrade.
-- **CoinGecko key transport.** Resolved. Header `x-cg-pro-api-key` against `https://pro-api.coingecko.com/api/v3/`. No key in a query string.
+- **Sector source.** Open, and it matters only at build time. CoinGecko may supply a category per asset, otherwise the app carries one label per ticker.
+- **Product name.** Changed to xStocks on Solana with the pivot. The repository folder stays `solmulti`. The hero h1 still reads "Multipliers on" plus the Solana logo and needs a rewrite.
+- **RPC provider.** Resolved. No key is needed. `SOLANA_RPC_URL` stays optional.
+- **CoinGecko key transport.** Resolved. Header `x-cg-pro-api-key` against `https://pro-api.coingecko.com/api/v3/`.
 - **Plan tier.** The Analyst plan must cover the RWA endpoints. Claim it and verify.
-- **Token to mint mapping.** Resolved 2026-12-04. The map lives in `modules/tickers.py` and every row is RPC-verified. The external list served as a one-time seed only.
-- **Multiplier history.** Compute from mint snapshots, or show CoinGecko chart data with the multiplier overlaid.
-- **Product name.** Resolved 2026-12-04. The official name is Multipliers on Solana. The repository folder stays `solmulti`. A one-line pitch remains open.
+- **Token to mint mapping.** Resolved. The map lives in `modules/tickers.py` and every row is RPC-verified.
 
 ## Working preferences
 
