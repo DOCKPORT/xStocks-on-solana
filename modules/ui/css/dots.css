@@ -12,6 +12,10 @@
   /* The mask holds one dot in one tile. Only the alpha channel counts, so the
      image carries no colour. The fill in the layer below carries the grey. */
   --dot-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Ccircle%20cx='20'%20cy='20'%20r='3'/%3E%3C/svg%3E");
+  /* The same dot, filled with the grey. A layer that needs to blur its dots
+     paints this image: a filter runs before a mask, so a masked layer blurs the
+     fill and then cuts crisp dots out of it. */
+  --dot-image-filled: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Ccircle%20cx='20'%20cy='20'%20r='3'%20fill='%233d3d47'/%3E%3C/svg%3E");
 }
 
 /* A browser without mask support must not paint the fill as a plain grey

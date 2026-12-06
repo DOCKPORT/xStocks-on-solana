@@ -5,11 +5,6 @@
    Load this file last, so these rules win the cascade.
    ========================================================================== */
 
-/* The top bar drops the source label. The footer still states it. */
-.topbar__meta {
-  display: none;
-}
-
 /* The table keeps the asset column, the price and the multiplier. The logo
    steps down, so the name keeps its room. */
 .table th,
@@ -50,6 +45,11 @@
 /* The panel takes a tighter inset, so the field fits the screen. */
 .panel {
   padding: var(--space-4);
+}
+
+/* The hero pane takes a tighter inset too, so the title keeps its room. */
+.hero__box {
+  padding: var(--space-4) var(--space-4);
 }
 
 /* A field under 16px makes the browser zoom the whole page on focus. */

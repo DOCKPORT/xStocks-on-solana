@@ -5,76 +5,63 @@
    narrow rules win the cascade.
    ========================================================================== */
 
-/* --- Top bar -------------------------------------------------------------- */
-.topbar {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: var(--z-sticky);
-  /* The status bar sits over the page in a standalone web app. */
-  padding-block-start: env(safe-area-inset-top);
-  border-block-end: 1px solid var(--border);
-  background: var(--bg-page);
-}
-
-.topbar__inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  min-height: 60px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-width: 0;
-}
-
-.brand__name {
-  font-size: var(--text-md);
-  font-weight: var(--weight-bold);
-  letter-spacing: var(--tracking-tight);
-  white-space: nowrap;
-}
-
-.brand__name span {
-  color: var(--text-muted);
-  font-weight: var(--weight-regular);
-}
-
-/* The right side states where the numbers come from. It is a label, not a
-   link, so it carries no pointer affordance. */
-.topbar__meta {
-  margin-inline-start: auto;
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: var(--text-2xs);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
-  white-space: nowrap;
-}
-
 /* --- Hero ----------------------------------------------------------------- */
 .hero {
-  padding-block: var(--space-8) var(--space-6);
+  padding-block: var(--space-6) var(--space-5);
+}
+
+/* The title block sits on a pane. The fill stays translucent, so the dot field
+   still reads behind the text, and the line and radius mark the edge. */
+.hero__box {
+  padding: var(--space-5) var(--space-5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--bg-surface) 60%, transparent);
+  text-align: center;
 }
 
 .hero h1 {
   max-width: 24ch;
+  margin-inline: auto;
   margin-block-end: var(--space-4);
+}
+
+/* The issuer mark takes the place of the word, so the title reads as a lockup.
+   The height tracks the heading, so it scales with the fluid type. The reset
+   makes an image a block element, so the display is put back to inline. */
+.hero__logo {
+  display: inline-block;
+  block-size: 0.62em;
+  inline-size: auto;
+  vertical-align: -0.02em;
+  margin-inline-start: var(--space-2);
 }
 
 .hero__lede {
   color: var(--text-muted);
   font-size: var(--text-md);
+  /* The measure holds a short paragraph under the centred title. */
   max-width: 56ch;
+  margin-inline: auto;
 }
 
-/* The issuer sits beside the title as a suffix, not as a second title. It
-   keeps the heading metrics and drops to the muted colour. */
-.section-head__sub {
-  color: var(--text-muted);
-  font-weight: var(--weight-regular);
+/* The issuer mark ends the title, so the heading reads as a lockup. The height
+   tracks the heading, and the width follows the 262:40 view box. */
+.section-head__mark {
+  display: inline-block;
+  /* The mark sits level with the words beside it. 0.6em tracks the heading and
+     lands near its cap height, so the two read as one line. */
+  block-size: 0.6em;
+  inline-size: auto;
+  vertical-align: -0.03em;
+  margin-inline-start: var(--space-2);
+}
+
+/* The table title sits below the hero, so it takes a smaller step than a
+   section heading and a dimmer colour. The figure carries the emphasis. */
+.section-head h2 {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
 }
 
 /* --- Board ---------------------------------------------------------------- */
@@ -108,7 +95,7 @@
    scrolls. */
 .table thead th {
   position: sticky;
-  inset-block-start: calc(60px + env(safe-area-inset-top));
+  inset-block-start: env(safe-area-inset-top);
   z-index: var(--z-raised);
   background: var(--board-head);
   border-block-end: 1px solid var(--border);
@@ -260,6 +247,7 @@
 
 /* --- Footer --------------------------------------------------------------- */
 .foot {
+  background: var(--bg-surface);
   margin-block-start: auto;
   padding-block: var(--space-6);
   border-block-start: 1px solid var(--border-subtle);

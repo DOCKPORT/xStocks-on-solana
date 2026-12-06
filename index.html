@@ -22,45 +22,53 @@
     />
 
     <!-- The token marks a stylesheet change. Bump it after a style edit. -->
-    <link rel="stylesheet" href="modules/ui/css/theme.css?v=1" />
-    <link rel="stylesheet" href="modules/ui/css/base.css?v=1" />
+    <link rel="stylesheet" href="modules/ui/css/theme.css?v=15" />
+    <link rel="stylesheet" href="modules/ui/css/base.css?v=15" />
     <!-- The dot field. This sheet draws the page background array. -->
-    <link rel="stylesheet" href="modules/ui/css/dots.css?v=1" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=1" />
+    <link rel="stylesheet" href="modules/ui/css/dots.css?v=15" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=15" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
-      href="modules/ui/css/mobile.css?v=1"
+      href="modules/ui/css/mobile.css?v=15"
       media="(max-width: 720px)"
     />
   </head>
 
   <body>
-    <header class="topbar">
-      <div class="container topbar__inner">
-        <div class="brand">
-          <span class="brand__name">Multipliers <span>on Solana</span></span>
-        </div>
-        <p class="topbar__meta">Solana RPC &middot; CoinGecko</p>
-      </div>
-    </header>
-
     <main class="container">
-      <section class="section hero animate-rise">
-        <h1>Dividends arrive as a multiplier.</h1>
-        <p class="hero__lede">
-          The issuer reinvests the dividend and raises a multiplier on the token
-          mint. Your token count stays the same. Your claim on the underlying
-          grows.
-        </p>
+      <section class="section hero">
+        <div class="hero__box">
+          <h1>
+            Multipliers on
+            <img
+              class="hero__logo"
+              src="logos/solana_brand/solanaLogo.svg"
+              alt="Solana"
+              width="646"
+              height="96"
+            />
+          </h1>
+          <p class="hero__lede">
+            An informative view of how dividends work for tokenized stocks on
+            Solana. The issuer reinvests the dividend and raises a multiplier on
+            the mint. Enter your address to see raw and multiplied balances. The
+            list covers the most traded xStocks on Solana.
+          </p>
+        </div>
       </section>
 
       <section class="section animate-rise" aria-labelledby="assets-title">
         <div class="section-head">
           <h2 id="assets-title">
-            Tokenized stocks on Solana<span class="section-head__sub"
-              >&nbsp;&mdash; xStocks</span
-            >
+            Most traded tokenized stocks on
+            <img
+              class="section-head__mark"
+              src="logos/solana_brand/solanaWordMark.svg"
+              alt="Solana"
+              width="262"
+              height="40"
+            />
           </h2>
         </div>
 

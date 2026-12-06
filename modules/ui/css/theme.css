@@ -110,7 +110,7 @@
   --bg-active: var(--grey-600);
 
   /* Dot field. css/dots.css draws that array behind the content. */
-  --dot-color: var(--grey-600);
+  --dot-color: var(--grey-500);
   --dot-step: 14px;
 
   /* Lines. Flat values only. No transparency. */

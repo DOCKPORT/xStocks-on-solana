@@ -55,6 +55,7 @@ Address input. For each supported asset in that wallet: symbol, raw amount, mult
 
 ## Content rules
 
+- The product is informative. It explains a mechanic. It gives no advice on buying, selling or holding.
 - Plain language. Define a term on the same screen that uses it.
 - State the source under each figure: CoinGecko or Solana RPC, with a timestamp.
 - Separate the active multiplier from a pending one.
