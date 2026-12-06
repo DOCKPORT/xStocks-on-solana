@@ -10,7 +10,6 @@
  */
 
 import { ApiError, readJson } from "./api.js";
-import { formatClock } from "./format.js";
 import { renderHoldings, renderNotice } from "./render.js";
 
 const form = document.querySelector("#wallet-form");
@@ -70,7 +69,6 @@ async function lookUp(address) {
     const payload = walletOutcome.value;
     const holdings = Array.isArray(payload.holdings) ? payload.holdings : [];
     const tracked = typeof payload.tracked === "number" ? payload.tracked : 0;
-    const clock = formatClock(payload.fetched_at);
     const prices = pricesFrom(marketOutcome);
     const { supplies, failed: supplyFailed } = await suppliesFor(holdings);
 
@@ -91,7 +89,7 @@ async function lookUp(address) {
     else if (supplyFailed) notes.push(NO_SUPPLY_NOTE);
 
     const tail = notes.length === 0 ? "" : ` ${notes.join(" ")}`;
-    setSummary(`${held}, read at ${clock}.${tail}`);
+    setSummary(`${held}.${tail}`);
   } catch (error) {
     const message = error instanceof ApiError ? error.message : "The lookup failed.";
     if (rows) renderNotice(rows, `Lookup failed: ${message}`);

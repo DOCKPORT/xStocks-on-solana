@@ -148,17 +148,3 @@ export function formatPosition(value) {
   return "\u0024" + groupInteger(whole) + "." + fraction;
 }
 
-/**
- * Format a read time in the reader's own clock.
- *
- * @param {string} isoTime Time as sent by the endpoint.
- * @returns {string} A short clock time, or a dash when the text is unusable.
- */
-export function formatClock(isoTime) {
-  if (typeof isoTime !== "string") return DASH;
-
-  const moment = new Date(isoTime);
-  if (Number.isNaN(moment.getTime())) return DASH;
-
-  return moment.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
-}

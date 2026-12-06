@@ -185,6 +185,13 @@
   padding: var(--space-5);
 }
 
+/* The summary sits below the form. An empty box takes no room, so the panel
+   does not grow before the first lookup. */
+#wallet-result:not(:empty) {
+  margin-block-start: var(--space-4);
+  color: var(--text-secondary);
+}
+
 /* The title holds the space that the removed hint used to fill, so the form
    does not press against it. */
 .panel h2 {

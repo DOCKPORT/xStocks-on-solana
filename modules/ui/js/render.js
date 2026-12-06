@@ -10,6 +10,10 @@
  * token, not to the holder: every wallet sees the same figure for a ticker.
  * The position value is the multiplied balance times the price. That one
  * belongs to the holder.
+ *
+ * The rows arrive sorted by position value, largest first. A row without a
+ * price has no value, so it drops below every priced row. Equal values fall
+ * back to ticker order, so the table never reshuffles at random.
  */
 
 import {
@@ -50,15 +54,29 @@ function marketCapCell(ticker, prices, supplies) {
   return cell(formatMarketCap(Number.isFinite(cap) ? cap : null), "col-cap num");
 }
 
-function positionCell(holding, prices) {
+function positionValue(holding, prices) {
   const price = prices[holding.ticker]?.price;
-  if (typeof price !== "string") return cell(DASH, "col-value num");
+  if (typeof price !== "string") return null;
 
   const value = Number(holding.multiplied) * Number(price);
-  return cell(formatPosition(Number.isFinite(value) ? value : null), "col-value num");
+  return Number.isFinite(value) ? value : null;
 }
 
-function holdingRow(holding, prices, supplies) {
+function positionCell(value) {
+  return cell(formatPosition(value), "col-value num");
+}
+
+function byPositionValue(left, right) {
+  if (left.value === null && right.value === null) {
+    return left.holding.ticker.localeCompare(right.holding.ticker);
+  }
+  if (left.value === null) return 1;
+  if (right.value === null) return -1;
+  if (right.value !== left.value) return right.value - left.value;
+  return left.holding.ticker.localeCompare(right.holding.ticker);
+}
+
+function holdingRow(holding, prices, supplies, value) {
   const market = prices[holding.ticker];
   const price = typeof market?.price === "string" ? formatPrice(market.price) : DASH;
   const change = typeof market?.change_24h === "string" ? formatChange(market.change_24h) : DASH;
@@ -73,13 +91,13 @@ function holdingRow(holding, prices, supplies) {
     multiplierCell(holding.multiplier),
     cell(formatAmount(holding.amount), "col-raw num"),
     cell(formatAmount(holding.multiplied), "col-mult num"),
-    positionCell(holding, prices)
+    positionCell(value)
   );
   return row;
 }
 
 /**
- * Draw one row per holding.
+ * Draw one row per holding, largest position value first.
  *
  * @param {HTMLTableSectionElement} body The table body to fill.
  * @param {Array<object>} holdings Holdings as sent by the wallet endpoint.
@@ -89,7 +107,13 @@ function holdingRow(holding, prices, supplies) {
  *   the chain endpoint, keyed by ticker.
  */
 export function renderHoldings(body, holdings, prices = {}, supplies = {}) {
-  body.replaceChildren(...holdings.map((holding) => holdingRow(holding, prices, supplies)));
+  const ordered = holdings
+    .map((holding) => ({ holding, value: positionValue(holding, prices) }))
+    .sort(byPositionValue);
+
+  body.replaceChildren(
+    ...ordered.map(({ holding, value }) => holdingRow(holding, prices, supplies, value))
+  );
 }
 
 /**
