@@ -47,8 +47,8 @@ The next screen work is the totals: a headline value, the sector allocation char
 
 ## Next steps, in order
 
-1. Add the totals block: total value, holdings count, and the sector allocation chart above the table.
-2. Fill the scheduled multiplier column from the chain payload, which already carries it.
+1. Add the totals block: total value and holdings count, then the sector allocation chart inside the existing "Portfolio exposure" band.
+2. Settle the sector taxonomy: one label per ticker, because the bank holds no category field.
 3. Create `vercel.json` and the local `.env.example`.
 4. Record the demo video and write the two submission answers.
 
