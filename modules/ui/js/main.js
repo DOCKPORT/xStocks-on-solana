@@ -29,6 +29,7 @@ const industryChart = document.querySelector("#exposure-industry");
 const versionLabel = document.querySelector("#app-version");
 
 const WAITING_TEXT = "Reading the wallet, the prices and the supply. This can take a moment.";
+const WAITING_CHART_TEXT = "Reading the wallet\u2026";
 const NO_PRICE_NOTE = "Prices are unavailable right now.";
 const NO_SUPPLY_NOTE = "Market caps are unavailable right now.";
 const EMPTY_CHART_TEXT = "The portfolio did not load.";
@@ -123,6 +124,11 @@ async function lookUp(address) {
   setBusy(true);
   setSummary("");
   if (rows) renderNotice(rows, WAITING_TEXT);
+
+  /* The old figures leave at once, so a second lookup never shows the previous
+     wallet while the new one loads. */
+  noteCharts(WAITING_CHART_TEXT);
+  setPortfolioValue(0);
 
   const [walletOutcome, marketOutcome, categoryOutcome] = await Promise.allSettled([
     readJson("/api/wallet", { address }),
