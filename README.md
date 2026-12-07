@@ -11,9 +11,11 @@ Paste a Solana wallet address and see its tokenized-stock portfolio.
 
 ## The idea
 
-Every xStock carries a multiplier that the Solana chain applies to the balance.
-A holder of 4.67 STRCx at a multiplier of 1.11117 owns 5.19 STRCx of exposure,
-with no claim and no transaction.
+xStocks state the rule plainly: corporate actions such as dividends, stock splits
+and reverse splits are reflected through an onchain rebasing mechanism.
+
+In practice the chain applies a multiplier to each balance. A holder of 4.67
+STRCx at a multiplier of 1.11117 owns 5.19 STRCx of exposure.
 
 So a balance is not a fixed number. This app reads the multiplier live and shows
 what each holding is worth now.

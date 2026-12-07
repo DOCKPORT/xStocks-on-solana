@@ -14,6 +14,7 @@ import { renderExposure } from "./exposure.js";
 import { formatPosition } from "./format.js";
 import { totalValue } from "./portfolio.js";
 import { renderHoldings, renderNotice } from "./render.js";
+import { wireTooltips } from "./tooltip.js";
 import { VERSION } from "./version.js";
 
 const form = document.querySelector("#wallet-form");
@@ -183,3 +184,4 @@ if (form && field && rows) {
 }
 
 if (versionLabel) versionLabel.textContent = VERSION;
+wireTooltips();

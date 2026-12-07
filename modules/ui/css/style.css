@@ -137,6 +137,40 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A dotted line marks a label that holds an explanation. The tip itself is a
+   page level box, because the table clips what leaves its own box. */
+.hint {
+  border-block-end: 1px dotted var(--border-strong);
+  cursor: help;
+}
+
+.tip {
+  position: fixed;
+  max-inline-size: 30ch;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  letter-spacing: normal;
+  line-height: var(--leading-snug);
+  text-align: start;
+  text-transform: none;
+  white-space: normal;
+  opacity: 0;
+  visibility: hidden;
+  z-index: var(--z-overlay);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.tip.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
 /* A name column may wrap on a narrow screen. Every other cell stays on one
    line. */
 .table .col-ticker {

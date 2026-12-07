@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="modules/ui/css/base.css?v=22" />
     <!-- The dot field. This sheet draws the page background array. -->
     <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=41" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=42" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
@@ -91,8 +91,19 @@
                 <th scope="col" class="col-ticker">Ticker</th>
                 <th scope="col" class="col-price num">Price</th>
                 <th scope="col" class="num">24h</th>
-                <th scope="col" class="col-cap num">Market cap</th>
-                <th scope="col" class="col-cur num">Current multiplier</th>
+                <th scope="col" class="col-cap num">
+                  <span class="hint" tabindex="0" data-tip="Token market cap on Solana"
+                    >Market cap</span
+                  >
+                </th>
+                <th scope="col" class="col-cur num">
+                  <span
+                    class="hint"
+                    tabindex="0"
+                    data-tip="Corporate actions such as dividends and stock splits reach your balance through an onchain rebasing mechanism."
+                    >Current multiplier</span
+                  >
+                </th>
                 <th scope="col" class="col-raw num">Your raw balance</th>
                 <th scope="col" class="col-mult num">Multiplied balance</th>
                 <th scope="col" class="col-value num">Position value</th>
@@ -170,6 +181,6 @@
     </footer>
 
     <!-- The lookup. One module, no build step. -->
-    <script type="module" src="modules/ui/js/main.js?v=14"></script>
+    <script type="module" src="modules/ui/js/main.js?v=15"></script>
   </body>
 </html>
