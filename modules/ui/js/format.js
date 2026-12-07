@@ -149,15 +149,15 @@ export function formatPosition(value) {
 }
 
 /**
- * Format a share of the portfolio: one decimal and a percent mark.
+ * Format a share of the portfolio: two decimals and a percent mark.
  *
- * @param {number|null} value The share as a number, for example 38.42.
+ * @param {number|null} value The share as a number, for example 38.356.
  * @returns {string} The figure, or a dash when the value is unusable.
  */
 export function formatPercent(value) {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) return DASH;
 
-  const [whole, fraction] = value.toFixed(1).split(".");
+  const [whole, fraction] = value.toFixed(2).split(".");
   return groupInteger(whole) + "." + fraction + "%";
 }
 
