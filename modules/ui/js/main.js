@@ -11,6 +11,8 @@
 
 import { ApiError, readJson } from "./api.js";
 import { renderExposure } from "./exposure.js";
+import { formatPosition } from "./format.js";
+import { totalValue } from "./portfolio.js";
 import { renderHoldings, renderNotice } from "./render.js";
 
 const form = document.querySelector("#wallet-form");
@@ -18,6 +20,7 @@ const field = document.querySelector("#wallet-address");
 const button = form?.querySelector("button");
 const result = document.querySelector("#wallet-result");
 const rows = document.querySelector("#asset-rows");
+const totalLabel = document.querySelector("#portfolio-value");
 const tickerChart = document.querySelector("#exposure-chart");
 const sectorChart = document.querySelector("#exposure-sector");
 const industryChart = document.querySelector("#exposure-industry");
@@ -39,6 +42,11 @@ function setBusy(isBusy) {
 
 function setSummary(text) {
   if (result) result.textContent = text;
+}
+
+/** Show the sum of the position values beside the table heading. */
+function setPortfolioValue(value) {
+  if (totalLabel) totalLabel.textContent = formatPosition(value);
 }
 
 /** Replace every chart with one message, for a lookup that failed. */
@@ -136,6 +144,7 @@ async function lookUp(address) {
       renderHoldings(rows, holdings, prices, supplies);
     }
     drawCharts(holdings, prices, categories);
+    setPortfolioValue(holdings.length === 0 ? 0 : totalValue(holdings, prices));
 
     const held =
       holdings.length === 0
@@ -152,6 +161,7 @@ async function lookUp(address) {
     const message = error instanceof ApiError ? error.message : "The lookup failed.";
     if (rows) renderNotice(rows, `Lookup failed: ${message}`);
     noteCharts(EMPTY_CHART_TEXT);
+    setPortfolioValue(0);
     setSummary("");
   } finally {
     setBusy(false);

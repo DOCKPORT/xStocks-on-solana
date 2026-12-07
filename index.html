@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="modules/ui/css/base.css?v=22" />
     <!-- The dot field. This sheet draws the page background array. -->
     <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=37" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=39" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
@@ -79,6 +79,9 @@
       <section class="section animate-rise" aria-labelledby="assets-title">
         <div class="section-head">
           <h2 id="assets-title">xStocks tickers in portfolio</h2>
+          <p class="section-head__value">
+            Portfolio value: <span id="portfolio-value" class="mono">$0.00</span>
+          </p>
         </div>
 
         <div class="table-wrap board">
@@ -152,6 +155,6 @@
     </footer>
 
     <!-- The lookup. One module, no build step. -->
-    <script type="module" src="modules/ui/js/main.js?v=11"></script>
+    <script type="module" src="modules/ui/js/main.js?v=12"></script>
   </body>
 </html>

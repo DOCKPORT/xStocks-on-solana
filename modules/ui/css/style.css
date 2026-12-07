@@ -50,6 +50,26 @@
   color: var(--text-secondary);
 }
 
+/* The heading carries the total, so the reader sees what the rows add up to
+   without scanning them. An em dash marks the join. The label takes the same
+   size as the title, so the line reads as one heading. */
+.section-head__value {
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+}
+
+.section-head__value::before {
+  content: "\2014";
+  margin-inline-end: var(--space-2);
+  color: var(--text-faint);
+}
+
+/* The figure itself holds its width, so the heading does not shift when the
+   total changes. */
+.section-head__value .mono {
+  color: var(--text-primary);
+}
+
 /* --- Board ---------------------------------------------------------------- */
 /* A list or a form sits on a quiet purple wash, so it reads as a block against
    the dot field. The fill and the line are flat colours from the theme. */
