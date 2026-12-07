@@ -14,6 +14,7 @@ import { renderExposure } from "./exposure.js";
 import { formatPosition } from "./format.js";
 import { totalValue } from "./portfolio.js";
 import { renderHoldings, renderNotice } from "./render.js";
+import { VERSION } from "./version.js";
 
 const form = document.querySelector("#wallet-form");
 const field = document.querySelector("#wallet-address");
@@ -24,6 +25,7 @@ const totalLabel = document.querySelector("#portfolio-value");
 const tickerChart = document.querySelector("#exposure-chart");
 const sectorChart = document.querySelector("#exposure-sector");
 const industryChart = document.querySelector("#exposure-industry");
+const versionLabel = document.querySelector("#app-version");
 
 const WAITING_TEXT = "Reading the wallet, the prices and the supply. This can take a moment.";
 const NO_PRICE_NOTE = "Prices are unavailable right now.";
@@ -179,3 +181,5 @@ if (form && field && rows) {
     void lookUp(address);
   });
 }
+
+if (versionLabel) versionLabel.textContent = VERSION;

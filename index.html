@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="modules/ui/css/base.css?v=22" />
     <!-- The dot field. This sheet draws the page background array. -->
     <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=39" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=41" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
@@ -148,13 +148,28 @@
     </main>
 
     <footer class="foot">
-      <div class="container">
-        Figures come from Solana RPC and CoinGecko at read time. Nothing is
-        stored.
+      <div class="container foot__inner">
+        <a
+          class="foot__link"
+          href="https://github.com/DOCKPORT/xStocks-on-solana"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="xStocks on Solana on GitHub"
+        >
+          <img
+            class="foot__icon"
+            src="logos/GitHub_Invertocat_White_Clearspace.svg"
+            alt=""
+            width="26"
+            height="26"
+            loading="lazy"
+          />
+        </a>
+        <span class="foot__version">v<span id="app-version"></span></span>
       </div>
     </footer>
 
     <!-- The lookup. One module, no build step. -->
-    <script type="module" src="modules/ui/js/main.js?v=13"></script>
+    <script type="module" src="modules/ui/js/main.js?v=14"></script>
   </body>
 </html>

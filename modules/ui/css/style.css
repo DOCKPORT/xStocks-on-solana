@@ -349,10 +349,42 @@
 .foot {
   background: var(--bg-surface);
   margin-block-start: auto;
-  padding-block: var(--space-6);
+  padding-block: var(--space-5);
   border-block-start: 1px solid var(--border-subtle);
   color: var(--text-faint);
   font-size: var(--text-xs);
+}
+
+/* The mark and the version sit together in the middle of the band. */
+.foot__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.foot__link {
+  display: inline-flex;
+  border-radius: var(--radius-xs);
+}
+
+/* The mark rests at a lower strength, so it does not compete with the page. */
+.foot__icon {
+  inline-size: 26px;
+  block-size: 26px;
+  opacity: 0.7;
+}
+
+.foot__link:hover .foot__icon,
+.foot__link:focus-visible .foot__icon {
+  opacity: 1;
+}
+
+.foot__version {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wide);
 }
 
 /* --- Loading state -------------------------------------------------------- */
