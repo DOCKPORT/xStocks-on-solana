@@ -18,6 +18,27 @@ with no claim and no transaction.
 So a balance is not a fixed number. This app reads the multiplier live and shows
 what each holding is worth now.
 
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| Frontend | HTML, CSS and vanilla JavaScript. No framework and no build step. |
+| Charts | Built from plain elements and CSS. No chart library. |
+| Backend | Three Python functions, deployed on Vercel. |
+| Data | Two committed JSON files, refreshed on demand. |
+| Host | Vercel, with static files and functions in one project. |
+
+## Data sources
+
+| Source | What it gives | Key |
+| --- | --- | --- |
+| Solana RPC | Mint accounts, token balances, multipliers and supply | none |
+| CoinGecko API | Prices, 24 hour change and the issuer asset list | required |
+| xStocks-Terminal asset list | Sector and industry per ticker | none |
+| Backed metadata server | Token names and logos | none |
+
+The CoinGecko key stays on the server and never reaches the browser.
+
 ## Hackathon
 
 This project is a submission to the Long Tail hackathon by CoinGecko API and
