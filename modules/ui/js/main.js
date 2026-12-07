@@ -1,9 +1,9 @@
 /**
  * The wallet lookup.
  *
- * One form, three reads. The wallet and the market read start together. The
- * chain read follows the wallet, because it needs the ticker list, and it asks
- * only for the held mints, so it costs one small batch.
+ * One form, four reads. The wallet, the market and the category bank start
+ * together. The chain read follows the wallet, because it needs the ticker
+ * list, and it asks only for the held mints, so it costs one small batch.
  *
  * A failing provider never hides a balance. The rows still draw, the affected
  * columns carry a dash, and the summary says what is missing.
@@ -18,12 +18,16 @@ const field = document.querySelector("#wallet-address");
 const button = form?.querySelector("button");
 const result = document.querySelector("#wallet-result");
 const rows = document.querySelector("#asset-rows");
-const chart = document.querySelector("#exposure-chart");
+const tickerChart = document.querySelector("#exposure-chart");
+const sectorChart = document.querySelector("#exposure-sector");
+const industryChart = document.querySelector("#exposure-industry");
 
 const WAITING_TEXT = "Reading the wallet, the prices and the supply. This can take a moment.";
 const NO_PRICE_NOTE = "Prices are unavailable right now.";
 const NO_SUPPLY_NOTE = "Market caps are unavailable right now.";
 const EMPTY_CHART_TEXT = "The portfolio did not load.";
+const UNKNOWN_LABEL = "Unclassified";
+const CATEGORY_PATH = "/data/xstocks-categories.json";
 
 function setBusy(isBusy) {
   if (button) {
@@ -37,19 +41,42 @@ function setSummary(text) {
   if (result) result.textContent = text;
 }
 
-function setChartNote(text) {
-  if (!chart) return;
+/** Replace every chart with one message, for a lookup that failed. */
+function noteCharts(text) {
+  for (const chart of [tickerChart, sectorChart, industryChart]) {
+    if (!chart) continue;
 
-  const note = document.createElement("p");
-  note.className = "text-muted";
-  note.textContent = text;
-  chart.replaceChildren(note);
+    const note = document.createElement("p");
+    note.className = "text-muted";
+    note.textContent = text;
+    chart.replaceChildren(note);
+  }
 }
 
 function pricesFrom(outcome) {
   if (outcome.status !== "fulfilled") return {};
   const prices = outcome.value?.prices;
   return prices && typeof prices === "object" ? prices : {};
+}
+
+function categoriesFrom(outcome) {
+  if (outcome.status !== "fulfilled") return {};
+  const map = outcome.value;
+  return map && typeof map === "object" ? map : {};
+}
+
+/**
+ * Return the sector or the industry of a ticker, or the fallback label.
+ *
+ * @param {Record<string, {sector: string, industry: string}>} categories The
+ *   category bank, keyed by ticker.
+ * @param {string} ticker The xStock symbol.
+ * @param {"sector"|"industry"} key The field to read.
+ * @returns {string} The label.
+ */
+function categoryOf(categories, ticker, key) {
+  const value = categories[ticker]?.[key];
+  return typeof value === "string" && value !== "" ? value : UNKNOWN_LABEL;
 }
 
 async function suppliesFor(holdings) {
@@ -65,14 +92,31 @@ async function suppliesFor(holdings) {
   }
 }
 
+function drawCharts(holdings, prices, categories) {
+  if (tickerChart) renderExposure(tickerChart, holdings, prices);
+  if (sectorChart) {
+    renderExposure(sectorChart, holdings, prices, {
+      labelOf: (holding) => categoryOf(categories, holding.ticker, "sector"),
+      showLogo: false,
+    });
+  }
+  if (industryChart) {
+    renderExposure(industryChart, holdings, prices, {
+      labelOf: (holding) => categoryOf(categories, holding.ticker, "industry"),
+      showLogo: false,
+    });
+  }
+}
+
 async function lookUp(address) {
   setBusy(true);
   setSummary("");
   if (rows) renderNotice(rows, WAITING_TEXT);
 
-  const [walletOutcome, marketOutcome] = await Promise.allSettled([
+  const [walletOutcome, marketOutcome, categoryOutcome] = await Promise.allSettled([
     readJson("/api/wallet", { address }),
     readJson("/api/market"),
+    readJson(CATEGORY_PATH),
   ]);
 
   try {
@@ -82,6 +126,7 @@ async function lookUp(address) {
     const holdings = Array.isArray(payload.holdings) ? payload.holdings : [];
     const tracked = typeof payload.tracked === "number" ? payload.tracked : 0;
     const prices = pricesFrom(marketOutcome);
+    const categories = categoriesFrom(categoryOutcome);
     const { supplies, failed: supplyFailed } = await suppliesFor(holdings);
 
     if (!rows) return;
@@ -90,7 +135,7 @@ async function lookUp(address) {
     } else {
       renderHoldings(rows, holdings, prices, supplies);
     }
-    if (chart) renderExposure(chart, holdings, prices);
+    drawCharts(holdings, prices, categories);
 
     const held =
       holdings.length === 0
@@ -106,7 +151,7 @@ async function lookUp(address) {
   } catch (error) {
     const message = error instanceof ApiError ? error.message : "The lookup failed.";
     if (rows) renderNotice(rows, `Lookup failed: ${message}`);
-    setChartNote(EMPTY_CHART_TEXT);
+    noteCharts(EMPTY_CHART_TEXT);
     setSummary("");
   } finally {
     setBusy(false);

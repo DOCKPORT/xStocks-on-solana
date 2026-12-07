@@ -1,0 +1,502 @@
+{
+  "AAPLx": {
+    "sector": "Technology",
+    "industry": "Smartphones and Wearables"
+  },
+  "ABBVx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "ABTx": {
+    "sector": "Healthcare",
+    "industry": "Medical Devices"
+  },
+  "ACNx": {
+    "sector": "Industrials",
+    "industry": "Consulting"
+  },
+  "ADBEx": {
+    "sector": "Technology",
+    "industry": "Creative Software"
+  },
+  "AMATx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Equipment"
+  },
+  "AMBRx": {
+    "sector": "Financial Services",
+    "industry": "Crypto Exchanges"
+  },
+  "AMDx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Design"
+  },
+  "AMZNx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Online Retail"
+  },
+  "ANTx": {
+    "sector": "Technology",
+    "industry": "Artificial Intelligence"
+  },
+  "APLDx": {
+    "sector": "Technology",
+    "industry": "Data Centers"
+  },
+  "APPx": {
+    "sector": "Technology",
+    "industry": "Digital Advertising"
+  },
+  "ASMLx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Equipment"
+  },
+  "ASTSx": {
+    "sector": "Communication Services",
+    "industry": "Satellite Communications"
+  },
+  "AVGOx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Design"
+  },
+  "AZNx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "BACx": {
+    "sector": "Financial Services",
+    "industry": "Money Center Banks"
+  },
+  "BMNRx": {
+    "sector": "Technology",
+    "industry": "Crypto Mining"
+  },
+  "BRK.Bx": {
+    "sector": "Financial Services",
+    "industry": "Property and Casualty Insurance"
+  },
+  "BSPx": {
+    "sector": "Technology",
+    "industry": "Productivity Software"
+  },
+  "BTBTx": {
+    "sector": "Technology",
+    "industry": "Crypto Mining"
+  },
+  "BTGOx": {
+    "sector": "Technology",
+    "industry": "Blockchain Infrastructure"
+  },
+  "CEGx": {
+    "sector": "Utilities",
+    "industry": "Nuclear Power"
+  },
+  "CLSKx": {
+    "sector": "Technology",
+    "industry": "Crypto Mining"
+  },
+  "CMCSAx": {
+    "sector": "Communication Services",
+    "industry": "Broadband and Cable"
+  },
+  "COINx": {
+    "sector": "Technology",
+    "industry": "Blockchain Infrastructure"
+  },
+  "COPXx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "CRCLx": {
+    "sector": "Financial Services",
+    "industry": "Crypto Exchanges"
+  },
+  "CRMx": {
+    "sector": "Technology",
+    "industry": "CRM and Sales Software"
+  },
+  "CRWDx": {
+    "sector": "Technology",
+    "industry": "Cybersecurity Software"
+  },
+  "CSCOx": {
+    "sector": "Technology",
+    "industry": "Networking Equipment"
+  },
+  "CVXx": {
+    "sector": "Energy",
+    "industry": "Integrated Oil and Gas"
+  },
+  "DFDVx": {
+    "sector": "Technology",
+    "industry": "Real Estate Software"
+  },
+  "DHRx": {
+    "sector": "Healthcare",
+    "industry": "Life Sciences Tools"
+  },
+  "FANGx": {
+    "sector": "Energy",
+    "industry": "Oil and Gas Exploration and Production"
+  },
+  "Fx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Auto Manufacturers"
+  },
+  "GLDx": {
+    "sector": "Financial Services",
+    "industry": "Asset Management"
+  },
+  "GLXYx": {
+    "sector": "Financial Services",
+    "industry": "Crypto Exchanges"
+  },
+  "GMEx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Specialty Retail"
+  },
+  "GOOGLx": {
+    "sector": "Technology",
+    "industry": "Digital Advertising"
+  },
+  "GSx": {
+    "sector": "Financial Services",
+    "industry": "Money Center Banks"
+  },
+  "HDx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Home Improvement Retail"
+  },
+  "HONx": {
+    "sector": "Industrials",
+    "industry": "Commercial Aerospace"
+  },
+  "HOODx": {
+    "sector": "Financial Services",
+    "industry": "Retail Brokerage"
+  },
+  "IBMx": {
+    "sector": "Technology",
+    "industry": "Cloud Platforms"
+  },
+  "IEMGx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "INTCx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Manufacturing"
+  },
+  "IRENx": {
+    "sector": "Technology",
+    "industry": "Crypto Mining"
+  },
+  "IWMx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "JMKEx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Quick-Service Restaurants"
+  },
+  "JNJx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "JPMx": {
+    "sector": "Financial Services",
+    "industry": "Money Center Banks"
+  },
+  "KOx": {
+    "sector": "Consumer Staples",
+    "industry": "Non-Alcoholic Beverages"
+  },
+  "LINx": {
+    "sector": "Basic Materials",
+    "industry": "Industrial Gases"
+  },
+  "LLYx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "MARAx": {
+    "sector": "Technology",
+    "industry": "Crypto Mining"
+  },
+  "MAx": {
+    "sector": "Financial Services",
+    "industry": "Payment Networks"
+  },
+  "MCDx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Quick-Service Restaurants"
+  },
+  "MDTx": {
+    "sector": "Healthcare",
+    "industry": "Medical Devices"
+  },
+  "METAx": {
+    "sector": "Technology",
+    "industry": "Social Media"
+  },
+  "MIXUx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Quick-Service Restaurants"
+  },
+  "MRKx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "MRNAx": {
+    "sector": "Healthcare",
+    "industry": "Biotechnology"
+  },
+  "MRVLx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Design"
+  },
+  "MSFTx": {
+    "sector": "Technology",
+    "industry": "Cloud Platforms"
+  },
+  "MSTRx": {
+    "sector": "Technology",
+    "industry": "Analytics and BI"
+  },
+  "MSx": {
+    "sector": "Financial Services",
+    "industry": "Money Center Banks"
+  },
+  "MUx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Manufacturing"
+  },
+  "NFLXx": {
+    "sector": "Technology",
+    "industry": "Streaming"
+  },
+  "NVDAx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Design"
+  },
+  "NVOx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "OKLOx": {
+    "sector": "Utilities",
+    "industry": "Nuclear Power"
+  },
+  "OPENx": {
+    "sector": "Real Estate",
+    "industry": "Real Estate Operators"
+  },
+  "ORCLx": {
+    "sector": "Technology",
+    "industry": "ERP Software"
+  },
+  "PALLx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "PANWx": {
+    "sector": "Technology",
+    "industry": "Cybersecurity Software"
+  },
+  "PEPx": {
+    "sector": "Consumer Staples",
+    "industry": "Non-Alcoholic Beverages"
+  },
+  "PFEx": {
+    "sector": "Healthcare",
+    "industry": "Pharmaceuticals"
+  },
+  "PGx": {
+    "sector": "Consumer Staples",
+    "industry": "Household Products"
+  },
+  "PLTRx": {
+    "sector": "Technology",
+    "industry": "Analytics and BI"
+  },
+  "PMx": {
+    "sector": "Consumer Staples",
+    "industry": "Tobacco"
+  },
+  "POPMTx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Toys"
+  },
+  "PPLTx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "PYPLx": {
+    "sector": "Technology",
+    "industry": "Payment Processing"
+  },
+  "QQQx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "RBLXx": {
+    "sector": "Technology",
+    "industry": "Video Games"
+  },
+  "RIOTx": {
+    "sector": "Technology",
+    "industry": "Crypto Mining"
+  },
+  "SATAx": {
+    "sector": "Financial Services",
+    "industry": "Asset Management"
+  },
+  "SBETx": {
+    "sector": "Technology",
+    "industry": "Marketing Software"
+  },
+  "SCHFx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "SKHYx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Manufacturing"
+  },
+  "SLVx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "SMHx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "SNDKx": {
+    "sector": "Technology",
+    "industry": "Server and Storage Hardware"
+  },
+  "SNOWx": {
+    "sector": "Technology",
+    "industry": "Data Infrastructure"
+  },
+  "SNXx": {
+    "sector": "Technology",
+    "industry": "Technology Distribution"
+  },
+  "SPCEx": {
+    "sector": "Industrials",
+    "industry": "Space"
+  },
+  "SPCXx": {
+    "sector": "Industrials",
+    "industry": "Space"
+  },
+  "SPYx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "STRCx": {
+    "sector": "Technology",
+    "industry": "Analytics and BI"
+  },
+  "TBLLx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "TCENTx": {
+    "sector": "Communication Services",
+    "industry": "Social Media"
+  },
+  "TMOx": {
+    "sector": "Healthcare",
+    "industry": "Life Sciences Tools"
+  },
+  "TONXx": {
+    "sector": "Technology",
+    "industry": "Blockchain Infrastructure"
+  },
+  "TQQQx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "TSLAx": {
+    "sector": "Consumer Discretionary",
+    "industry": "Auto Manufacturers"
+  },
+  "TSMx": {
+    "sector": "Technology",
+    "industry": "Semiconductor Manufacturing"
+  },
+  "UBERx": {
+    "sector": "Technology",
+    "industry": "Ride-Hailing and Delivery"
+  },
+  "UNHx": {
+    "sector": "Healthcare",
+    "industry": "Managed Care"
+  },
+  "URAx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "UUUUx": {
+    "sector": "Energy",
+    "industry": "Uranium"
+  },
+  "VCXx": {
+    "sector": "Fund",
+    "industry": "Fund"
+  },
+  "VIDAx": {
+    "sector": "Technology",
+    "industry": "AI Platforms"
+  },
+  "VOOx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "VRTx": {
+    "sector": "Industrials",
+    "industry": "Electrical Equipment"
+  },
+  "VTIx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "VTx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "VXUSx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "Vx": {
+    "sector": "Financial Services",
+    "industry": "Payment Networks"
+  },
+  "WMTx": {
+    "sector": "Consumer Staples",
+    "industry": "Discount Stores"
+  },
+  "WULFx": {
+    "sector": "Technology",
+    "industry": "Data Centers"
+  },
+  "XIAOx": {
+    "sector": "Technology",
+    "industry": "Smartphones and Wearables"
+  },
+  "XLEx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  },
+  "XOMx": {
+    "sector": "Energy",
+    "industry": "Integrated Oil and Gas"
+  },
+  "XOPx": {
+    "sector": "ETF",
+    "industry": "ETF"
+  }
+}

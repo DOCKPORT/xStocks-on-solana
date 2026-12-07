@@ -191,9 +191,9 @@
   min-inline-size: 0;
 }
 
-/* A pane that waits for its chart carries a line at its edge, so the three read
-   as separate charts rather than one wide block. */
-.exposure-pane--waiting {
+/* A chart after the first carries a line at its edge, so the three read as
+   separate charts rather than one wide block. */
+.exposure-pane + .exposure-pane {
   border-inline-start: 1px solid var(--border-subtle);
   padding-inline-start: var(--space-4);
 }
@@ -234,12 +234,15 @@
   block-size: 20px;
 }
 
-/* Both figures take full white, so they read against the tinted background and
-   against the coloured border. */
+/* A group name may run long, so it truncates before the figure loses its room. */
 .exposure__ticker {
+  min-inline-size: 0;
+  overflow: hidden;
   color: var(--accent-contrast);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .exposure__weight {

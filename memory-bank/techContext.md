@@ -16,11 +16,12 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 - Frontend: HTML, CSS, vanilla JavaScript. No framework, no build step.
 - Backend: Python serverless functions on Vercel, in `/api`. Each module exposes `handle_get(path)` and a `handler` class. `dev_server.py` at the root serves the page and routes `/api/<name>` to that function, so the browser runs without the Vercel CLI.
-- Modules: `modules/tickers.py` holds the bank reader and the refresher, `modules/chain.py` reads Solana RPC, `modules/market.py` reads CoinGecko. The market key lives in `modules/market_key.py`, which git ignores.
+- Modules: `modules/tickers.py` holds the bank reader and the refresher, `modules/categories.py` holds the sector and industry bank in the same shape, `modules/chain.py` reads Solana RPC, `modules/market.py` reads CoinGecko. The market key lives in `modules/market_key.py`, which git ignores.
 - Bank: `data/xstocks.json` maps ticker to Solana mint, 125 rows, committed. It is read at import, so nothing fetches at request time. The refresher rebuilds it from the CoinGecko issuer list and keeps the token whose `issuer_details.name` is `xStocks`.
+- Categories: `data/xstocks-categories.json` maps ticker to sector and industry, 125 rows, committed. The refresher reads the upstream asset list from the xStocks-Terminal repository, matches on the exact symbol, and applies three rules: a fund takes `ETF` for both fields, an empty industry takes the sector name, and an unknown ticker takes the manual value or `Unclassified`. The manual table holds `ANTx`, which the upstream file lacks.
 - Dependencies: none at first. The standard library `urllib` covers both the RPC and CoinGecko calls. A smaller bundle starts faster.
 - Host: Vercel. Static output plus functions in one project.
-- Logos: `/logos/` holds `<ticker>.png`. 124 files, about 2.7 MB, copied from the reference folder. `ANTx` has no logo anywhere, so its cell draws a two-letter box.
+- Logos: `/logos/` holds `<ticker>.png`. 125 files, all of the bank, about 2.7 MB. 124 came from the reference folder and `ANTx` came from the issuer metadata server.
 - UI: `index.html` sits at the project root. Stylesheets live in `modules/ui/css/` and scripts in `modules/ui/js/`. Load order: `theme.css`, `base.css`, `dots.css`, `style.css`, then `mobile.css` under a 720px media condition. Each link carries a `?v=N` token for cache busting. `index.html` loads one module script, `main.js`, which imports the other three.
 - Fonts: Chivo and Geist Mono from Google Fonts.
 - Storage: none on the server. No database, no snapshot file. The browser caches each response for 60 seconds.

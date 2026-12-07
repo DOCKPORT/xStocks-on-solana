@@ -26,11 +26,11 @@
     <link rel="stylesheet" href="modules/ui/css/base.css?v=22" />
     <!-- The dot field. This sheet draws the page background array. -->
     <link rel="stylesheet" href="modules/ui/css/dots.css?v=21" />
-    <link rel="stylesheet" href="modules/ui/css/style.css?v=36" />
+    <link rel="stylesheet" href="modules/ui/css/style.css?v=37" />
     <!-- The narrow screen rules stay last, so those rules win. -->
     <link
       rel="stylesheet"
-      href="modules/ui/css/mobile.css?v=23"
+      href="modules/ui/css/mobile.css?v=24"
       media="(max-width: 720px)"
     />
   </head>
@@ -122,14 +122,22 @@
               </div>
             </div>
 
-            <div class="exposure-pane exposure-pane--waiting">
+            <div class="exposure-pane">
               <h3 class="exposure-pane__title">By sector</h3>
-              <p class="text-muted">Coming next.</p>
+              <div id="exposure-sector">
+                <p class="text-muted">
+                  Enter an address to weigh the portfolio.
+                </p>
+              </div>
             </div>
 
-            <div class="exposure-pane exposure-pane--waiting">
+            <div class="exposure-pane">
               <h3 class="exposure-pane__title">By industry</h3>
-              <p class="text-muted">Coming next.</p>
+              <div id="exposure-industry">
+                <p class="text-muted">
+                  Enter an address to weigh the portfolio.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -144,6 +152,6 @@
     </footer>
 
     <!-- The lookup. One module, no build step. -->
-    <script type="module" src="modules/ui/js/main.js?v=10"></script>
+    <script type="module" src="modules/ui/js/main.js?v=11"></script>
   </body>
 </html>

@@ -52,13 +52,13 @@
 }
 
 /* The three charts cannot sit side by side on a phone, so they stack. The
-   divider moves to the top edge of the waiting panes. */
+   divider moves to the top edge of the later panes. */
 .exposure-grid {
   grid-template-columns: 1fr;
   gap: var(--space-4);
 }
 
-.exposure-pane--waiting {
+.exposure-pane + .exposure-pane {
   border-inline-start: none;
   padding-inline-start: 0;
   border-block-start: 1px solid var(--border-subtle);
