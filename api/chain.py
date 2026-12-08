@@ -29,8 +29,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from modules.chain_reader import ChainError, get_chain_data  # noqa: E402
-from modules.tickers import ASSETS  # noqa: E402
+from modules.chain_reader import ChainError, get_chain_data
+from modules.tickers import ASSETS
 
 CACHE_SECONDS: Final[int] = 30
 
@@ -103,7 +103,7 @@ def handle_get(path: str) -> tuple[int, dict[str, Any]]:
 class handler(BaseHTTPRequestHandler):
     """Vercel entrypoint for GET /api/chain."""
 
-    def do_GET(self) -> None:  # noqa: N802 - the base class fixes the name
+    def do_GET(self) -> None:
         status, body = handle_get(self.path)
         encoded = json.dumps(body).encode("utf-8")
 
