@@ -104,6 +104,8 @@ Last updated: 2026-12-08
 
 - **2026-12-08 — Unique module names.** The provider files no longer share a name with the route files. `modules/chain.py` became `modules/chain_reader.py`, `modules/market.py` became `modules/market_reader.py`, and `modules/wallet.py` became `modules/wallet_reader.py`. The route files keep the route name, so every web address stays the same. Imports, docstrings, run commands and this memory bank use the new names. Verified: the project compiles, the three routes answer 200, and both terminal runners of the chain reader print the live table.
 
+- **2026-12-08 — Override file.** The `OVERRIDES` map left `modules/categories.py` and became `data/category-overrides.json`, a committed map from ticker to sector and industry. `load_overrides()` reads it: a missing file prints one note and adds nothing, a broken file raises, an empty industry takes the sector name, and a ticker outside the bank prints a warning. The override still applies last, so a refresh keeps a manual value. Verified: the refresh writes 125 tickers, 0 new, 0 dropped, 0 changed, and `ANTx` keeps Technology and Artificial Intelligence.
+
 ## Status by area
 
 | Area | State |

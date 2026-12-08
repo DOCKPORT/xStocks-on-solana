@@ -24,10 +24,13 @@ Three rules cover the edges:
 1. A fund takes ``ETF`` for both fields, because the upstream industry is empty.
 2. A company whose industry is empty takes the sector name, because a screen
    that groups by industry must still show the holding.
-3. A ticker the upstream file does not list takes the manual value below, or
-   ``Unclassified`` when no manual value exists.
+3. A ticker the upstream file does not list takes the value in
+   ``data/category-overrides.json``, or ``Unclassified`` when that file holds no
+   row for it.
 
-The manual values are applied last, so a refresh never wipes one.
+The override file is a committed JSON map: ticker to a sector and an industry.
+It applies last, so a refresh never wipes a manual value. A refresh prints one
+note for an override ticker that is not in the bank, so a typo surfaces.
 """
 
 from __future__ import annotations
@@ -46,15 +49,17 @@ __all__ = [
     "CATEGORIES",
     "CATEGORY_PATH",
     "ETF_LABEL",
-    "OVERRIDES",
+    "OVERRIDE_PATH",
     "UNKNOWN_LABEL",
     "UPSTREAM_URL",
     "CategoryError",
+    "load_overrides",
     "main",
 ]
 
 PROJECT_ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 CATEGORY_PATH: Final[Path] = PROJECT_ROOT / "data" / "xstocks-categories.json"
+OVERRIDE_PATH: Final[Path] = PROJECT_ROOT / "data" / "category-overrides.json"
 
 UPSTREAM_URL: Final[str] = (
     "https://raw.githubusercontent.com/DOCKPORT/xStocks-Terminal/main/data/xstocks-assets.json"
@@ -62,12 +67,6 @@ UPSTREAM_URL: Final[str] = (
 ETF_LABEL: Final[str] = "ETF"
 UNKNOWN_LABEL: Final[str] = "Unclassified"
 REQUEST_TIMEOUT_SECONDS: Final[float] = 30.0
-
-# A ticker the upstream file does not list. The mint metadata names this one
-# "Anthropic xStock", so the value comes from the issuer, not from a guess.
-OVERRIDES: Final[dict[str, dict[str, str]]] = {
-    "ANTx": {"sector": "Technology", "industry": "Artificial Intelligence"},
-}
 
 
 class CategoryError(RuntimeError):
@@ -116,6 +115,44 @@ def load_categories(*, required: bool = True) -> dict[str, dict[str, str]]:
 CATEGORIES: Final[dict[str, dict[str, str]]] = load_categories(required=False)
 
 
+def load_overrides() -> dict[str, dict[str, str]]:
+    """Read the override file and return ticker to sector and industry.
+
+    The file holds the tickers the upstream list does not cover, so a refresh
+    never guesses. A missing file is not an error: the refresh then relies on
+    the upstream list alone.
+
+    Raises:
+        CategoryError: When the file exists but is unreadable, holds no map, or
+            holds a row that is not an object.
+    """
+    if not OVERRIDE_PATH.is_file():
+        print(
+            f"override file missing: {OVERRIDE_PATH.name} adds no manual value",
+            file=sys.stderr,
+        )
+        return {}
+
+    try:
+        raw = json.loads(OVERRIDE_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise CategoryError(f"override file unreadable: {error}") from error
+
+    if not isinstance(raw, dict):
+        raise CategoryError(f"override file holds {type(raw).__name__}, not a map")
+
+    overrides: dict[str, dict[str, str]] = {}
+    for ticker, entry in raw.items():
+        if not isinstance(entry, dict):
+            raise CategoryError(f"override row for {ticker!r} is not an object")
+
+        sector = str(entry.get("sector") or UNKNOWN_LABEL)
+        industry = str(entry.get("industry") or sector)
+        overrides[str(ticker)] = {"sector": sector, "industry": industry}
+
+    return overrides
+
+
 def _fetch_upstream() -> list[object]:
     """Read the upstream asset list."""
     import urllib.error
@@ -137,7 +174,7 @@ def _fetch_upstream() -> list[object]:
 
 
 def build_categories() -> dict[str, dict[str, str]]:
-    """Build the map from the upstream list and the manual values."""
+    """Build the map from the upstream list and the override file."""
     rows = _fetch_upstream()
     by_symbol = {
         str(row.get("symbol")): row
@@ -158,8 +195,12 @@ def build_categories() -> dict[str, dict[str, str]]:
             industry = ETF_LABEL
         categories[ticker] = {"sector": sector, "industry": industry}
 
-    # The manual values win, so a refresh keeps them.
-    for ticker, entry in OVERRIDES.items():
+    # The override file wins, so a refresh keeps a manual value.
+    overrides = load_overrides()
+    stray = sorted(ticker for ticker in overrides if ticker not in ASSETS)
+    if stray:
+        print(f"override tickers not in the bank: {', '.join(stray)}", file=sys.stderr)
+    for ticker, entry in overrides.items():
         if ticker in categories:
             categories[ticker] = dict(entry)
 
