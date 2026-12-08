@@ -21,9 +21,9 @@ Effective multiplier rule, proven on KOx and STRCx:
 
 Run locally, any of these three ways::
 
-    python3 -m modules.chain
-    python3 modules/chain.py
-    ./modules/chain.py
+    python3 -m modules.chain_reader
+    python3 modules/chain_reader.py
+    ./modules/chain_reader.py
 
 Environment:
 
@@ -44,9 +44,9 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Final
 
-try:  # Package import, used by the Vercel functions and by python3 -m modules.chain
+try:  # Package import, used by the Vercel functions and by python3 -m modules.chain_reader
     from modules.tickers import ASSETS
-except ImportError:  # Direct run: python3 modules/chain.py puts modules/ on the path
+except ImportError:  # Direct run: python3 modules/chain_reader.py puts modules/ on the path
     from tickers import ASSETS
 
 __all__ = [

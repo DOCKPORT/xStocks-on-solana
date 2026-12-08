@@ -5,7 +5,7 @@ Answers one route: ``GET /api/chain``, with an optional ticker list::
     /api/chain
     /api/chain?tickers=NVDAx,SPYx
 
-The route reads the mint accounts through ``modules.chain`` and returns, per
+The route reads the mint accounts through ``modules.chain_reader`` and returns, per
 ticker, the decimals, the total scaled supply and the multiplier state. The
 browser multiplies the scaled supply by the market price to show a market cap.
 
@@ -29,7 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from modules.chain import ChainError, get_chain_data  # noqa: E402
+from modules.chain_reader import ChainError, get_chain_data  # noqa: E402
 from modules.tickers import ASSETS  # noqa: E402
 
 CACHE_SECONDS: Final[int] = 30

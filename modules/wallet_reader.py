@@ -11,7 +11,7 @@ only the mints in ``modules/tickers.py``.
 
 Two reads per lookup:
 
-- The multiplier and decimals per mint, from ``modules/chain.py``, in one
+- The multiplier and decimals per mint, from ``modules/chain_reader.py``, in one
   batched call.
 - The wallet balances, from one ``getTokenAccountsByOwner`` call scoped to the
   Token-2022 program. The response lists every Token-2022 account the wallet
@@ -29,9 +29,9 @@ base units at 8 decimals prints as 4.67438583. The exact integer stays in
 
 Run locally::
 
-    python3 modules/wallet.py
-    python3 modules/wallet.py <address>
-    python3 -m modules.wallet
+    python3 modules/wallet_reader.py
+    python3 modules/wallet_reader.py <address>
+    python3 -m modules.wallet_reader
 
 Environment:
 
@@ -50,11 +50,11 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Final
 
-try:  # Package import, used by the Vercel functions and by python3 -m modules.wallet
-    from modules.chain import DEFAULT_RPC_URL, ChainError, get_chain_data
+try:  # Package import, used by the Vercel functions and by python3 -m modules.wallet_reader
+    from modules.chain_reader import DEFAULT_RPC_URL, ChainError, get_chain_data
     from modules.tickers import ASSETS
-except ImportError:  # Direct run: python3 modules/wallet.py puts modules/ on the path
-    from chain import DEFAULT_RPC_URL, ChainError, get_chain_data
+except ImportError:  # Direct run: python3 modules/wallet_reader.py puts modules/ on the path
+    from chain_reader import DEFAULT_RPC_URL, ChainError, get_chain_data
     from tickers import ASSETS
 
 __all__ = [

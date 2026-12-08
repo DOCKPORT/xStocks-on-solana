@@ -1,7 +1,7 @@
 """Wallet endpoint for xStocks on Solana.
 
 Answers one route: ``GET /api/wallet?address=<base58>``. The route reads the
-holdings through ``modules.wallet`` and returns them as JSON. Nothing is stored.
+holdings through ``modules.wallet_reader`` and returns them as JSON. Nothing is stored.
 
 The numbers travel as strings, because a multiplier carries sixteen digits and
 a JSON number would lose the tail.
@@ -28,7 +28,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from modules.tickers import ASSETS  # noqa: E402
-from modules.wallet import (  # noqa: E402
+from modules.wallet_reader import (  # noqa: E402
     WalletError,
     get_holdings,
     is_valid_address,

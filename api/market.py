@@ -1,7 +1,7 @@
 """Market endpoint for xStocks on Solana.
 
 Answers one route: ``GET /api/market``. The route reads the prices through
-``modules.market`` and returns them as JSON, keyed by ticker.
+``modules.market_reader`` and returns them as JSON, keyed by ticker.
 
 The provider returns one row per tracked ticker in a single CoinGecko call, so
 the endpoint takes no arguments. A ticker the provider does not cover is absent
@@ -26,7 +26,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from modules.market import MarketError, get_market_data  # noqa: E402
+from modules.market_reader import MarketError, get_market_data  # noqa: E402
 
 CACHE_SECONDS: Final[int] = 60
 

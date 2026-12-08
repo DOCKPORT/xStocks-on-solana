@@ -1,10 +1,10 @@
 # Active Context — xStocks on Solana
 
-Last updated: 2026-12-06
+Last updated: 2026-12-08
 
 ## Current focus
 
-The wallet lookup is live. A pasted address travels to `/api/wallet`, the function reads the holdings through `modules/wallet.py`, and the browser fills four columns of the portfolio table: ticker, raw balance, multiplied balance, current multiplier. The four market columns and the scheduled column carry a dash until their endpoints exist.
+The wallet lookup is live. A pasted address travels to `/api/wallet`, the function reads the holdings through `modules/wallet_reader.py`, and the browser fills four columns of the portfolio table: ticker, raw balance, multiplied balance, current multiplier. The four market columns and the scheduled column carry a dash until their endpoints exist.
 
 The next screen work is the totals: a headline value, the sector allocation chart, then the universe table.
 
@@ -41,10 +41,15 @@ The next screen work is the totals: a headline value, the sector allocation char
 - Added the Solana mint for every ticker. All 21 passed the RPC check: Token-2022 program, symbol matches the ticker, multiplier extension present, Backed as authority, 8 decimals.
 - Chose the read path. The browser calls our own functions; each function reads its provider live; nothing is stored on the server; the browser caches each response for 60 seconds.
 - Split the data into two providers. The chain provider reads Solana RPC and needs no key. The market provider reads CoinGecko with a key from the environment. The browser joins the two payloads on ticker; no server-side merge exists.
-- Built `modules/chain.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
-- Built `modules/market.py` and `modules/market_key.py`. The key file holds one raw string, stays out of git, and the environment variable wins over it. All 21 tickers matched real data in a pipeline check.
-- Built `modules/wallet.py` with a terminal prompt. It lists held xStocks, raw and multiplied. Balances come from one program-wide call after a burst of mint filters hit 429.
+- Built `modules/chain_reader.py`. It reads all 21 mints in one batched request, prints a local table, and returns typed rows. Local run: about 440 ms.
+- Built `modules/market_reader.py` and `modules/market_key.py`. The key file holds one raw string, stays out of git, and the environment variable wins over it. All 21 tickers matched real data in a pipeline check.
+- Built `modules/wallet_reader.py` with a terminal prompt. It lists held xStocks, raw and multiplied. Balances come from one program-wide call after a burst of mint filters hit 429.
 - Built the UI shell: `index.html` at the root, five stylesheets in `modules/ui/css/` on the reference foundation, placeholder figures in the table and the wallet panel.
+
+## Recent changes, 2026-12-08
+
+- **Unique module names.** No file in the project shares a name with another. `modules/chain.py` became `modules/chain_reader.py`, `modules/market.py` became `modules/market_reader.py`, and `modules/wallet.py` became `modules/wallet_reader.py`. The `api/` files keep their names, because the file name is the route. So every web address stays the same.
+- **Checks.** Every module and every route compiles. `/api/chain` answers 200 for two tickers, `/api/market` answers 200 with 121 rows, and `/api/wallet` answers 200 for a valid address. Both terminal runners work under the new name: `python3 -m modules.chain_reader` and `python3 modules/chain_reader.py`.
 
 ## Next steps, in order
 
