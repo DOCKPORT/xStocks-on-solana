@@ -33,6 +33,13 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 - The Python bundle must stay under 500 MB. Exclude tests and assets in `vercel.json`.
 - Function duration and memory depend on the plan. Check the plan limits before a long crawl.
 - Environment variables arrive as process environment values. Set them in Project Settings for Production, Preview and Development.
+- Measured against the Vercel documentation on 2026-12-08: a `handler` class is a supported entrypoint for a file in `/api`, and Python defaults to 3.12, which matches the local 3.12.3. Vercel bundles every project file into each function, so `modules/` and `data/` must stay in the deployment.
+- Deployment files, written 2026-12-08:
+  - `.vercelignore` excludes `modules/market_key.py`, `dev_server.py`, `lib/`, `memory-bank/`, `.agents/`, `.claude/`, `.env` files and Python caches. It never excludes `data/` or `modules/`.
+  - `vercel.json` sets `maxDuration` 60 for `api/**/*.py`, as insurance in case Fluid compute is off.
+  - `.env.example` lists `COINGECKO_API_KEY`, `SOLANA_RPC_URL` and `COINGECKO_API_BASE` with empty values.
+  - No `requirements.txt` exists, because the code uses the standard library only. An empty file can confuse framework detection.
+- The wallet route answers `Cache-Control: private, max-age=30`, because a wallet read names one address. The market and chain routes stay `public`.
 
 ## Environment variables
 

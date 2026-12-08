@@ -48,6 +48,8 @@ The next screen work is the totals: a headline value, the sector allocation char
 
 ## Recent changes, 2026-12-08
 
+- **Deploy files.** Three files exist for Vercel. `.vercelignore` keeps the local key, the dev server, the agent folders and the caches out of the upload, and it keeps `data/` and `modules/` in. `vercel.json` sets a 60 second `maxDuration` on the three routes. `.env.example` names the three variables with empty values.
+- **Wallet cache header.** `/api/wallet` now answers `Cache-Control: private, max-age=30`, because one response names one address.
 - **Override file.** The hardcoded `OVERRIDES` map left `modules/categories.py`. Its one row now sits in `data/category-overrides.json`, a committed map from ticker to sector and industry. The reader `load_overrides()` tolerates a missing file with one note, raises on a broken file, fills an empty industry from the sector, and prints a warning for a ticker that is not in the bank. A refresh of the 125 tickers reads identical before and after.
 - **Unique module names.** No file in the project shares a name with another. `modules/chain.py` became `modules/chain_reader.py`, `modules/market.py` became `modules/market_reader.py`, and `modules/wallet.py` became `modules/wallet_reader.py`. The `api/` files keep their names, because the file name is the route. So every web address stays the same.
 - **Checks.** Every module and every route compiles. `/api/chain` answers 200 for two tickers, `/api/market` answers 200 with 121 rows, and `/api/wallet` answers 200 for a valid address. Both terminal runners work under the new name: `python3 -m modules.chain_reader` and `python3 modules/chain_reader.py`.

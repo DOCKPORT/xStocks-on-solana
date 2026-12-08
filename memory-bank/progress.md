@@ -106,6 +106,8 @@ Last updated: 2026-12-08
 
 - **2026-12-08 — Override file.** The `OVERRIDES` map left `modules/categories.py` and became `data/category-overrides.json`, a committed map from ticker to sector and industry. `load_overrides()` reads it: a missing file prints one note and adds nothing, a broken file raises, an empty industry takes the sector name, and a ticker outside the bank prints a warning. The override still applies last, so a refresh keeps a manual value. Verified: the refresh writes 125 tickers, 0 new, 0 dropped, 0 changed, and `ANTx` keeps Technology and Artificial Intelligence.
 
+- **2026-12-08 — Deploy files.** `.vercelignore`, `vercel.json` and `.env.example` exist. The ignore file keeps `modules/market_key.py`, `dev_server.py`, `lib/`, `memory-bank/`, `.agents/`, `.claude/`, `.env` files and Python caches out of the upload. It keeps `data/` and `modules/` in, because the functions import one and read the other. `vercel.json` sets `maxDuration` 60 on `api/**/*.py`. No `requirements.txt` exists, because the code uses the standard library only. The wallet route now answers `Cache-Control: private`, so a wallet address stays out of a shared cache.
+
 ## Status by area
 
 | Area | State |

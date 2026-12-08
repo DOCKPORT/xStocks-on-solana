@@ -99,7 +99,9 @@ class handler(BaseHTTPRequestHandler):
 
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", f"public, max-age={CACHE_SECONDS}")
+        # A wallet read names one address, so it must stay out of a shared
+        # cache. The browser may reuse it for the cache window.
+        self.send_header("Cache-Control", f"private, max-age={CACHE_SECONDS}")
         self.send_header("Content-Length", str(len(encoded)))
         self.end_headers()
         self.wfile.write(encoded)

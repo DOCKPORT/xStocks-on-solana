@@ -1,0 +1,25 @@
+# Files that must not reach a Vercel deployment.
+#
+# A pattern here removes the file from the deployment AND from the Python
+# function bundle. Keep `data/` and `modules/`, because the functions import
+# `modules/` and read `data/` at start-up. The page also fetches files in
+# `data/` from the browser, so those files must stay public.
+
+# The local CoinGecko key. The deployment reads COINGECKO_API_KEY instead.
+modules/market_key.py
+
+# Development-only tools and notes.
+dev_server.py
+lib/
+memory-bank/
+
+# Agent tooling, kept for local work only.
+.agents/
+.claude/
+
+# Local secrets and caches.
+.env
+.env.*
+__pycache__/
+**/__pycache__/
+*.py[cod]
