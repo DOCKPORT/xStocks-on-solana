@@ -115,6 +115,7 @@
 
 .table tbody tr {
   border-block-start: 1px solid var(--border-subtle);
+  animation: fade var(--duration-slow) var(--ease-out) both;
 }
 
 .table tbody tr:hover {
@@ -280,6 +281,7 @@
   background: var(--bg-page);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
+  animation: fade var(--duration-slow) var(--ease-out) both;
 }
 
 /* The chart uses the same mark as the table, one step smaller. */

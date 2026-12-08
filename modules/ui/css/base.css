@@ -166,6 +166,7 @@ p {
 }
 
 /* --- Motion --------------------------------------------------------------- */
+/* A block rises into place on first paint. */
 @keyframes rise {
   from {
     opacity: 0;
@@ -174,6 +175,17 @@ p {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* A fresh row eases in, so a new lookup replaces the old figures without a
+   jump. The element is rebuilt on every render, so the fade runs each time. */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
