@@ -12,6 +12,7 @@ modules/market_key.py
 dev_server.py
 lib/
 memory-bank/
+Pipeline/
 
 # Agent tooling, kept for local work only.
 .agents/

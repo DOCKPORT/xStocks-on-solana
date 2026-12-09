@@ -17,6 +17,9 @@ modules/demo_wallet.py
 # Node, if a tool needs it
 node_modules/
 
+# Local tooling, kept out of the app and the repository
+Pipeline/
+
 # OS and editor noise
 .DS_Store
 *.swp

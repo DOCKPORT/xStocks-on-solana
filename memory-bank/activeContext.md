@@ -48,6 +48,7 @@ The next screen work is the totals: a headline value, the sector allocation char
 
 ## Recent changes, 2026-12-08
 
+- **Review pipeline.** `Pipeline/manage_pipeline.py` is a local dashboard. It scans `.py`, `.js`, `.css` and `.html` files, keeps one status per file in `Pipeline/pipeline_status.json`, and marks each file `PASSED` or `PENDING`. It skips `Pipeline/`, `data/`, `memory-bank/`, `logos/`, `lib/`, `.agents/`, `.claude/`, `.vercel/`, `__pycache__/` and `.git/`, and it keeps `modules/market_key.py` and `modules/demo_wallet.py` out. Git ignores `Pipeline/`. The first sync lists 24 files, all `PENDING`.
 - **Demo wallet.** The address field accepts the word `demo` in any case. `/api/wallet` maps it to the demo wallet and answers `demo: true`, so the summary reads `Demo wallet. 7 of 125 tracked xStocks held.` The address comes from `DEMO_WALLET_ADDRESS`, then from the untracked `modules/demo_wallet.py`. No source at all returns 503 with a clear message. The placeholder now reads `Enter a Solana address, or type demo`.
 - **Deploy files.** Three files exist for Vercel. `.vercelignore` keeps the local key, the dev server, the agent folders and the caches out of the upload, and it keeps `data/` and `modules/` in. `vercel.json` sets a 60 second `maxDuration` on the three routes. `.env.example` names the three variables with empty values.
 - **Wallet cache header.** `/api/wallet` now answers `Cache-Control: private, max-age=30`, because one response names one address.
