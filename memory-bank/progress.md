@@ -108,6 +108,8 @@ Last updated: 2026-12-08
 
 - **2026-12-08 — Deploy files.** `.vercelignore`, `vercel.json` and `.env.example` exist. The ignore file keeps `modules/market_key.py`, `dev_server.py`, `lib/`, `memory-bank/`, `.agents/`, `.claude/`, `.env` files and Python caches out of the upload. It keeps `data/` and `modules/` in, because the functions import one and read the other. `vercel.json` sets `maxDuration` 60 on `api/**/*.py`. No `requirements.txt` exists, because the code uses the standard library only. The wallet route now answers `Cache-Control: private`, so a wallet address stays out of a shared cache.
 
+- **2026-12-08 — Demo wallet.** The address field accepts `demo` in any case. `api/wallet.py` resolves it: `DEMO_WALLET_ADDRESS` first, then the untracked `modules/demo_wallet.py`, and a 503 with one message when neither holds a value. The payload carries `demo: true`, and the summary names the demo. The address is not hardcoded in tracked code. Verified: `demo`, `Demo` and `DEMO` all answer 200 with 7 holdings, a normal address answers with `demo: false`, a bad address answers 400, and the environment value wins over the file.
+
 ## Status by area
 
 | Area | State |

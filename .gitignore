@@ -12,6 +12,7 @@ venv/
 .env.*
 !.env.example
 modules/market_key.py
+modules/demo_wallet.py
 
 # Node, if a tool needs it
 node_modules/

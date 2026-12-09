@@ -165,7 +165,8 @@ async function lookUp(address) {
     else if (supplyFailed) notes.push(NO_SUPPLY_NOTE);
 
     const tail = notes.length === 0 ? "" : ` ${notes.join(" ")}`;
-    setSummary(`${held}.${tail}`);
+    const prefix = payload.demo === true ? "Demo wallet. " : "";
+    setSummary(`${prefix}${held}.${tail}`);
   } catch (error) {
     const message = error instanceof ApiError ? error.message : "The lookup failed.";
     if (rows) renderNotice(rows, `Lookup failed: ${message}`);

@@ -8,6 +8,7 @@ Paste a Solana wallet address and see its tokenized-stock portfolio.
 - The raw balance, the multiplied balance and the current multiplier.
 - The portfolio total, beside the table heading.
 - Three allocation charts: by ticker, by sector and by industry.
+- Type `demo` in the address field to read a demo wallet.
 
 ## The idea
 

@@ -3,6 +3,11 @@
 Answers one route: ``GET /api/wallet?address=<base58>``. The route reads the
 holdings through ``modules.wallet_reader`` and returns them as JSON. Nothing is stored.
 
+The word ``demo``, in any case, reads the demo wallet instead. The address
+comes from ``DEMO_WALLET_ADDRESS``, then from the untracked
+``modules/demo_wallet.py``. The answer carries ``demo: true``, so the page can
+name the demo. When no source holds an address, the route answers 503.
+
 The numbers travel as strings, because a multiplier carries sixteen digits and
 a JSON number would lose the tail.
 
@@ -13,6 +18,7 @@ server, and the ``handler`` class is what Vercel calls.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -35,6 +41,40 @@ from modules.wallet_reader import (  # noqa: E402
 )
 
 CACHE_SECONDS: Final[int] = 30
+DEMO_ALIAS: Final[str] = "demo"
+DEMO_ENV_VAR: Final[str] = "DEMO_WALLET_ADDRESS"
+
+
+def _demo_from_file() -> str:
+    """Return the demo wallet from the untracked module, or an empty string.
+
+    The file holds one raw string and stays out of git, the same way
+    ``modules/market_key.py`` carries the CoinGecko key.
+    """
+    try:
+        from modules.demo_wallet import DEMO_WALLET_ADDRESS  # type: ignore[import-not-found]
+    except ImportError:
+        return ""
+
+    return DEMO_WALLET_ADDRESS.strip() if isinstance(DEMO_WALLET_ADDRESS, str) else ""
+
+
+def _demo_address() -> str:
+    """Return the demo wallet, preferring the environment value."""
+    override = os.environ.get(DEMO_ENV_VAR, "").strip()
+    return override or _demo_from_file()
+
+
+def _resolve_alias(address: str) -> tuple[str, bool]:
+    """Map the demo word to the demo address.
+
+    Returns:
+        The address to read and a flag that reports a demo read. A normal
+        address returns unchanged with False.
+    """
+    if address.casefold() == DEMO_ALIAS:
+        return _demo_address(), True
+    return address, False
 
 
 def _plain(value: Decimal) -> str:
@@ -47,8 +87,12 @@ def _plain(value: Decimal) -> str:
     return format(value, "f")
 
 
-def wallet_payload(address: str) -> dict[str, Any]:
+def wallet_payload(address: str, *, demo: bool = False) -> dict[str, Any]:
     """Return the holdings of one address as a JSON-ready map.
+
+    Args:
+        address: The wallet to read.
+        demo: True when the request named the demo wallet.
 
     Raises:
         WalletError: When the address is unusable or the RPC call fails.
@@ -56,6 +100,7 @@ def wallet_payload(address: str) -> dict[str, Any]:
     holdings = get_holdings(address)
     return {
         "address": address.strip(),
+        "demo": demo,
         "fetched_at": datetime.now(tz=timezone.utc).isoformat(timespec="seconds"),
         "tracked": len(ASSETS),
         "count": len(holdings),
@@ -81,11 +126,15 @@ def handle_get(path: str) -> tuple[int, dict[str, Any]]:
 
     if not address:
         return 400, {"error": "no address given"}
-    if not is_valid_address(address):
-        return 400, {"error": f"not a Solana address: {address}"}
+
+    resolved, demo = _resolve_alias(address)
+    if demo and not resolved:
+        return 503, {"error": "the demo wallet is not configured"}
+    if not is_valid_address(resolved):
+        return 400, {"error": f"not a Solana address: {resolved}"}
 
     try:
-        return 200, wallet_payload(address)
+        return 200, wallet_payload(resolved, demo=demo)
     except WalletError as error:
         return 502, {"error": str(error)}
 

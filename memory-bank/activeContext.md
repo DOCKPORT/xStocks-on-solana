@@ -48,6 +48,7 @@ The next screen work is the totals: a headline value, the sector allocation char
 
 ## Recent changes, 2026-12-08
 
+- **Demo wallet.** The address field accepts the word `demo` in any case. `/api/wallet` maps it to the demo wallet and answers `demo: true`, so the summary reads `Demo wallet. 7 of 125 tracked xStocks held.` The address comes from `DEMO_WALLET_ADDRESS`, then from the untracked `modules/demo_wallet.py`. No source at all returns 503 with a clear message. The placeholder now reads `Enter a Solana address, or type demo`.
 - **Deploy files.** Three files exist for Vercel. `.vercelignore` keeps the local key, the dev server, the agent folders and the caches out of the upload, and it keeps `data/` and `modules/` in. `vercel.json` sets a 60 second `maxDuration` on the three routes. `.env.example` names the three variables with empty values.
 - **Wallet cache header.** `/api/wallet` now answers `Cache-Control: private, max-age=30`, because one response names one address.
 - **Override file.** The hardcoded `OVERRIDES` map left `modules/categories.py`. Its one row now sits in `data/category-overrides.json`, a committed map from ticker to sector and industry. The reader `load_overrides()` tolerates a missing file with one note, raises on a broken file, fills an empty industry from the sector, and prints a warning for a ticker that is not in the bank. A refresh of the 125 tickers reads identical before and after.

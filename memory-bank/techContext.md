@@ -47,10 +47,12 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 | --- | --- | --- |
 | `COINGECKO_API_KEY` | CoinGecko API key | Analyst plan from the hackathon. Server side only. |
 | `SOLANA_RPC_URL` | Optional RPC override | The keyless public endpoint works. Set this only to raise limits. |
+| `DEMO_WALLET_ADDRESS` | Optional demo wallet | The word `demo` in the address field reads it. The untracked `modules/demo_wallet.py` holds the same value for local runs. |
 
 Key handling:
 
 - The key never enters the repository. `.gitignore` excludes `.env`, `.env.*` and `modules/market_key.py`.
+- `modules/demo_wallet.py` holds the demo address and git ignores it. `DEMO_WALLET_ADDRESS` wins over that file, so a production deploy needs only the variable.
 - Order of resolution: `COINGECKO_API_KEY` from the environment first, then the local `modules/market_key.py`. An empty value counts as missing.
 - `modules/market_key.py` holds one raw string and is created empty. Vercel never sees this file, so the environment variable wins in production.
 - Local development: paste the key into that file, or export the variable in the shell. The Vercel CLI dev server loads `.env`.
