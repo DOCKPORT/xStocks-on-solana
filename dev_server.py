@@ -74,9 +74,6 @@ class DevHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(encoded)
 
-    def log_message(self, format: str, *args: object) -> None:
-        sys.stderr.write(f"{self.address_string()} {format % args}\n")
-
 
 def main(argv: list[str]) -> int:
     port = int(argv[1]) if len(argv) > 1 else DEFAULT_PORT

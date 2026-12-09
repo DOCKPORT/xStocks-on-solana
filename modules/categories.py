@@ -7,9 +7,8 @@ sector and an industry.
 
 Two jobs in one file:
 
-- **Imported.** Reads the bank once and builds the map. No network, no writes.
-  A missing or empty bank raises, so a broken file never looks like a missing
-  category.
+- **Imported.** Gives the readers ``load_categories`` and ``load_overrides``.
+  They read a file on demand, so an import does no work and touches no network.
 - **Run directly.** Rebuilds the bank from the upstream asset list and writes the
   file::
 
@@ -46,13 +45,13 @@ except ImportError:  # Direct run: python3 modules/categories.py puts modules/ o
     from tickers import ASSETS
 
 __all__ = [
-    "CATEGORIES",
     "CATEGORY_PATH",
     "ETF_LABEL",
     "OVERRIDE_PATH",
     "UNKNOWN_LABEL",
     "UPSTREAM_URL",
     "CategoryError",
+    "load_categories",
     "load_overrides",
     "main",
 ]
@@ -73,25 +72,14 @@ class CategoryError(RuntimeError):
     """Raised when the local bank is unusable."""
 
 
-def load_categories(*, required: bool = True) -> dict[str, dict[str, str]]:
+def load_categories() -> dict[str, dict[str, str]]:
     """Read the local bank and return ticker to sector and industry.
 
-    Args:
-        required: When True, a missing file raises. The first refresh runs
-            before the file exists, so that path reads with False.
-
     Raises:
-        CategoryError: When the file is missing and required, or unreadable, or
-            empty.
+        CategoryError: When the file is missing, unreadable, or empty.
     """
     if not CATEGORY_PATH.is_file():
-        if required:
-            raise CategoryError(f"category bank missing: {CATEGORY_PATH}")
-        print(
-            f"category bank missing: run python3 modules/categories.py to build {CATEGORY_PATH}",
-            file=sys.stderr,
-        )
-        return {}
+        raise CategoryError(f"category bank missing: {CATEGORY_PATH}")
 
     try:
         raw = json.loads(CATEGORY_PATH.read_text(encoding="utf-8"))
@@ -110,9 +98,6 @@ def load_categories(*, required: bool = True) -> dict[str, dict[str, str]]:
         categories[str(ticker)] = {"sector": sector, "industry": industry}
 
     return categories
-
-
-CATEGORIES: Final[dict[str, dict[str, str]]] = load_categories(required=False)
 
 
 def load_overrides() -> dict[str, dict[str, str]]:

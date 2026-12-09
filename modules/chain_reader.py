@@ -86,7 +86,6 @@ class ChainData:
         pending_effective_at: When the pending value becomes active, in UTC.
         effective_multiplier: The value the chain applies right now.
         pending_scheduled: True when a different multiplier waits for a future date.
-        has_scaled_extension: False when the mint carries no multiplier.
     """
 
     ticker: str
@@ -98,7 +97,6 @@ class ChainData:
     pending_effective_at: datetime | None
     effective_multiplier: Decimal
     pending_scheduled: bool
-    has_scaled_extension: bool
 
     @property
     def supply(self) -> Decimal:
@@ -203,7 +201,6 @@ def _parse_account(ticker: str, mint: str, account: dict[str, object], now: date
             pending_effective_at=None,
             effective_multiplier=_ONE,
             pending_scheduled=False,
-            has_scaled_extension=False,
         )
 
     multiplier = _decimal(scaled.get("multiplier", "1"), "multiplier", ticker)
@@ -230,7 +227,6 @@ def _parse_account(ticker: str, mint: str, account: dict[str, object], now: date
         pending_effective_at=pending_effective_at,
         effective_multiplier=effective,
         pending_scheduled=pending_scheduled,
-        has_scaled_extension=True,
     )
 
 

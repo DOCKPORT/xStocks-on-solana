@@ -39,7 +39,7 @@ Three calls, joined in the browser.
 Two independent calls, joined in the browser.
 
 1. Browser calls `GET /api/chain` for on-chain figures, and `GET /api/market` for market figures.
-2. The chain function returns decimals, raw supply, scaled supply, active multiplier, pending multiplier and the pending effective date.
+2. The chain function returns decimals, scaled supply and the active multiplier. The module still reads the pending values, but the payload sends no scheduled step.
 3. The market function returns price and 24-hour change per ticker. Market cap stays out; the browser computes it as price times multiplied supply.
 4. The browser joins the two payloads on ticker and renders.
 5. The two payloads cache separately, each with its own timestamp.

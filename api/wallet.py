@@ -103,13 +103,9 @@ def wallet_payload(address: str, *, demo: bool = False) -> dict[str, Any]:
         "demo": demo,
         "fetched_at": datetime.now(tz=timezone.utc).isoformat(timespec="seconds"),
         "tracked": len(ASSETS),
-        "count": len(holdings),
         "holdings": [
             {
                 "ticker": holding.ticker,
-                "mint": holding.mint,
-                "decimals": holding.decimals,
-                "raw_amount": str(holding.raw_amount),
                 "amount": _plain(holding.tokens),
                 "multiplied": _plain(holding.multiplied_tokens),
                 "multiplier": _plain(holding.multiplier),

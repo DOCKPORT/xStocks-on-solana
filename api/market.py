@@ -52,8 +52,6 @@ def market_payload() -> dict[str, Any]:
 
     return {
         "fetched_at": datetime.now(tz=timezone.utc).isoformat(timespec="seconds"),
-        "tracked": len(rows),
-        "count": len(prices),
         "prices": prices,
     }
 
@@ -71,7 +69,9 @@ class handler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         status, body = handle_get(self.path)
-        encoded = json.dumps(body).encode("utf-8")
+        # Compact JSON keeps the price map small, because a read carries every
+        # covered ticker.
+        encoded = json.dumps(body, separators=(",", ":")).encode("utf-8")
 
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")

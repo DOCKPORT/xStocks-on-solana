@@ -422,10 +422,3 @@
   font-size: var(--text-sm);
   letter-spacing: var(--tracking-wide);
 }
-
-/* --- Loading state -------------------------------------------------------- */
-/* The shell hides its figures until the scripts fill them. An empty cell shows
-   a dash, so the table never collapses while a read runs. */
-[data-app-state="loading"] .js-value {
-  color: var(--text-faint);
-}

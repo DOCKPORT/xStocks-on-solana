@@ -6,7 +6,7 @@ Answers one route: ``GET /api/chain``, with an optional ticker list::
     /api/chain?tickers=NVDAx,SPYx
 
 The route reads the mint accounts through ``modules.chain_reader`` and returns, per
-ticker, the decimals, the total scaled supply and the multiplier state. The
+ticker, the decimals, the total scaled supply and the current multiplier. The
 browser multiplies the scaled supply by the market price to show a market cap.
 
 Supply travels as text, because a Decimal prints as ``4E-8`` for a small value
@@ -76,12 +76,6 @@ def chain_payload(path: str) -> dict[str, Any]:
             "decimals": row.decimals,
             "scaled_supply": format(row.scaled_supply, "f"),
             "multiplier": format(row.effective_multiplier, "f"),
-            "pending_multiplier": format(row.pending_multiplier, "f"),
-            "pending_at": (
-                row.pending_effective_at.isoformat(timespec="seconds")
-                if row.pending_scheduled and row.pending_effective_at is not None
-                else None
-            ),
         }
 
     return {

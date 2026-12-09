@@ -43,7 +43,6 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from typing import Final
 
@@ -90,13 +89,11 @@ class MarketData:
         ticker: xStock symbol, for example ``NVDAx``.
         price_usd: Last price in US dollars.
         change_24h_percent: Price change over 24 hours, when reported.
-        fetched_at: When the read happened, in UTC.
     """
 
     ticker: str
     price_usd: Decimal
     change_24h_percent: Decimal | None
-    fetched_at: datetime
 
 
 def _key_from_file() -> str:
@@ -176,7 +173,7 @@ def _decimal_from(value: object) -> Decimal | None:
         return None
 
 
-def _parse_item(item: object, fetched_at: datetime) -> MarketData | None:
+def _parse_item(item: object) -> MarketData | None:
     """Turn one market row into MarketData, or None when it cannot be used."""
     if not isinstance(item, dict):
         return None
@@ -201,7 +198,6 @@ def _parse_item(item: object, fetched_at: datetime) -> MarketData | None:
         ticker=ticker,
         price_usd=price,
         change_24h_percent=_decimal_from(market.get("price_change_percentage_24h")),
-        fetched_at=fetched_at,
     )
 
 
@@ -209,14 +205,12 @@ def get_market_data(
     *,
     api_key: str | None = None,
     api_base: str | None = None,
-    now: datetime | None = None,
 ) -> dict[str, MarketData | None]:
     """Read market data for every ticker in the registry.
 
     Args:
         api_key: Optional key override. Defaults to the environment, then file.
         api_base: Optional base URL override. Defaults to the environment value.
-        now: Optional clock, recorded as the read time.
 
     Returns:
         A mapping of ticker to MarketData. A value of None means the provider
@@ -227,7 +221,6 @@ def get_market_data(
     """
     key = api_key or resolve_api_key()
     base = (api_base or _api_base()).rstrip("/")
-    fetched_at = now or datetime.now(tz=timezone.utc)  # noqa: UP017
 
     query = urllib.parse.urlencode({"issuer": ISSUER_ID, "per_page": PAGE_SIZE})
     payload = _get_json(f"{base}/rwas/markets?{query}", key)
@@ -237,7 +230,7 @@ def get_market_data(
 
     found: dict[str, MarketData] = {}
     for item in payload:
-        row = _parse_item(item, fetched_at)
+        row = _parse_item(item)
         if row is not None:
             found[row.ticker] = row
 
