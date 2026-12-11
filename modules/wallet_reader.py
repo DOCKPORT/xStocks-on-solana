@@ -9,14 +9,15 @@ The query is inverted on purpose. Finding every token a wallet holds needs
 question instead: which Token-2022 accounts does this wallet own? We then keep
 only the mints in ``modules/tickers.py``.
 
-Two reads per lookup:
+Two reads per lookup, in this order:
 
-- The multiplier and decimals per mint, from ``modules/chain_reader.py``, in one
-  batched call.
 - The wallet balances, from one ``getTokenAccountsByOwner`` call scoped to the
   Token-2022 program. The response lists every Token-2022 account the wallet
   owns; we keep the ones whose mint is in our table and sum per mint. A wallet
   can hold several accounts for one mint.
+- The multiplier and decimals for the held mints only, from
+  ``modules/chain_reader.py``, in one batched call. A wallet with no tracked
+  mint returns before this read, so it never touches the chain.
 
 Raw balance to displayed balance::
 
@@ -267,12 +268,17 @@ def get_holdings(
     owner = _validate_address(address)
     endpoint = (rpc_url or _endpoint()).rstrip("/")
 
+    balances = _balances_for_owner(endpoint, owner, set(ASSETS.values()))
+    if not balances:
+        return []
+
+    # Read the chain only for the mints this wallet holds, so an empty wallet
+    # costs one call and a holder costs one small batch.
+    held_mints = [mint for mint in ASSETS.values() if balances.get(mint, 0) > 0]
     try:
-        chain_rows = get_chain_data(list(ASSETS.values()), rpc_url=endpoint)
+        chain_rows = get_chain_data(held_mints, rpc_url=endpoint)
     except ChainError as error:
         raise WalletError(f"chain read failed: {error}") from error
-
-    balances = _balances_for_owner(endpoint, owner, set(ASSETS.values()))
 
     holdings: list[WalletHolding] = []
     for ticker, mint in ASSETS.items():

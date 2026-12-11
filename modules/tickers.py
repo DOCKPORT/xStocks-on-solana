@@ -3,7 +3,7 @@
 
 One source of truth for the tickers the app tracks and their Solana mint
 addresses. The data lives in ``data/xstocks.json`` as a single map: ticker to
-mint. Every other module imports ``ASSETS`` or ``TICKERS`` from here.
+mint. Every other module imports ``ASSETS`` from here.
 
 Two jobs in one file:
 
@@ -41,7 +41,7 @@ import urllib.request
 from pathlib import Path
 from typing import Final
 
-__all__ = ["ASSETS", "BANK_PATH", "ISSUER_ID", "TICKERS", "BankError", "main"]
+__all__ = ["ASSETS", "BANK_PATH", "ISSUER_ID", "BankError", "main"]
 
 PROJECT_ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 BANK_PATH: Final[Path] = PROJECT_ROOT / "data" / "xstocks.json"
@@ -53,7 +53,7 @@ PAGE_SIZE: Final[int] = 250
 REQUEST_TIMEOUT_SECONDS: Final[float] = 25.0
 CALL_INTERVAL_SECONDS: Final[float] = 0.4
 PROGRESS_EVERY: Final[int] = 20
-USER_AGENT: Final[str] = "multipliers-on-solana"
+USER_AGENT: Final[str] = "xstocks-on-solana"
 ISSUER_NAME: Final[str] = "xstocks"
 
 
@@ -88,7 +88,6 @@ def _load_bank(*, allow_missing: bool = False) -> dict[str, str]:
 
 # The refresh run has no bank on its first call, so it tolerates a missing file.
 ASSETS: Final[dict[str, str]] = _load_bank(allow_missing=__name__ == "__main__")
-TICKERS: Final[tuple[str, ...]] = tuple(ASSETS)
 
 
 def _resolve_key() -> str:

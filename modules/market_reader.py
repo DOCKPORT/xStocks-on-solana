@@ -140,7 +140,7 @@ def _get_json(url: str, api_key: str) -> object:
     """GET a JSON document with a retry on throttling."""
     headers = {
         "Accept": "application/json",
-        "User-Agent": "multipliers-on-solana",
+        "User-Agent": "xstocks-on-solana",
         "x-cg-pro-api-key": api_key,
     }
     last_error = "no attempt made"
