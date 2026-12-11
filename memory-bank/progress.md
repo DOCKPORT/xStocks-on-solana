@@ -152,6 +152,8 @@ Last updated: 2026-12-08
 
 - **2026-12-09 — Tooltip closes on scroll.** `modules/ui/js/tooltip.js` now registers one passive `scroll` listener on the window and calls `hide`. The tip is fixed, so before this change it stayed at its old screen spot while the page moved. Verified with a Node harness and a stub DOM: no tip node exists until the first focus, the tip opens with the right text and position, a scroll closes it, a new focus reopens it, and the page keeps one tip node.
 
+- **2026-12-09 — Two balance tooltips added.** `index.html` now wraps "Your raw balance" and "Multiplied balance" in hint spans, so the header carries four tips. The raw tip reads "The SPL token balance the wallet holds. Corporate actions do not change this figure." The multiplied tip reads "The raw balance after the mint's multiplier applies. The issuer sets that multiplier for corporate actions such as dividends and stock splits." No script or style change was needed. Verified: the markup holds no mismatched or unclosed tag, the served page holds four `data-tip` attributes, and each hint receives the four listeners.
+
 ## Status by area
 
 | Area | State |
