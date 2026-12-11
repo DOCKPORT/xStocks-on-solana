@@ -16,7 +16,7 @@
  */
 
 import { formatPercent } from "./format.js";
-import { positionValue, tickerLogo, totalValue } from "./portfolio.js";
+import { positionValue, tickerLogo } from "./portfolio.js";
 
 const NO_VALUE_TEXT = "No priced holdings to weigh yet.";
 
@@ -96,19 +96,20 @@ function rowNode(entry, fraction, showLogo) {
  */
 export function renderExposure(container, holdings, prices = {}, options = {}) {
   const { labelOf = (holding) => holding.ticker, showLogo = true } = options;
-  const total = totalValue(holdings, prices);
 
+  /* One pass prices each holding once and keeps the running total. The three
+     charts therefore read the list once, not twice. */
   const groups = new Map();
-  if (total > 0) {
-    for (const holding of holdings) {
-      const value = positionValue(holding, prices);
-      if (value === null || value <= 0) continue;
+  let total = 0;
+  for (const holding of holdings) {
+    const value = positionValue(holding, prices);
+    if (value === null || value <= 0) continue;
 
-      const label = labelOf(holding);
-      const entry = groups.get(label) ?? { label, value: 0 };
-      entry.value += value;
-      groups.set(label, entry);
-    }
+    total += value;
+    const label = labelOf(holding);
+    const entry = groups.get(label) ?? { label, value: 0 };
+    entry.value += value;
+    groups.set(label, entry);
   }
 
   const entries = [...groups.values()]

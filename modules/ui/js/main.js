@@ -65,16 +65,19 @@ function noteCharts(text) {
   }
 }
 
+/** Return the value when it is an object, or an empty object. */
+function asObject(value) {
+  return value && typeof value === "object" ? value : {};
+}
+
 function pricesFrom(outcome) {
   if (outcome.status !== "fulfilled") return {};
-  const prices = outcome.value?.prices;
-  return prices && typeof prices === "object" ? prices : {};
+  return asObject(outcome.value?.prices);
 }
 
 function categoriesFrom(outcome) {
   if (outcome.status !== "fulfilled") return {};
-  const map = outcome.value;
-  return map && typeof map === "object" ? map : {};
+  return asObject(outcome.value);
 }
 
 /**
@@ -97,8 +100,7 @@ async function suppliesFor(holdings) {
   const tickers = holdings.map((holding) => holding.ticker).join(",");
   try {
     const payload = await readJson("/api/chain", { tickers });
-    const supplies = payload?.tickers;
-    return { supplies: supplies && typeof supplies === "object" ? supplies : {}, failed: false };
+    return { supplies: asObject(payload?.tickers), failed: false };
   } catch (error) {
     return { supplies: {}, failed: true };
   }

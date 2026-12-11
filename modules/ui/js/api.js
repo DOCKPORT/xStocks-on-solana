@@ -16,10 +16,20 @@ function cacheKey(url) {
   return CACHE_PREFIX + url;
 }
 
+/** Drop one stored entry. A blocked store is not worth a failed lookup. */
+function dropCache(key) {
+  try {
+    window.sessionStorage.removeItem(key);
+  } catch (error) {
+    /* Nothing to do. The entry cannot be read either. */
+  }
+}
+
 function readCache(url) {
+  const key = cacheKey(url);
   let stored;
   try {
-    stored = window.sessionStorage.getItem(cacheKey(url));
+    stored = window.sessionStorage.getItem(key);
   } catch (error) {
     return null;
   }
@@ -29,10 +39,17 @@ function readCache(url) {
   try {
     entry = JSON.parse(stored);
   } catch (error) {
+    dropCache(key);
     return null;
   }
-  if (!entry || typeof entry.savedAt !== "number") return null;
-  if (Date.now() - entry.savedAt > CACHE_TTL_MS) return null;
+  if (!entry || typeof entry.savedAt !== "number") {
+    dropCache(key);
+    return null;
+  }
+  if (Date.now() - entry.savedAt > CACHE_TTL_MS) {
+    dropCache(key);
+    return null;
+  }
   return entry.body ?? null;
 }
 

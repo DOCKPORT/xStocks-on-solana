@@ -12,6 +12,17 @@ export const DASH = "\u2014";
 const AMOUNT_DECIMALS = 8;
 const MULTIPLIER_DECIMALS = 6;
 
+/** Return True when the value is a string that holds more than blank space. */
+function isText(value) {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+/** Split decimal text into whole and fraction parts, or null when unusable. */
+function digitsOf(text) {
+  const [whole, fraction = ""] = text.split(".");
+  return /^\d+$/.test(whole) ? { whole, fraction } : null;
+}
+
 function groupInteger(digits) {
   return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
@@ -29,13 +40,13 @@ function cutFraction(fraction, decimals) {
  * @returns {string} The figure, or a dash when the text is unusable.
  */
 export function formatAmount(value) {
-  if (typeof value !== "string" || value.trim() === "") return DASH;
+  if (!isText(value)) return DASH;
 
-  const [whole, fraction = ""] = value.split(".");
-  if (!/^\d+$/.test(whole)) return DASH;
+  const parts = digitsOf(value);
+  if (parts === null) return DASH;
 
-  const trimmed = cutFraction(fraction, AMOUNT_DECIMALS);
-  const grouped = groupInteger(whole);
+  const trimmed = cutFraction(parts.fraction, AMOUNT_DECIMALS);
+  const grouped = groupInteger(parts.whole);
   return trimmed === "" ? grouped : `${grouped}.${trimmed}`;
 }
 
@@ -47,13 +58,13 @@ export function formatAmount(value) {
  * @returns {string} The figure, or a dash when the text is unusable.
  */
 export function formatMultiplier(value) {
-  if (typeof value !== "string" || value.trim() === "") return DASH;
+  if (!isText(value)) return DASH;
 
-  const [whole, fraction = ""] = value.split(".");
-  if (!/^\d+$/.test(whole)) return DASH;
+  const parts = digitsOf(value);
+  if (parts === null) return DASH;
 
-  const trimmed = cutFraction(fraction, MULTIPLIER_DECIMALS);
-  return trimmed === "" ? whole : `${whole}.${trimmed}`;
+  const trimmed = cutFraction(parts.fraction, MULTIPLIER_DECIMALS);
+  return trimmed === "" ? parts.whole : `${parts.whole}.${trimmed}`;
 }
 
 /**
@@ -63,13 +74,13 @@ export function formatMultiplier(value) {
  * @returns {string} The figure, or a dash when the text is unusable.
  */
 export function formatPrice(value) {
-  if (typeof value !== "string" || value.trim() === "") return DASH;
+  if (!isText(value)) return DASH;
 
-  const [whole, fraction = ""] = value.split(".");
-  if (!/^\d+$/.test(whole)) return DASH;
+  const parts = digitsOf(value);
+  if (parts === null) return DASH;
 
-  const padded = fraction.slice(0, 2).padEnd(2, "0");
-  return "\u0024" + groupInteger(whole) + "." + padded;
+  const padded = parts.fraction.slice(0, 2).padEnd(2, "0");
+  return "\u0024" + groupInteger(parts.whole) + "." + padded;
 }
 
 /**
@@ -80,16 +91,15 @@ export function formatPrice(value) {
  * @returns {string} The figure, or a dash when the text is absent.
  */
 export function formatChange(value) {
-  if (typeof value !== "string" || value.trim() === "") return DASH;
+  if (!isText(value)) return DASH;
 
-  const unsigned = value.replace(/^[+-]/, "");
-  const [whole, fraction = ""] = unsigned.split(".");
-  if (!/^\d+$/.test(whole)) return DASH;
+  const parts = digitsOf(value.replace(/^[+-]/, ""));
+  if (parts === null) return DASH;
 
   const direction = changeDirection(value);
   const arrow = direction === "down" ? "\u2193" : direction === "up" ? "\u2191" : "";
-  const padded = fraction.slice(0, 2).padEnd(2, "0");
-  const figure = `${groupInteger(whole)}.${padded}%`;
+  const padded = parts.fraction.slice(0, 2).padEnd(2, "0");
+  const figure = `${groupInteger(parts.whole)}.${padded}%`;
   return arrow === "" ? figure : `${arrow} ${figure}`;
 }
 
@@ -100,7 +110,7 @@ export function formatChange(value) {
  * @returns {"up"|"down"|""} The class name, or an empty string.
  */
 export function changeDirection(value) {
-  if (typeof value !== "string" || value.trim() === "") return "";
+  if (!isText(value)) return "";
 
   const unsigned = value.replace(/^[+-]/, "");
   if (!/^\d+(\.\d+)?$/.test(unsigned)) return "";

@@ -132,6 +132,26 @@ Last updated: 2026-12-08
 
 - **2026-12-09 — Wallet reads the chain last.** `modules/wallet_reader.py` now reads the wallet balances first, returns at once when no tracked mint appears, and asks `get_chain_data` only for the held mints. Before, it read all 125 mints first. Measured: the demo wallet fell from 1,106 ms to 539 ms, and a wallet with no tracked mint from 1,101 ms to 373 ms, with identical rows, amounts and multipliers. Through `/api/wallet`, the same reads take 0.55 s and 0.25 s.
 
+- **2026-12-09 — Two unused classes removed.** `modules/ui/css/base.css` lost the `.eyebrow` block and the `.numeric` selector. No page element or script carries either class, so nothing changes on screen. The base sheet token moves to `v=24`. Verified: no reference remains, braces balance, and the page and sheet answer 200.
+
+- **2026-12-09 — Unused dot image removed.** `modules/ui/css/dots.css` lost the `--dot-image-filled` token and its three comment lines. No rule painted it, and the comment described a blurred layer that was never built. `--dot-image` stays and still drives the mask on both spellings. The sheet token moves to `v=22`. Verified: no reference remains, braces balance, and the page and sheet answer 200.
+
+- **2026-12-09 — Dead ticker-suffix class removed.** `.asset__sym` had a rule in `mobile.css` and in `style.css`, but no markup and no script applied the class. Both rules are gone. The sheet tokens move to `style.css v=45` and `mobile.css v=25`. Verified: no reference remains, braces balance in both sheets, and the page and both sheets answer 200.
+
+- **2026-12-09 — Last unused class removed.** `modules/ui/css/style.css` lost the `.asset__text` block. No page element or script applied it. A scan of the sheet now finds zero unapplied classes. The sheet token moves to `v=46`.
+
+- **2026-12-09 — Hero accent tokens removed.** `modules/ui/css/theme.css` lost `--accent`, `--accent-soft` and `--accent-line`, plus the comment about a hero figure and a selected control. That card left the page on 2026-12-05, and no rule read the three tokens. The theme token moves to `v=23`. Unused tokens fall from 17 to 14, and the rest are spare steps of a scale. Verified: no reference remains, braces balance, and the page and sheet answer 200.
+
+- **2026-12-09 — Expired cache entries removed.** `modules/ui/js/api.js` gained a small `dropCache` helper. `readCache` now removes a key when it holds no timestamp, when the text will not parse, or when the entry passed 60 seconds. Before, those keys stayed in `sessionStorage` for the life of the tab. Verified with a Node harness and a stubbed store: two reads share one fetch, a broken entry is dropped and refetched, an expired entry is replaced, and a network failure still surfaces as `ApiError`.
+
+- **2026-12-09 — Charts price each holding once.** `modules/ui/js/exposure.js` now fills the groups and the running total in one pass, and it no longer imports `totalValue`. Before, it walked the list twice, so the three charts priced every holding twice. Verified with a Node harness and a stub DOM: three priced rows give 50.00, 30.00 and 20.00, a sector split merges to two groups, and an unpriced list shows the message.
+
+- **2026-12-09 — One numeric guard for the formatters.** `modules/ui/js/format.js` gained two small helpers, `isText` and `digitsOf`. `formatAmount`, `formatMultiplier`, `formatPrice`, `formatChange` and `changeDirection` now share the blank check and the digit split, in place of five copies. A differential test over 221 cases, before and after, reports zero differences. The file grows by ten lines, because the helpers carry comments; the repeated rule now lives in one place.
+
+- **2026-12-09 — One object guard in the page controller.** `modules/ui/js/main.js` gained `asObject`, and `pricesFrom`, `categoriesFrom` and `suppliesFor` now share it, in place of three copies of `x && typeof x === "object" ? x : {}`. A Node harness stubs the DOM, the storage and `fetch`, runs one lookup in two scenarios, and compares the old file with the new. The rows, the portfolio total, the summary line and the charts are identical in both: `$80.00`, `Demo wallet. 2 of 125 tracked xStocks held.`, and on a market failure the dashes, the note and the two chart messages.
+
+- **2026-12-09 — Tooltip closes on scroll.** `modules/ui/js/tooltip.js` now registers one passive `scroll` listener on the window and calls `hide`. The tip is fixed, so before this change it stayed at its old screen spot while the page moved. Verified with a Node harness and a stub DOM: no tip node exists until the first focus, the tip opens with the right text and position, a scroll closes it, a new focus reopens it, and the page keeps one tip node.
+
 ## Status by area
 
 | Area | State |

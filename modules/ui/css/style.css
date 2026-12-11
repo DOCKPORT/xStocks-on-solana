@@ -201,20 +201,8 @@
   color: var(--text-faint);
 }
 
-.asset__text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-
 .asset__name {
   font-weight: var(--weight-medium);
-}
-
-.asset__sym {
-  color: var(--text-faint);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
 }
 
 /* The multiplier is the product. It carries the accent, and the pending step

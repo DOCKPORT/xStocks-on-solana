@@ -130,18 +130,12 @@
   --text-inverse: var(--grey-950);
 
   /* Accents */
-  --accent: var(--sol-purple);
   --accent-alt: var(--sol-teal);
   --accent-contrast: var(--grey-000);
   --negative: var(--sol-magenta);
   --positive: var(--sol-green);
   /* A fall in price reads as red, not as the magenta accent. Flat value. */
   --price-down: #ff5a5a;
-
-  /* Solid accent fills. No gradients, no glow. The line takes the bright
-     magenta, so the hero figure and the selected control read at a glance. */
-  --accent-soft: #2b1b42;
-  --accent-line: var(--sol-magenta);
 
   /* Board fill. A section that holds a list or a form sits on a quiet purple
      wash, so it reads as a block against the dot field. Both values stay flat:

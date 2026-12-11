@@ -52,6 +52,10 @@ function hide() {
  * @param {ParentNode} root The subtree to scan. Defaults to the document.
  */
 export function wireTooltips(root = document) {
+  /* A tip holds a fixed position, so it would strand over other rows when the
+     page moves. Close it on the first scroll instead. */
+  window.addEventListener("scroll", hide, { passive: true });
+
   for (const target of root.querySelectorAll("[data-tip]")) {
     target.addEventListener("mouseenter", () => show(target));
     target.addEventListener("focus", () => show(target));
