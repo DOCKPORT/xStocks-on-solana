@@ -6,6 +6,8 @@ it holds, the multiplied balance and the dollar value.
 **Live app:** https://xstocks-on-solana.vercel.app — type `demo` in the address
 field to open a demo wallet.
 
+**Video demo:** https://www.youtube.com/watch?v=v5R11IdYmoA 
+
 **Hackathon entry.** Built for the Long Tail hackathon by CoinGecko API and
 Superteam, Consumer Apps track. The CoinGecko API supplies prices and asset
 categories. Solana supplies balances, multipliers and token supply.
