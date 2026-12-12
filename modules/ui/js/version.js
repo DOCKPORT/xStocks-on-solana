@@ -5,4 +5,4 @@
  * this line alone and the label can never drift from the code.
  */
 
-export const VERSION = "0.1.0";
+export const VERSION = "1.0.0";
