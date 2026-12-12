@@ -1,6 +1,6 @@
 # xStocks on <img src="logos/solana_brand/solanaLogo.svg" alt="Solana" height="18" valign="middle">
 
-Enter a Solana a address and see its tokenized-stock portfolio: every xStock
+Enter a Solana address and see its tokenized-stock portfolio: every xStock
 it holds, the multiplied balance and the dollar value.
 
 **Live app:** https://xstocks-on-solana.vercel.app — type `demo` in the address
