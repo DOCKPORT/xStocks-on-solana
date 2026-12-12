@@ -12,6 +12,7 @@ const TIP_GAP = 8;
 const VIEWPORT_MARGIN = 8;
 
 let tipNode = null;
+let scrollBound = false;
 
 function tip() {
   if (tipNode) return tipNode;
@@ -53,8 +54,12 @@ function hide() {
  */
 export function wireTooltips(root = document) {
   /* A tip holds a fixed position, so it would strand over other rows when the
-     page moves. Close it on the first scroll instead. */
-  window.addEventListener("scroll", hide, { passive: true });
+     page moves. Close it on the first scroll instead. The listener is added
+     once, because this function runs again for every new table body. */
+  if (!scrollBound) {
+    window.addEventListener("scroll", hide, { passive: true });
+    scrollBound = true;
+  }
 
   for (const target of root.querySelectorAll("[data-tip]")) {
     target.addEventListener("mouseenter", () => show(target));

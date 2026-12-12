@@ -158,6 +158,8 @@ Last updated: 2026-12-08
 
 - **2026-12-09 — Idea section answers the dividend question.** The README section now opens with the holder's own question, "how do I get the dividend?", then states the mechanic in six words: no cash lands in the wallet, and the issuer raises a multiplier on the mint. The STRCx example and the closing line stay, so the idea still ties to the screen. The section falls from 95 to 89 words, one idea per paragraph, and every prose line wraps inside 80 characters.
 
+- **2026-12-09 — Tooltip for a multiplier of 1.** `modules/ui/js/render.js` gives the multiplier cell a hint when the shown figure is `1`, with the text "Either the stock pays no dividend, or no dividend has reached the mint yet." `tooltip.js` now binds its scroll close once, because it runs again for each new table body, and `main.js` calls `wireTooltips(rows)` after a render, so the row hints reach the same handler as the header ones. The script token moves to `v=17`. Verified with a Node harness and a stub DOM: `1`, `1.0` and `1.0000000000000000` show one tip and a tab stop, `1.026514364839541` and `0.98` show none, the scroll listener is added once across two wirings, and the page controller output is unchanged apart from the version label.
+
 ## Status by area
 
 | Area | State |

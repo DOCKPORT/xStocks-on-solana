@@ -29,6 +29,8 @@ import {
 import { positionValue, tickerLogo } from "./portfolio.js";
 
 const COLUMN_COUNT = 8;
+const NO_MULTIPLIER_TIP =
+  "Either the stock pays no dividend, or no dividend has reached the mint yet.";
 
 function cell(text, className) {
   const element = document.createElement("td");
@@ -53,9 +55,20 @@ function tickerCell(ticker) {
 
 function multiplierCell(multiplier) {
   const element = cell("", "col-cur num");
+  const text = formatMultiplier(multiplier);
   const value = document.createElement("span");
   value.className = "mult";
-  value.textContent = formatMultiplier(multiplier);
+  value.textContent = text;
+
+  /* A figure of 1 means no corporate action has reached the token, or the stock
+     pays none. The hint names both cases, so a reader knows why the number
+     never moved. */
+  if (text === "1") {
+    value.classList.add("hint");
+    value.tabIndex = 0;
+    value.setAttribute("data-tip", NO_MULTIPLIER_TIP);
+  }
+
   element.append(value);
   return element;
 }

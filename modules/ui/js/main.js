@@ -153,6 +153,8 @@ async function lookUp(address) {
       renderNotice(rows, "This wallet holds none of the tracked xStocks.");
     } else {
       renderHoldings(rows, holdings, prices, supplies);
+      /* The rows are new, so their hints need the same wiring as the header. */
+      wireTooltips(rows);
     }
     drawCharts(holdings, prices, categories);
     setPortfolioValue(holdings.length === 0 ? 0 : totalValue(holdings, prices));
