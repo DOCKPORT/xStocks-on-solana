@@ -154,6 +154,10 @@ Last updated: 2026-12-08
 
 - **2026-12-09 — Two balance tooltips added.** `index.html` now wraps "Your raw balance" and "Multiplied balance" in hint spans, so the header carries four tips. The raw tip reads "The SPL token balance the wallet holds. Corporate actions do not change this figure." The multiplied tip reads "The raw balance after the mint's multiplier applies. The issuer sets that multiplier for corporate actions such as dividends and stock splits." No script or style change was needed. Verified: the markup holds no mismatched or unclosed tag, the served page holds four `data-tip` attributes, and each hint receives the four listeners.
 
+- **2026-12-09 — Readme rewritten for execution.** The file now opens with the live link and the `demo` word, and it names the hackathon and the Consumer Apps track in the first screen. It carries the three local commands, the key rule and the demo rule, plus what a judge sees without a key. This reverses the 2026-12-06 note that the readme needs no install steps: the Execution mark asks a judge to run the project. Verified: the live app answers 200, the served page holds four tips, `data/` holds three JSON files, and the documented clone path matches the git remote.
+
+- **2026-12-09 — Idea section answers the dividend question.** The README section now opens with the holder's own question, "how do I get the dividend?", then states the mechanic in six words: no cash lands in the wallet, and the issuer raises a multiplier on the mint. The STRCx example and the closing line stay, so the idea still ties to the screen. The section falls from 95 to 89 words, one idea per paragraph, and every prose line wraps inside 80 characters.
+
 ## Status by area
 
 | Area | State |
