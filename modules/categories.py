@@ -28,8 +28,10 @@ Three rules cover the edges:
    row for it.
 
 The override file is a committed JSON map: ticker to a sector and an industry.
-It applies last, so a refresh never wipes a manual value. A refresh prints one
-note for an override ticker that is not in the bank, so a typo surfaces.
+It applies last, so a refresh never wipes a manual value. A manual value can
+also name a listed ticker, for example ``SPYx`` and ``QQQx`` as ``Index ETF``.
+A refresh prints one note for an override ticker that is not in the bank, so a
+typo surfaces.
 """
 
 from __future__ import annotations

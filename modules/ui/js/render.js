@@ -14,6 +14,10 @@
  * The rows arrive sorted by position value, largest first. A row without a
  * price has no value, so it drops below every priced row. Equal values fall
  * back to ticker order, so the table never reshuffles at random.
+ *
+ * A row whose position value prints as $0.00 leaves the table, because the
+ * figure adds nothing to the reader. The exposure charts apply the same rule,
+ * so the table and the charts never disagree.
  */
 
 import {
@@ -26,11 +30,12 @@ import {
   formatPosition,
   formatPrice,
 } from "./format.js";
-import { positionValue, tickerLogo } from "./portfolio.js";
+import { isShownValue, positionValue, tickerLogo } from "./portfolio.js";
 
 const COLUMN_COUNT = 8;
 const NO_MULTIPLIER_TIP =
   "Either the stock pays no dividend, or no dividend has reached the mint yet.";
+const NO_SHOWN_VALUE_TEXT = "This wallet holds only positions worth $0.00.";
 
 function cell(text, className) {
   const element = document.createElement("td");
@@ -129,7 +134,13 @@ function holdingRow(holding, prices, supplies, value) {
 export function renderHoldings(body, holdings, prices = {}, supplies = {}) {
   const ordered = holdings
     .map((holding) => ({ holding, value: positionValue(holding, prices) }))
+    .filter(({ value }) => value === null || isShownValue(value))
     .sort(byPositionValue);
+
+  if (ordered.length === 0) {
+    renderNotice(body, NO_SHOWN_VALUE_TEXT);
+    return;
+  }
 
   body.replaceChildren(
     ...ordered.map(({ holding, value }) => holdingRow(holding, prices, supplies, value))

@@ -2,5 +2,13 @@
   "ANTx": {
     "sector": "Technology",
     "industry": "Artificial Intelligence"
+  },
+  "QQQx": {
+    "sector": "Index ETF",
+    "industry": "Index ETF"
+  },
+  "SPYx": {
+    "sector": "Index ETF",
+    "industry": "Index ETF"
   }
 }

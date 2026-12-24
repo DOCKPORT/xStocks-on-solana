@@ -50,6 +50,21 @@ export function positionValue(holding, prices) {
   return Number.isFinite(value) ? value : null;
 }
 
+/* The smallest position value the page shows. A figure below half a cent
+   prints as $0.00, so the row adds nothing to the reader. */
+const MIN_SHOWN_VALUE = 0.005;
+
+/**
+ * Report whether a position value is large enough to show.
+ *
+ * @param {number|null} value The value in dollars, or null when the price is
+ *   unknown.
+ * @returns {boolean} True when the value is known and at or above half a cent.
+ */
+export function isShownValue(value) {
+  return typeof value === "number" && Number.isFinite(value) && value >= MIN_SHOWN_VALUE;
+}
+
 /**
  * The value of every priced holding, added together.
  *

@@ -16,7 +16,7 @@
  */
 
 import { formatPercent } from "./format.js";
-import { positionValue, tickerLogo } from "./portfolio.js";
+import { isShownValue, positionValue, tickerLogo } from "./portfolio.js";
 
 const NO_VALUE_TEXT = "No priced holdings to weigh yet.";
 
@@ -103,7 +103,7 @@ export function renderExposure(container, holdings, prices = {}, options = {}) {
   let total = 0;
   for (const holding of holdings) {
     const value = positionValue(holding, prices);
-    if (value === null || value <= 0) continue;
+    if (value === null || !isShownValue(value)) continue;
 
     total += value;
     const label = labelOf(holding);
