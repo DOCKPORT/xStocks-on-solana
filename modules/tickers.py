@@ -47,7 +47,7 @@ PROJECT_ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 BANK_PATH: Final[Path] = PROJECT_ROOT / "data" / "xstocks.json"
 
 ISSUER_ID: Final[str] = "xstocks-ecosystem"
-API_BASE: Final[str] = "https://pro-api.coingecko.com/api/v3"
+API_BASE: Final[str] = "https://api.coingecko.com/api/v3"
 KEY_ENV_VAR: Final[str] = "COINGECKO_API_KEY"
 PAGE_SIZE: Final[int] = 250
 REQUEST_TIMEOUT_SECONDS: Final[float] = 25.0
@@ -118,7 +118,7 @@ def _get_json(url: str, key: str) -> object:
         url,
         headers={
             "accept": "application/json",
-            "x-cg-pro-api-key": key,
+            "x-cg-demo-api-key": key,
             "user-agent": USER_AGENT,
         },
     )

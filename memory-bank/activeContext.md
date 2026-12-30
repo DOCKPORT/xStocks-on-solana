@@ -46,6 +46,10 @@ The next screen work is the totals: a headline value, the sector allocation char
 - Built `modules/wallet_reader.py` with a terminal prompt. It lists held xStocks, raw and multiplied. Balances come from one program-wide call after a burst of mint filters hit 429.
 - Built the UI shell: `index.html` at the root, five stylesheets in `modules/ui/css/` on the reference foundation, placeholder figures in the table and the wallet panel.
 
+## Recent changes, 2026-12-30
+
+- **Demo API key.** The hackathon key expired, so `modules/market_key.py` now holds a free Demo key. `modules/market_reader.py` and `modules/tickers.py` switched to the Demo root URL and the `x-cg-demo-api-key` header. Verification: `python3 modules/market_reader.py` prints live prices, and `/api/market` answers 200 with 120 rows. `.env.example` and `README.md` name the Demo key. The Vercel variable `COINGECKO_API_KEY` must hold the same Demo key.
+
 ## Recent changes, 2026-12-08
 
 - **Review pipeline.** `Pipeline/manage_pipeline.py` is a local dashboard. It scans `.py`, `.js`, `.css` and `.html` files, keeps one status per file in `Pipeline/pipeline_status.json`, and marks each file `PASSED` or `PENDING`. It skips `Pipeline/`, `data/`, `memory-bank/`, `logos/`, `lib/`, `.agents/`, `.claude/`, `.vercel/`, `__pycache__/` and `.git/`, and it keeps `modules/market_key.py` and `modules/demo_wallet.py` out. Git ignores `Pipeline/`. The first sync lists 24 files, all `PENDING`.

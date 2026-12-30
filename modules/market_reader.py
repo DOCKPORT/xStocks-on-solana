@@ -18,6 +18,9 @@ Key resolution, in order:
 1. The ``COINGECKO_API_KEY`` environment variable, which is what Vercel sets.
 2. ``modules/market_key.py``, a git-ignored file that holds one raw string.
 
+The key is a CoinGecko Demo API key, so the calls go to ``api.coingecko.com``
+and the key travels in the ``x-cg-demo-api-key`` header.
+
 An empty value counts as missing. No key means a clear failure, never a silent
 keyless call.
 
@@ -64,7 +67,7 @@ __all__ = [
 
 KEY_ENV_VAR: Final[str] = "COINGECKO_API_KEY"
 API_BASE_ENV_VAR: Final[str] = "COINGECKO_API_BASE"
-DEFAULT_API_BASE: Final[str] = "https://pro-api.coingecko.com/api/v3"
+DEFAULT_API_BASE: Final[str] = "https://api.coingecko.com/api/v3"
 ISSUER_ID: Final[str] = "xstocks-ecosystem"
 PAGE_SIZE: Final[int] = 250
 REQUEST_TIMEOUT_SECONDS: Final[float] = 20.0
@@ -141,7 +144,7 @@ def _get_json(url: str, api_key: str) -> object:
     headers = {
         "Accept": "application/json",
         "User-Agent": "xstocks-on-solana",
-        "x-cg-pro-api-key": api_key,
+        "x-cg-demo-api-key": api_key,
     }
     last_error = "no attempt made"
 

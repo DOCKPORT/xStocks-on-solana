@@ -164,6 +164,8 @@ Last updated: 2026-12-08
 
 - **2026-12-09 — Tooltip for a multiplier of 1.** `modules/ui/js/render.js` gives the multiplier cell a hint when the shown figure is `1`, with the text "Either the stock pays no dividend, or no dividend has reached the mint yet." `tooltip.js` now binds its scroll close once, because it runs again for each new table body, and `main.js` calls `wireTooltips(rows)` after a render, so the row hints reach the same handler as the header ones. The script token moves to `v=17`. Verified with a Node harness and a stub DOM: `1`, `1.0` and `1.0000000000000000` show one tip and a tab stop, `1.026514364839541` and `0.98` show none, the scroll listener is added once across two wirings, and the page controller output is unchanged apart from the version label.
 
+- **2026-12-30 — Market provider moved to the Demo API.** The hackathon CoinGecko key expires, so the new key is a free Demo key. `modules/market_reader.py` and `modules/tickers.py` now call `https://api.coingecko.com/api/v3` and send the `x-cg-demo-api-key` header. Before the change, `/api/market` answered 502 with HTTP 400 and error code 10011, which names the wrong root URL. `README.md` and `.env.example` now name the Demo key. Verified: `python3 modules/market_reader.py` prints live prices, the dev server returns `/api/market` 200 with 120 priced tickers, and both modules compile.
+
 ## Status by area
 
 | Area | State |

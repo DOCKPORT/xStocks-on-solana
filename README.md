@@ -49,7 +49,7 @@ Open `http://127.0.0.1:8000`. If that port is busy, pass another one:
 **Balances, multipliers and the charts work at once.** The public Solana RPC
 needs no key.
 
-**Prices need a CoinGecko key.** Export it before the run:
+**Prices need a CoinGecko Demo API key.** Export it before the run:
 
 ```bash
 export COINGECKO_API_KEY=your_key_here

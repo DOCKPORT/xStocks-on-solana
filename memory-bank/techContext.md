@@ -45,7 +45,7 @@ Decision recorded 2026-12-03: no toolchain installs during the hackathon window.
 
 | Name | Purpose | Notes |
 | --- | --- | --- |
-| `COINGECKO_API_KEY` | CoinGecko API key | Analyst plan from the hackathon. Server side only. |
+| `COINGECKO_API_KEY` | CoinGecko Demo API key | Free plan. Replaced the expiring hackathon key on 2026-12-30. Server side only. |
 | `SOLANA_RPC_URL` | Optional RPC override | The keyless public endpoint works. Set this only to raise limits. |
 | `DEMO_WALLET_ADDRESS` | Optional demo wallet | The word `demo` in the address field reads it. The untracked `modules/demo_wallet.py` holds the same value for local runs. |
 
@@ -59,15 +59,16 @@ Key handling:
 - Production and preview: set the same variable name in Vercel Project Settings, for both environments.
 - Read the value inside the request handler with `os.environ`, not at import time. A missing key then fails one request, not the whole bundle.
 - A missing key must return a clear failure with a short message. Never fall back to the keyless tier by accident.
-- Measured 2026-12-05: the public base `api.coingecko.com` rejects the `x-cg-pro-api-key` header with error 10010. Send that header only to `pro-api.coingecko.com`.
+- Measured 2026-12-30: the app now uses the Demo API. A Demo key on `pro-api.coingecko.com` answers HTTP 400 with error code 10011, which asks for `api.coingecko.com`. The Demo key on `api.coingecko.com` with the `x-cg-demo-api-key` header returns the RWA rows.
 
-CoinGecko authentication, confirmed in the documentation on 2026-12-03:
+CoinGecko authentication, Demo API, confirmed 2026-12-30:
 
-- Base URL: `https://pro-api.coingecko.com/api/v3/`.
-- Header, recommended: `x-cg-pro-api-key`.
-- Query parameter: `x_cg_pro_api_key`. Avoid it in production. It leaks through logs and browser history.
-- One credit per successful request. Failed requests cost no credits but count toward the rate limit.
+- Base URL: `https://api.coingecko.com/api/v3/`.
+- Header, recommended: `x-cg-demo-api-key`.
+- Query parameter: `x_cg_demo_api_key`. Avoid it in production. It leaks through logs and browser history.
+- The `/rwas/markets` and `/rwas/{id}` endpoints answer on the Demo plan. A live run on 2026-12-30 returned 120 priced tickers out of 125.
 - Onchain endpoints keep the same scheme under `/onchain`.
+- A Pro key needs `pro-api.coingecko.com` and `x-cg-pro-api-key` instead. Switch both values if the plan changes.
 
 Solana RPC, measured 2026-12-03:
 
